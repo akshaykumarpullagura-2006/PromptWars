@@ -76,20 +76,19 @@ DO $$ BEGIN
   ALTER PUBLICATION supabase_realtime ADD TABLE public.agent_events;
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
-/*
-SELECT cron.schedule(
-  'reliefswarm-weather-agent-15m',
-  '*/15 * * * *',
-  $$
-  SELECT net.http_post(
-    url := 'https://<PROJECT_REF>.supabase.co/functions/v1/weather-agent',
-    headers := jsonb_build_object(
-      'Content-Type', 'application/json',
-      'Authorization', 'Bearer <SERVICE_ROLE_KEY>'
-    ),
-    body := '{}'::jsonb
-  );
-  $$
-);
-*/
+-- Optional pg_cron schedule (run separately in SQL Editor after enabling pg_cron & pg_net):
+-- SELECT cron.schedule(
+--   'reliefswarm-weather-agent-15m',
+--   '*/15 * * * *',
+--   $$
+--   SELECT net.http_post(
+--     url := 'https://<PROJECT_REF>.supabase.co/functions/v1/weather-agent',
+--     headers := jsonb_build_object(
+--       'Content-Type', 'application/json',
+--       'Authorization', 'Bearer <SERVICE_ROLE_KEY>'
+--     ),
+--     body := '{}'::jsonb
+--   );
+--   $$
+-- );
 
