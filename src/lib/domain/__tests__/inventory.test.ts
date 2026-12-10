@@ -33,7 +33,7 @@ describe('InventoryService concurrency safety', () => {
 
     expect(successes).toHaveLength(2);
     expect(failures).toHaveLength(2);
-    expect(inv.H.water).toBe(10);
+    expect(inv.H?.water).toBe(10);
   });
 
   it('flags low stock when remaining quantity drops at or below reorder_level', async () => {

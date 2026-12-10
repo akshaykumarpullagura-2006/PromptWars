@@ -11,7 +11,7 @@ import {
   useMapEvents,
 } from 'react-leaflet';
 import { isSegmentBlocked, riskColor } from '../lib/domain/scoring';
-import type { LocationId } from '../lib/domain/types';
+import type { LocationId, LocationNode } from '../lib/domain/types';
 import { I18N } from '../lib/i18n';
 import { useReliefStore } from '../store/useReliefStore';
 
@@ -173,7 +173,7 @@ export function NetworkMap() {
               key={`route-${v.id}`}
               positions={v.path
                 .map((n) => locations[n])
-                .filter(Boolean)
+                .filter((loc): loc is LocationNode => Boolean(loc))
                 .map((loc) => [loc.lat, loc.lng])}
               pathOptions={{ color: '#1F6FB2', weight: 9, opacity: 0.35 }}
             />

@@ -142,7 +142,7 @@ function recomputeWeatherRisks(
   }
 
   const nextSegs = segments.map((seg) => {
-    const risk = computeSegmentRisk(nextLocs[seg.fromId].risk, nextLocs[seg.toId].risk);
+    const risk = computeSegmentRisk(nextLocs[seg.fromId]?.risk ?? 0, nextLocs[seg.toId]?.risk ?? 0);
     const status = deriveRoadStatus(risk, seg.manualOverride, seg.status);
     return { ...seg, risk, status };
   });
@@ -439,7 +439,10 @@ export const useReliefStore = create<ReliefState>((set, get) => {
 
       const newlyClosed = updated.segments
         .filter((s) => afterClosed.has(s.id) && !beforeClosed.has(s.id))
-        .map((s) => `${SEED_LOCATIONS[s.fromId].name}-${SEED_LOCATIONS[s.toId].name}`);
+        .map(
+          (s) =>
+            `${SEED_LOCATIONS[s.fromId]?.name ?? s.fromId}-${SEED_LOCATIONS[s.toId]?.name ?? s.toId}`,
+        );
 
       set({
         drillOn: on,
@@ -448,8 +451,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       });
 
       if (on) {
-        const top = (Object.keys(updated.locations) as LocationId[])
-          .map((id) => updated.locations[id])
+        const top = Object.values(updated.locations)
           .sort((a, b) => b.risk - a.risk)
           .slice(0, 3);
         pushEvent(
@@ -600,7 +602,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
             isSimulated: state.drillOn,
             createdAtHours: state.simHours,
             why: [
-              `Intake (${usedFallback ? 'rule-based fallback' : 'Gemini'}): read ${parsed.primary.language} message as ${NEEDS_META[need].label.toLowerCase()} for ${parsed.primary.people_count} people in ${SEED_LOCATIONS[locId].name}${parsed.assumedPeople ? ' (assumed 25 people)' : ''}.`,
+              `Intake (${usedFallback ? 'rule-based fallback' : 'Gemini'}): read ${parsed.primary.language} message as ${NEEDS_META[need].label.toLowerCase()} for ${parsed.primary.people_count} people in ${SEED_LOCATIONS[locId]?.name ?? locId}${parsed.assumedPeople ? ' (assumed 25 people)' : ''}.`,
               `Priority ${priorityScore}: need weight ${NEEDS_META[need].weight}${parsed.primary.vulnerable_groups.length ? `, vulnerable (${parsed.primary.vulnerable_groups.join(', ')}) +${Math.min(2, parsed.primary.vulnerable_groups.length) * 1.5}` : ''}, group size +${Math.min(3, Math.log10(parsed.primary.people_count + 1) * 1.5).toFixed(1)}.`,
             ],
           };
@@ -615,7 +617,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
         pushEvent(
           'intake',
           'order_created',
-          `Read ${parsed.primary.language} message: ${created.map((o) => `#${o.orderNumber} ${NEEDS_META[o.needType].label.toLowerCase()}`).join(' & ')} for ${parsed.primary.people_count} people in ${SEED_LOCATIONS[locId].name}.`,
+          `Read ${parsed.primary.language} message: ${created.map((o) => `#${o.orderNumber} ${NEEDS_META[o.needType].label.toLowerCase()}`).join(' & ')} for ${parsed.primary.people_count} people in ${SEED_LOCATIONS[locId]?.name ?? locId}.`,
         );
 
         get().dispatchPending();
@@ -653,7 +655,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
             pushEvent(
               'route',
               'order_escalated',
-              `No safe road reaches ${SEED_LOCATIONS[order.locationId].name}. Order #${order.orderNumber} escalated for coordinator airdrop approval.`,
+              `No safe road reaches ${SEED_LOCATIONS[order.locationId]?.name ?? order.locationId}. Order #${order.orderNumber} escalated for coordinator airdrop approval.`,
               { orderId: order.id },
             );
           }
@@ -663,8 +665,10 @@ export const useReliefStore = create<ReliefState>((set, get) => {
         const v = nextVehicles.find((veh) => veh.id === candidate.vehicle.id);
         if (!v) continue;
 
-        const beforeQty = nextInventory[candidate.hubId][order.needType];
-        nextInventory[candidate.hubId][order.needType] = beforeQty - order.units;
+        const hubInv = nextInventory[candidate.hubId];
+        if (!hubInv) continue;
+        const beforeQty = hubInv[order.needType];
+        hubInv[order.needType] = beforeQty - order.units;
 
         v.status = 'enroute';
         v.currentOrderId = order.id;
@@ -683,7 +687,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
         avoidedAdded += avoidedCount;
 
         order.why.push(
-          `Inventory: ${SEED_LOCATIONS[candidate.hubId].name} reserved ${order.units} units (${beforeQty - order.units} left).`,
+          `Inventory: ${SEED_LOCATIONS[candidate.hubId]?.name ?? candidate.hubId} reserved ${order.units} units (${beforeQty - order.units} left).`,
         );
         order.why.push(
           `Route: ${formatPathNames(candidate.route.path)}, ${candidate.route.km} km${candidate.route.hasEstimatedDistance ? ' (estimated)' : ''} (~${candidate.route.etaHours.toFixed(1)} h). ${avoidedCount ? `Avoided ${avoidedCount} unsafe/closed leg(s).` : 'No closed roads on path.'}`,
@@ -693,7 +697,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
         pushEvent(
           'inventory',
           'stock_reserved',
-          `${SEED_LOCATIONS[candidate.hubId].name} reserved ${order.units} units of ${NEEDS_META[order.needType].label.toLowerCase()} for #${order.orderNumber}.`,
+          `${SEED_LOCATIONS[candidate.hubId]?.name ?? candidate.hubId} reserved ${order.units} units of ${NEEDS_META[order.needType].label.toLowerCase()} for #${order.orderNumber}.`,
           { orderId: order.id },
         );
         pushEvent(
@@ -745,12 +749,12 @@ export const useReliefStore = create<ReliefState>((set, get) => {
                   ord.status = 'delivered';
                   ord.deliveredAtHours = state.simHours + dtHours;
                   deliveredToasts.push(
-                    `#${ord.orderNumber} delivered to ${SEED_LOCATIONS[node].name}`,
+                    `#${ord.orderNumber} delivered to ${SEED_LOCATIONS[node]?.name ?? node}`,
                   );
                   pushEvent(
                     'dispatcher',
                     'order_delivered',
-                    `${v.id} delivered #${ord.orderNumber} to ${SEED_LOCATIONS[node].name} for ${ord.peopleCount} people.`,
+                    `${v.id} delivered #${ord.orderNumber} to ${SEED_LOCATIONS[node]?.name ?? node} for ${ord.peopleCount} people.`,
                     { orderId: ord.id, vehicleId: v.id },
                   );
                 }
@@ -764,8 +768,8 @@ export const useReliefStore = create<ReliefState>((set, get) => {
               v.path = [node];
               v.pathIndex = 0;
               v.segmentProgress = 0;
-              v.lat = SEED_LOCATIONS[node].lat;
-              v.lng = SEED_LOCATIONS[node].lng;
+              v.lat = SEED_LOCATIONS[node]?.lat ?? v.lat;
+              v.lng = SEED_LOCATIONS[node]?.lng ?? v.lng;
             }
             break;
           }
@@ -783,8 +787,8 @@ export const useReliefStore = create<ReliefState>((set, get) => {
             v.segmentProgress = 0;
             const arrivedNode = v.path[v.pathIndex] ?? bId;
             v.currentLocationId = arrivedNode;
-            v.lat = SEED_LOCATIONS[arrivedNode].lat;
-            v.lng = SEED_LOCATIONS[arrivedNode].lng;
+            v.lat = SEED_LOCATIONS[arrivedNode]?.lat ?? v.lat;
+            v.lng = SEED_LOCATIONS[arrivedNode]?.lng ?? v.lng;
 
             while (v.nextStop < v.stops.length && v.stops[v.nextStop] === arrivedNode) {
               const stopIdx = v.nextStop;
@@ -795,7 +799,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
                   pushEvent(
                     'inventory',
                     'cargo_loaded',
-                    `${v.id} loaded ${ord.units} units at ${SEED_LOCATIONS[arrivedNode].name}.`,
+                    `${v.id} loaded ${ord.units} units at ${SEED_LOCATIONS[arrivedNode]?.name ?? arrivedNode}.`,
                     { orderId: ord.id, vehicleId: v.id },
                   );
                 }
@@ -805,12 +809,12 @@ export const useReliefStore = create<ReliefState>((set, get) => {
                   ord.status = 'delivered';
                   ord.deliveredAtHours = state.simHours + dtHours;
                   deliveredToasts.push(
-                    `#${ord.orderNumber} delivered to ${SEED_LOCATIONS[arrivedNode].name}`,
+                    `#${ord.orderNumber} delivered to ${SEED_LOCATIONS[arrivedNode]?.name ?? arrivedNode}`,
                   );
                   pushEvent(
                     'dispatcher',
                     'order_delivered',
-                    `${v.id} delivered #${ord.orderNumber} to ${SEED_LOCATIONS[arrivedNode].name} for ${ord.peopleCount} people.`,
+                    `${v.id} delivered #${ord.orderNumber} to ${SEED_LOCATIONS[arrivedNode]?.name ?? arrivedNode} for ${ord.peopleCount} people.`,
                     { orderId: ord.id, vehicleId: v.id },
                   );
                 }
@@ -831,8 +835,10 @@ export const useReliefStore = create<ReliefState>((set, get) => {
             remaining = 0;
             const a = SEED_LOCATIONS[aId];
             const b = SEED_LOCATIONS[bId];
-            v.lat = a.lat + (b.lat - a.lat) * v.segmentProgress;
-            v.lng = a.lng + (b.lng - a.lng) * v.segmentProgress;
+            if (a && b) {
+              v.lat = a.lat + (b.lat - a.lat) * v.segmentProgress;
+              v.lng = a.lng + (b.lng - a.lng) * v.segmentProgress;
+            }
           }
         }
       }
@@ -897,7 +903,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
         pushEvent(
           'weather',
           'simulated_flood',
-          `[SIMULATED] Flash flood closed ${SEED_LOCATIONS[target.fromId].name} to ${SEED_LOCATIONS[target.toId].name}.`,
+          `[SIMULATED] Flash flood closed ${SEED_LOCATIONS[target.fromId]?.name ?? target.fromId} to ${SEED_LOCATIONS[target.toId]?.name ?? target.toId}.`,
           { isSimulated: true },
         );
         replanAffectedVehicles();
@@ -925,7 +931,8 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       const ord = nextOrders.find((o) => o.id === v.currentOrderId);
       if (ord) {
         if (!loaded && ord.assignedHubId) {
-          nextInventory[ord.assignedHubId][ord.needType] += ord.units;
+          const hubInv = nextInventory[ord.assignedHubId];
+          if (hubInv) hubInv[ord.needType] += ord.units;
         }
         ord.status = 'pending';
         ord.assignedVehicleId = null;
@@ -958,7 +965,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       pushEvent(
         'inventory',
         'simulated_hub_empty',
-        `[SIMULATED] ${SEED_LOCATIONS[hubId].name} warehouse is out of stock. Future orders will route from other hubs.`,
+        `[SIMULATED] ${SEED_LOCATIONS[hubId]?.name ?? hubId} warehouse is out of stock. Future orders will route from other hubs.`,
         { isSimulated: true },
       );
       get().dispatchPending();
@@ -1160,8 +1167,8 @@ export const useReliefStore = create<ReliefState>((set, get) => {
         showToast('Selected truck must be idle.');
         return;
       }
-      if (state.inventory[hubId][ord.needType] < ord.units) {
-        showToast(`${SEED_LOCATIONS[hubId].name} does not have enough stock.`);
+      if ((state.inventory[hubId]?.[ord.needType] ?? 0) < ord.units) {
+        showToast(`${SEED_LOCATIONS[hubId]?.name ?? hubId} does not have enough stock.`);
         return;
       }
       const route = planMultiStopRoute(
@@ -1177,7 +1184,8 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       const nextInventory: InventoryMap = JSON.parse(
         JSON.stringify(state.inventory),
       ) as InventoryMap;
-      nextInventory[hubId][ord.needType] -= ord.units;
+      const hubInv = nextInventory[hubId];
+      if (hubInv) hubInv[ord.needType] -= ord.units;
 
       set((s) => ({
         inventory: nextInventory,
@@ -1191,7 +1199,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
                 assignedAtHours: s.simHours,
                 why: [
                   ...o.why,
-                  `Coordinator override: dispatched ${vehicleId} via ${SEED_LOCATIONS[hubId].name}.`,
+                  `Coordinator override: dispatched ${vehicleId} via ${SEED_LOCATIONS[hubId]?.name ?? hubId}.`,
                 ],
               }
             : o,
@@ -1216,7 +1224,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       pushEvent(
         'dispatcher',
         'manual_override',
-        `Coordinator overrode dispatch for #${ord.orderNumber}: assigned ${vehicleId} via ${SEED_LOCATIONS[hubId].name}.`,
+        `Coordinator overrode dispatch for #${ord.orderNumber}: assigned ${vehicleId} via ${SEED_LOCATIONS[hubId]?.name ?? hubId}.`,
         { orderId, vehicleId },
       );
     },
@@ -1247,7 +1255,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       pushEvent(
         'route',
         'manual_road_override',
-        `Coordinator manually set road ${SEED_LOCATIONS[seg.fromId].name}–${SEED_LOCATIONS[seg.toId].name} to ${nextStatus.toUpperCase()}.`,
+        `Coordinator manually set road ${SEED_LOCATIONS[seg.fromId]?.name ?? seg.fromId}–${SEED_LOCATIONS[seg.toId]?.name ?? seg.toId} to ${nextStatus.toUpperCase()}.`,
       );
       replanAffectedVehicles();
       get().dispatchPending();
