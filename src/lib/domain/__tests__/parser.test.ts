@@ -180,6 +180,23 @@ describe('parseRequestFallback (45+ cases across 4 languages, 60 districts & mis
     ['Karimnagr needs 30 food packets', 'TG_KRM', 'food'],
     ['Nizamabadd needs 25 medicine kits', 'TG_NZB', 'medicine'],
     ['Ananthapur needs 40 water packets', 'AP_ATP', 'water'],
+    // All-India cities, mixed-language, & alternate names
+    ['Bengaluru needs 60 water bottles urgently', 'KA_BLR', 'water'],
+    ['Bangalore lo 40 mandiki food kavali', 'KA_BLR', 'food'],
+    ['Chennai needs 80 medicine kits for hospital', 'TN_CHN', 'medicine'],
+    ['Mumbai flooded, 50 people need rescue boat', 'MH_MUM', 'rescue'],
+    ['दिल्ली में 70 लोगों को भोजन चाहिए', 'DL_DEL', 'food'],
+    ['Kolkata needs 90 shelter blankets', 'WB_CCU', 'shelter'],
+    ['Patna lo 35 mandi ki water kavali', 'BR_PAT', 'water'],
+    ['Bhubaneswar needs rescue boat for 20 people', 'OD_BBI', 'rescue'],
+    ['Kochi needs 55 medicine kits', 'KL_COK', 'medicine'],
+    ['Guwahati flooded, 40 people need boat', 'AS_GAU', 'rescue'],
+    ['Jaipur needs 100 water packets', 'RJ_JAI', 'water'],
+    ['Lucknow needs 65 food packets', 'UP_LKO', 'food'],
+    ['Bhopal hospital needs medicine for 30 patients', 'MP_BPL', 'medicine'],
+    ['Ahmedabad needs 50 shelter tents', 'GJ_AMD', 'shelter'],
+    ['Srinagar needs 45 blankets and shelter', 'JK_SXR', 'shelter'],
+    ['Puducherry needs 25 water bottles', 'PY_PDY', 'water'],
   ];
 
   it.each(districtCases)('parses district request: %s', (msg, expectedId, expectedNeed) => {
@@ -187,5 +204,20 @@ describe('parseRequestFallback (45+ cases across 4 languages, 60 districts & mis
     expect(res.primary.location_id).toBe(expectedId);
     expect(res.primary.need_type).toBe(expectedNeed);
     expect(IntakeOutputSchema.safeParse(res.primary).success).toBe(true);
+  });
+
+  const invalidMessages = [
+    '',
+    'hello there',
+    '1234567890',
+    '!@#$%^&*()',
+    'need help please',
+    'qwertyuiop zxcvbnm',
+  ];
+
+  it.each(invalidMessages)('never guesses a location for invalid input: %s', (msg) => {
+    const res = parseRequestFallback(msg);
+    expect(res.primary.location_id).toBeNull();
+    expect(res.primary.clarifying_question).toBeTruthy();
   });
 });

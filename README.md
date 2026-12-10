@@ -89,7 +89,7 @@ Agents communicate **only** through database rows and `agent_events`, never by c
 |---|---|---|---|
 | `VITE_SUPABASE_URL` | Frontend `.env` | For live backend | Supabase Project Settings > API |
 | `VITE_SUPABASE_ANON_KEY` | Frontend `.env` | For live backend | Supabase Project Settings > API |
-| `VITE_MAPTILER_KEY` | Frontend `.env` | Optional (falls back to CARTO light tiles) | [cloud.maptiler.com](https://cloud.maptiler.com) |
+| `VITE_MAPTILER_KEY` | Frontend `.env` | Optional (falls back to OpenStreetMap tiles) | [cloud.maptiler.com](https://cloud.maptiler.com) |
 | `GEMINI_API_KEY` | Supabase Edge Function secret | For Gemini parsing (falls back to rule-based parser) | [aistudio.google.com](https://aistudio.google.com) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase Edge Function secret | Auto-injected by Supabase (or set for local CLI) | Supabase Project Settings > API |
 | `ORS_API_KEY` | Supabase Edge Function secret | Optional (falls back to Dijkstra over `road_segments`) | [openrouteservice.org](https://openrouteservice.org) |
@@ -142,9 +142,9 @@ Agents communicate **only** through database rows and `agent_events`, never by c
 
 ## Known Limitations
 
-- **Seeded district-level network:** This repository ships with **60 seeded locations** (all 33 Telangana district HQs, all 26 Andhra Pradesh district HQs, plus Bhadrachalam town), **129 road segments**, **9 regional hubs**, and **20 vehicles**. Coordinates and Telugu/Hindi names were retrieved from OpenStreetMap Nominatim.
+- **Seeded district-level network:** This repository ships with **141 seeded locations** (district HQs across Telangana, Andhra Pradesh, Karnataka, plus all mainland State/UT capitals and national hubs), **317 road segments**, **27 regional hubs**, and **56 vehicles**. Coordinates and multilingual names were retrieved from OpenStreetMap Nominatim.
 - **Estimated road distances:** Where OpenRouteService (`ORS_API_KEY`) was unavailable at seed time, segment distances are marked `distance_source = 'estimated'` (computed as `haversine * 1.28`) and shown as `estimated` in the UI.
-- **Approximate village locations:** Requests mentioning small villages not in the 60-node table are geocoded via Nominatim (India-restricted, 1 req/sec, cached in `geocode_cache`), snapped to the nearest district HQ (`location_precision = 'approximate'`), and **held for coordinator confirmation** before dispatch.
+- **Approximate village locations:** Requests mentioning small villages not in the 141-node table are geocoded via Nominatim (India-restricted, 1 req/sec, cached in `geocode_cache`), snapped to the nearest district HQ (`location_precision = 'approximate'`), and **held for coordinator confirmation** before dispatch.
 - **Not ready for real emergency operations:** Do **not** use this system for live disaster response without official government/NDMA road-closure feeds, verified warehouse stock integrations, partner fleet agreements, and dedicated on-call operations support.
 - **Simulated Chaos Controls:** The Admin Chaos Simulator (Cyclone drill, Flood a road, Break a truck, Empty a warehouse) is strictly for testing and demonstration (`is_simulated = true`) and should be disabled or isolated in any production tenant.
 

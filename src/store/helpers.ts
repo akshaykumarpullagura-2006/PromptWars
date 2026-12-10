@@ -38,23 +38,29 @@ export function cloneInventory(): InventoryMap {
   return inv;
 }
 
+function computeSingleLocationRisk(
+  loc: LocationNode,
+  rawWeather: Partial<Record<LocationId, RawWeather>>,
+  drillOn: boolean,
+): LocationNode {
+  const base = rawWeather[loc.id] ?? { rain: 0, wind: 8, day: 1 };
+  const delta = drillOn ? CYCLONE_DRILL_DELTAS[loc.id] : undefined;
+  const rain = base.rain + (delta?.rain ?? 0);
+  const day = base.day + (delta?.day ?? 0);
+  const wind = Math.max(base.wind, delta?.wind ?? 0);
+  return { ...loc, risk: computeLocationRisk(rain, day, wind) };
+}
+
 export function recomputeWeatherRisks(
   locations: Record<LocationId, LocationNode>,
   segments: RoadSegment[],
   rawWeather: Partial<Record<LocationId, RawWeather>>,
   drillOn: boolean,
 ): { locations: Record<LocationId, LocationNode>; segments: RoadSegment[] } {
-  const nextLocs = { ...locations };
+  const nextLocs: Record<LocationId, LocationNode> = {};
   for (const loc of Object.values(SEED_LOCATIONS)) {
-    const base = rawWeather[loc.id] ?? { rain: 0, wind: 8, day: 1 };
-    const delta = drillOn ? CYCLONE_DRILL_DELTAS[loc.id] : undefined;
-    const rain = base.rain + (delta?.rain ?? 0);
-    const day = base.day + (delta?.day ?? 0);
-    const wind = Math.max(base.wind, delta?.wind ?? 0);
-    const current = nextLocs[loc.id];
-    if (current) {
-      nextLocs[loc.id] = { ...current, risk: computeLocationRisk(rain, day, wind) };
-    }
+    const existing = locations[loc.id] ?? loc;
+    nextLocs[loc.id] = computeSingleLocationRisk(existing, rawWeather, drillOn);
   }
 
   const nextSegs = segments.map((seg) => {

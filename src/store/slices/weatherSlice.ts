@@ -3,7 +3,7 @@ import { SEED_LOCATIONS } from '../../lib/domain/network';
 import { isSegmentBlocked } from '../../lib/domain/scoring';
 import type { LocationId } from '../../lib/domain/types';
 import { getLocationName, recomputeWeatherRisks } from '../helpers';
-import type { RawWeather, ReliefSliceCreator, WeatherSlice } from '../types';
+import type { RawWeather, ReliefSliceCreator, ReliefState, WeatherSlice } from '../types';
 
 async function fetchWeatherBatch(ids: string[]): Promise<RawWeather[]> {
   const lats = ids.map((id) => SEED_LOCATIONS[id]?.lat ?? 17).join(',');
@@ -35,92 +35,117 @@ async function fetchWeatherBatch(ids: string[]): Promise<RawWeather[]> {
   }
 }
 
+async function fetchAllWeatherBatches(
+  ids: string[],
+  existing: Partial<Record<LocationId, RawWeather>>,
+): Promise<{
+  nextRaw: Partial<Record<LocationId, RawWeather>>;
+  staleIds: Set<string>;
+  liveCount: number;
+}> {
+  const nextRaw = { ...existing };
+  const staleIds = new Set<string>();
+  let liveCount = 0;
+
+  for (let start = 0; start < ids.length; start += WEATHER_BATCH_SIZE) {
+    const batch = ids.slice(start, start + WEATHER_BATCH_SIZE);
+    try {
+      const readings = await fetchWeatherBatch(batch);
+      batch.forEach((id, idx) => {
+        const reading = readings[idx];
+        if (!reading) return;
+        nextRaw[id] = reading;
+        liveCount++;
+      });
+    } catch {
+      batch.forEach((id) => {
+        staleIds.add(id);
+        if (!nextRaw[id]) nextRaw[id] = { rain: 0, wind: 8, day: 1 };
+      });
+    }
+  }
+
+  return { nextRaw, staleIds, liveCount };
+}
+
+async function loadWeatherImpl(
+  set: (partial: Partial<ReliefState>) => void,
+  get: () => ReliefState,
+): Promise<void> {
+  const ids = Object.keys(SEED_LOCATIONS);
+  const { nextRaw, staleIds, liveCount } = await fetchAllWeatherBatches(ids, get().rawWeather);
+  const wxStatus: 'live' | 'offline' = liveCount > 0 ? 'live' : 'offline';
+  const state = get();
+  const updated = recomputeWeatherRisks(state.locations, state.segments, nextRaw, state.drillOn);
+
+  for (const loc of Object.values(updated.locations)) {
+    loc.weatherStale = staleIds.has(loc.id);
+  }
+
+  const topLoc = Object.values(updated.locations).sort((a, b) => b.risk - a.risk)[0];
+  set({
+    rawWeather: nextRaw,
+    wxStatus,
+    weatherLastUpdated: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    weatherStaleCount: staleIds.size,
+    locations: updated.locations,
+    segments: updated.segments,
+  });
+
+  const msg =
+    wxStatus === 'live'
+      ? `Open-Meteo live sync: ${liveCount}/${ids.length} locations (${staleIds.size} stale).`
+      : 'Open-Meteo unavailable, using default readings.';
+  get().pushEvent(
+    'weather',
+    'weather_sync',
+    `${msg} Highest risk: ${topLoc?.name ?? 'N/A'} ${topLoc?.risk ?? 0}%.`,
+  );
+}
+
+function setDrillImpl(
+  on: boolean,
+  set: (partial: Partial<ReliefState>) => void,
+  get: () => ReliefState,
+): void {
+  const state = get();
+  const beforeClosed = new Set(state.segments.filter(isSegmentBlocked).map((s) => s.id));
+  const updated = recomputeWeatherRisks(state.locations, state.segments, state.rawWeather, on);
+  const afterClosed = new Set(updated.segments.filter(isSegmentBlocked).map((s) => s.id));
+
+  const newlyClosed = updated.segments
+    .filter((s) => afterClosed.has(s.id) && !beforeClosed.has(s.id))
+    .map((s) => `${getLocationName(s.fromId)}-${getLocationName(s.toId)}`);
+
+  set({ drillOn: on, locations: updated.locations, segments: updated.segments });
+
+  if (on) {
+    const top = Object.values(updated.locations)
+      .sort((a, b) => b.risk - a.risk)
+      .slice(0, 3);
+    const closedText = newlyClosed.length ? ` Closed: ${newlyClosed.join(', ')}.` : '';
+    get().pushEvent(
+      'weather',
+      'cyclone_drill_on',
+      `Cyclone drill ON (SIMULATED). Highest risk: ${top.map((t) => `${t.name} ${t.risk}%`).join(', ')}.${closedText}`,
+      { isSimulated: true },
+    );
+  } else {
+    get().pushEvent('weather', 'cyclone_drill_off', 'Cyclone drill OFF. Restored live weather.', {
+      isSimulated: false,
+    });
+  }
+
+  get().replanAffectedVehicles();
+  get().dispatchPending();
+}
+
 export const createWeatherSlice: ReliefSliceCreator<WeatherSlice> = (set, get) => ({
   rawWeather: {},
   wxStatus: 'loading',
   weatherLastUpdated: null,
   weatherStaleCount: 0,
   drillOn: false,
-
-  loadWeather: async () => {
-    const ids = Object.keys(SEED_LOCATIONS);
-    const nextRaw: Partial<Record<LocationId, RawWeather>> = { ...get().rawWeather };
-    const staleIds = new Set<string>();
-    let liveCount = 0;
-
-    for (let start = 0; start < ids.length; start += WEATHER_BATCH_SIZE) {
-      const batch = ids.slice(start, start + WEATHER_BATCH_SIZE);
-      try {
-        const readings = await fetchWeatherBatch(batch);
-        batch.forEach((id, idx) => {
-          const reading = readings[idx];
-          if (reading) {
-            nextRaw[id] = reading;
-            liveCount++;
-          }
-        });
-      } catch {
-        batch.forEach((id) => {
-          staleIds.add(id);
-          if (!nextRaw[id]) nextRaw[id] = { rain: 0, wind: 8, day: 1 };
-        });
-      }
-    }
-
-    const wxStatus: 'live' | 'offline' = liveCount > 0 ? 'live' : 'offline';
-    const state = get();
-    const updated = recomputeWeatherRisks(state.locations, state.segments, nextRaw, state.drillOn);
-    for (const id of Object.keys(updated.locations)) {
-      const loc = updated.locations[id];
-      if (loc) loc.weatherStale = staleIds.has(id);
-    }
-
-    const topLoc = Object.values(updated.locations).sort((a, b) => b.risk - a.risk)[0];
-    set({
-      rawWeather: nextRaw,
-      wxStatus,
-      weatherLastUpdated: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      weatherStaleCount: staleIds.size,
-      locations: updated.locations,
-      segments: updated.segments,
-    });
-
-    get().pushEvent(
-      'weather',
-      'weather_sync',
-      `${wxStatus === 'live' ? `Open-Meteo live sync: ${liveCount}/${ids.length} locations (${staleIds.size} stale).` : 'Open-Meteo unavailable, using default readings.'} Highest risk: ${topLoc?.name ?? 'N/A'} ${topLoc?.risk ?? 0}%.`,
-    );
-  },
-
-  setDrill: (on) => {
-    const state = get();
-    const beforeClosed = new Set(state.segments.filter(isSegmentBlocked).map((s) => s.id));
-    const updated = recomputeWeatherRisks(state.locations, state.segments, state.rawWeather, on);
-    const afterClosed = new Set(updated.segments.filter(isSegmentBlocked).map((s) => s.id));
-
-    const newlyClosed = updated.segments
-      .filter((s) => afterClosed.has(s.id) && !beforeClosed.has(s.id))
-      .map((s) => `${getLocationName(s.fromId)}-${getLocationName(s.toId)}`);
-
-    set({ drillOn: on, locations: updated.locations, segments: updated.segments });
-
-    if (on) {
-      const top = Object.values(updated.locations)
-        .sort((a, b) => b.risk - a.risk)
-        .slice(0, 3);
-      get().pushEvent(
-        'weather',
-        'cyclone_drill_on',
-        `Cyclone drill ON (SIMULATED). Highest risk: ${top.map((t) => `${t.name} ${t.risk}%`).join(', ')}.${newlyClosed.length ? ` Closed: ${newlyClosed.join(', ')}.` : ''}`,
-        { isSimulated: true },
-      );
-    } else {
-      get().pushEvent('weather', 'cyclone_drill_off', 'Cyclone drill OFF. Restored live weather.', {
-        isSimulated: false,
-      });
-    }
-
-    get().replanAffectedVehicles();
-    get().dispatchPending();
-  },
+  loadWeather: () => loadWeatherImpl(set, get),
+  setDrill: (on) => setDrillImpl(on, set, get),
 });
