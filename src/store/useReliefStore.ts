@@ -457,7 +457,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
 
       try {
         if (isSupabaseConfigured && supabase) {
-          const { data, error } = await supabase.functions.invoke('intake-agent', {
+          const invokePromise = supabase.functions.invoke('intake-agent', {
             body: {
               message: trimmed,
               lat: opts?.lat,
@@ -466,6 +466,10 @@ export const useReliefStore = create<ReliefState>((set, get) => {
               is_simulated: get().drillOn,
             },
           });
+          const timeoutPromise = new Promise<{ data: null; error: Error }>((resolve) =>
+            setTimeout(() => resolve({ data: null, error: new Error('Supabase timeout') }), 4000),
+          );
+          const { data, error } = await Promise.race([invokePromise, timeoutPromise]);
           if (!error && data) {
             const resp = data as {
               status: string;
