@@ -456,41 +456,74 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       set({ isSubmitting: true, clarifyingQuestion: null });
 
       try {
+        let parsed = parseRequestFallback(trimmed);
+        let usedFallback = true;
+
         if (isSupabaseConfigured && supabase) {
-          const invokePromise = supabase.functions.invoke('intake-agent', {
-            body: {
-              message: trimmed,
-              lat: opts?.lat,
-              lng: opts?.lng,
-              phone: opts?.phone,
-              is_simulated: get().drillOn,
-            },
-          });
-          const timeoutPromise = new Promise<{ data: null; error: Error }>((resolve) =>
-            setTimeout(() => resolve({ data: null, error: new Error('Supabase timeout') }), 4000),
-          );
-          const { data, error } = await Promise.race([invokePromise, timeoutPromise]);
-          if (!error && data) {
-            const resp = data as {
-              status: string;
-              used_fallback: boolean;
-              parsed?: { clarifying_question?: string | null };
-            };
-            set({ lastUsedFallback: Boolean(resp.used_fallback) });
-            if (resp.status === 'needs_clarification') {
-              set({
-                clarifyingQuestion:
-                  resp.parsed?.clarifying_question ??
-                  'Please clarify the location and needed supplies.',
-              });
-              showToast('Intake needs clarification — please specify a town.');
-              return;
+          try {
+            const invokePromise = supabase.functions.invoke('intake-agent', {
+              body: {
+                message: trimmed,
+                lat: opts?.lat,
+                lng: opts?.lng,
+                phone: opts?.phone,
+                is_simulated: get().drillOn,
+              },
+            });
+            const timeoutPromise = new Promise<{ data: null; error: Error }>((resolve) =>
+              setTimeout(() => resolve({ data: null, error: new Error('Supabase timeout') }), 3000),
+            );
+            const { data, error } = await Promise.race([invokePromise, timeoutPromise]);
+            if (!error && data) {
+              const resp = data as {
+                status: string;
+                used_fallback: boolean;
+                parsed?: {
+                  language: string;
+                  location_text: string | null;
+                  location_id: LocationId | null;
+                  need_type: NeedType;
+                  secondary_need_type?: NeedType | null;
+                  people_count: number;
+                  vulnerable_groups: string[];
+                  urgency: number;
+                  confidence: number;
+                  clarifying_question: string | null;
+                };
+              };
+              usedFallback = Boolean(resp.used_fallback);
+              if (resp.parsed) {
+                const needs: NeedType[] = [resp.parsed.need_type];
+                if (
+                  resp.parsed.secondary_need_type &&
+                  resp.parsed.secondary_need_type !== resp.parsed.need_type
+                ) {
+                  needs.push(resp.parsed.secondary_need_type);
+                }
+                parsed = {
+                  primary: resp.parsed,
+                  needs,
+                  assumedPeople: false,
+                  assumedNeed: false,
+                };
+              }
+              if (resp.status === 'needs_clarification') {
+                set({
+                  lastUsedFallback: usedFallback,
+                  clarifyingQuestion:
+                    resp.parsed?.clarifying_question ??
+                    'Please clarify the location and needed supplies.',
+                });
+                showToast('Intake needs clarification — please specify a town.');
+                return;
+              }
             }
+          } catch {
+            // Fall back to deterministic rule-based parser
           }
         }
 
-        const parsed = parseRequestFallback(trimmed);
-        set({ lastUsedFallback: true });
+        set({ lastUsedFallback: usedFallback });
 
         if (!parsed.primary.location_id || parsed.primary.confidence < 0.6) {
           const question =
@@ -532,7 +565,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
             priorityBoost: 0,
             language: parsed.primary.language,
             rawText: trimmed,
-            usedFallback: true,
+            usedFallback,
             status: 'pending',
             deliveryMethod: 'truck',
             assignedVehicleId: null,
@@ -540,7 +573,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
             isSimulated: state.drillOn,
             createdAtHours: state.simHours,
             why: [
-              `Intake (rule-based fallback): read ${parsed.primary.language} message as ${NEEDS_META[need].label.toLowerCase()} for ${parsed.primary.people_count} people in ${SEED_LOCATIONS[locId].name}${parsed.assumedPeople ? ' (assumed 25 people)' : ''}.`,
+              `Intake (${usedFallback ? 'rule-based fallback' : 'Gemini'}): read ${parsed.primary.language} message as ${NEEDS_META[need].label.toLowerCase()} for ${parsed.primary.people_count} people in ${SEED_LOCATIONS[locId].name}${parsed.assumedPeople ? ' (assumed 25 people)' : ''}.`,
               `Priority ${priorityScore}: need weight ${NEEDS_META[need].weight}${parsed.primary.vulnerable_groups.length ? `, vulnerable (${parsed.primary.vulnerable_groups.join(', ')}) +${Math.min(2, parsed.primary.vulnerable_groups.length) * 1.5}` : ''}, group size +${Math.min(3, Math.log10(parsed.primary.people_count + 1) * 1.5).toFixed(1)}.`,
             ],
           };
