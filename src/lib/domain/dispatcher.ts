@@ -16,6 +16,7 @@ export interface DispatchCandidate {
   route: RouteResult;
 }
 
+/** Selects the lowest-cost idle vehicle and hub with sufficient stock for an order. */
 export function selectBestDispatch(
   order: ReliefOrder,
   vehicles: readonly Vehicle[],
@@ -48,6 +49,7 @@ export function selectBestDispatch(
   return { candidate: best, reason: 'ok' };
 }
 
+/** Sorts pending orders descending by dynamic priority score (base + boost + wait time). */
 export function sortPendingOrders(
   orders: readonly ReliefOrder[],
   currentHours: number,
@@ -62,6 +64,7 @@ export function sortPendingOrders(
     );
 }
 
+/** Computes remaining route distance in kilometres for an active vehicle. */
 export function remainingRouteKm(vehicle: Vehicle, segments: readonly RoadSegment[]): number {
   if (vehicle.path.length < 2 || vehicle.pathIndex >= vehicle.path.length - 1) return 0;
   let km = 0;
@@ -78,10 +81,12 @@ export function remainingRouteKm(vehicle: Vehicle, segments: readonly RoadSegmen
   return km;
 }
 
+/** Estimates remaining ETA in hours for an active vehicle. */
 export function remainingEtaHours(vehicle: Vehicle, segments: readonly RoadSegment[]): number {
   return remainingRouteKm(vehicle, segments) / TRUCK_SPEED_KMH;
 }
 
+/** Safely resolves a location ID to its human-readable display name. */
 export function getLocationDisplayName(id: LocationId): string {
   return SEED_LOCATIONS[id]?.name ?? id;
 }

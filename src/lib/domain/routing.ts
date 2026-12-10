@@ -1,4 +1,5 @@
-import { SEED_LOCATIONS, TRUCK_SPEED_KMH, edgeKey } from './network';
+import { TRUCK_SPEED_KMH } from './config';
+import { SEED_LOCATIONS, edgeKey } from './network';
 import { isSegmentBlocked } from './scoring';
 import type { LocationId, RoadSegment, RouteResult } from './types';
 
@@ -13,6 +14,7 @@ function buildAdjacency(segments: readonly RoadSegment[]): Record<LocationId, Lo
   return adj;
 }
 
+/** Finds an undirected road segment connecting two location IDs. */
 export function findSegment(
   segments: readonly RoadSegment[],
   a: LocationId,
@@ -22,6 +24,7 @@ export function findSegment(
   return segments.find((s) => s.id === id);
 }
 
+/** Sums total kilometres along a path and reports whether any segment uses an estimated distance. */
 export function computePathKm(
   path: readonly LocationId[],
   segments: readonly RoadSegment[],
@@ -41,6 +44,7 @@ export function computePathKm(
   return { km, hasEstimatedDistance };
 }
 
+/** Computes the lowest risk-weighted Dijkstra path between two locations, excluding closed segments. */
 export function findShortestSafeRoute(
   from: LocationId,
   to: LocationId,
@@ -123,6 +127,7 @@ export function findShortestSafeRoute(
   };
 }
 
+/** Plans a multi-stop route (e.g., current node -> hub -> destination) using safe Dijkstra legs. */
 export function planMultiStopRoute(
   start: LocationId,
   stops: readonly LocationId[],
@@ -156,6 +161,7 @@ export function planMultiStopRoute(
   };
 }
 
+/** Checks whether any remaining road segment in a vehicle's path from `pathIndex` onward is blocked. */
 export function isPathBlocked(
   path: readonly LocationId[],
   pathIndex: number,
@@ -171,6 +177,7 @@ export function isPathBlocked(
   return false;
 }
 
+/** Formats a sequence of location IDs into human-readable names joined by arrows. */
 export function formatPathNames(path: readonly LocationId[]): string {
   return path.map((id) => SEED_LOCATIONS[id]?.name ?? id).join(' → ');
 }

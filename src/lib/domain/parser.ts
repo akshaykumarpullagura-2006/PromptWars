@@ -1,3 +1,4 @@
+import { DEFAULT_ASSUMED_PEOPLE, MAX_PEOPLE_COUNT, MIN_CONFIDENCE_THRESHOLD } from './config';
 import { SEED_LOCATIONS } from './network';
 import type { IntakeOutput, LocationId, NeedType } from './types';
 
@@ -99,6 +100,7 @@ const PEOPLE_TOKENS = [
   'लोग',
 ];
 
+/** Normalizes Telugu and Devanagari numerals to ASCII digits. */
 export function normalizeIndicDigits(input: string): string {
   return input
     .replace(/[\u0C66-\u0C6F]/g, (c) => String(c.charCodeAt(0) - 0x0c66))
@@ -109,6 +111,7 @@ function hasAnyKeyword(text: string, keywords: readonly string[]): boolean {
   return keywords.some((kw) => text.includes(kw));
 }
 
+/** Detects whether a request is written in Telugu, Hindi, romanised Telugu, or English. */
 export function detectLanguage(raw: string): string {
   const lower = normalizeIndicDigits(raw).toLowerCase();
   if (/[\u0C00-\u0C7F]/.test(raw)) return 'Telugu';
@@ -202,6 +205,10 @@ export interface ParsedRequestResult {
   assumedNeed: boolean;
 }
 
+/**
+ * Deterministic multilingual fallback parser for English, Telugu, Hindi, and romanised Telugu.
+ * Extracts location (via table aliases + fuzzy matching), need types, people count, and vulnerable groups.
+ */
 export function parseRequestFallback(rawInput: string): ParsedRequestResult {
   const raw = rawInput.trim();
   const text = normalizeIndicDigits(raw).toLowerCase();
@@ -218,7 +225,7 @@ export function parseRequestFallback(rawInput: string): ParsedRequestResult {
     nums.push({ n: parseInt(match[0], 10), i: match.index, len: match[0].length });
   }
 
-  let peopleCount = 25;
+  let peopleCount = DEFAULT_ASSUMED_PEOPLE;
   let assumedPeople = true;
   if (nums.length > 0) {
     assumedPeople = false;
@@ -240,7 +247,10 @@ export function parseRequestFallback(rawInput: string): ParsedRequestResult {
         }
       }
     }
-    peopleCount = Math.max(1, Math.min(5000, bestNum ? bestNum.n : 25));
+    peopleCount = Math.max(
+      1,
+      Math.min(MAX_PEOPLE_COUNT, bestNum ? bestNum.n : DEFAULT_ASSUMED_PEOPLE),
+    );
   }
 
   const matchedNeeds = (Object.keys(NEEDS_META) as NeedType[])
@@ -272,7 +282,7 @@ export function parseRequestFallback(rawInput: string): ParsedRequestResult {
   if (!locationId) {
     clarifyingQuestion =
       'Which district or town in Telangana / Andhra Pradesh needs help? (e.g. Khammam, Tirupati, Kurnool, Visakhapatnam)';
-  } else if (confidence < 0.6) {
+  } else if (confidence < MIN_CONFIDENCE_THRESHOLD) {
     clarifyingQuestion = `Please confirm what supplies are needed in ${locationText ?? 'your area'} and approximately how many people need help.`;
   }
 

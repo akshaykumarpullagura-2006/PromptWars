@@ -1,8 +1,13 @@
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, List, Map as MapIcon } from 'lucide-react';
 import { I18N } from '../lib/i18n';
 import { useReliefStore } from '../store/useReliefStore';
 
-export function ChaosToolbar() {
+interface ChaosToolbarProps {
+  textView: boolean;
+  onToggleTextView: () => void;
+}
+
+export function ChaosToolbar({ textView, onToggleTextView }: ChaosToolbarProps) {
   const language = useReliefStore((s) => s.language);
   const role = useReliefStore((s) => s.role);
   const drillOn = useReliefStore((s) => s.drillOn);
@@ -17,12 +22,29 @@ export function ChaosToolbar() {
 
   const t = I18N[language];
 
+  const viewToggleBtn = (
+    <button
+      type="button"
+      onClick={onToggleTextView}
+      aria-pressed={textView}
+      className="ml-auto inline-flex items-center gap-1.5 border border-[#10232C] bg-white hover:bg-[#F1F6F8] text-xs font-semibold px-2.5 py-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-[#1F6FB2]"
+    >
+      {textView ? (
+        <MapIcon className="w-3.5 h-3.5" aria-hidden="true" />
+      ) : (
+        <List className="w-3.5 h-3.5" aria-hidden="true" />
+      )}
+      <span>{textView ? 'Map view' : 'Text view'}</span>
+    </button>
+  );
+
   if (role !== 'admin') {
     return (
-      <div className="bg-white border-b border-[#D5DFE3] px-3 py-2 text-xs text-[#425963] flex items-center justify-between">
+      <div className="bg-white border-b border-[#D5DFE3] px-3 py-2 text-xs text-[#425963] flex items-center justify-between gap-2">
         <span>
           Live coordination map (Coordinator/Admin controls active when signed in as Admin)
         </span>
+        {viewToggleBtn}
       </div>
     );
   }
@@ -90,6 +112,7 @@ export function ChaosToolbar() {
         >
           {t.reset}
         </button>
+        {viewToggleBtn}
       </div>
     </div>
   );

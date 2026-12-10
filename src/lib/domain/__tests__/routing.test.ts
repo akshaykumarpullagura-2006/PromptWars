@@ -44,6 +44,12 @@ describe('Dijkstra routing, mid-trip replanning & <100ms benchmark', () => {
     expect(replanned?.path).not.toContain('K-S');
   });
 
+  it('returns null when every road in the network is closed', () => {
+    const segs = createSeedSegments().map((s) => ({ ...s, status: 'closed' as const }));
+    expect(findShortestSafeRoute('H', 'K', segs)).toBeNull();
+    expect(planMultiStopRoute('H', ['W', 'K'], segs)).toBeNull();
+  });
+
   it('routes between distant hubs (Adilabad to Chittoor) in under 100ms', () => {
     const segs = createSeedSegments();
     const t0 = performance.now();

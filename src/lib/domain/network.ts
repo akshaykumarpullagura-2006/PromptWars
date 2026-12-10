@@ -1,8 +1,9 @@
+import { TRUCK_SPEED_KMH } from './config';
 import locationsData from './locations.generated.json';
 import roadsData from './roads.generated.json';
 import type { HubStock, LocationId, LocationNode, RoadSegment, Vehicle } from './types';
 
-export const TRUCK_SPEED_KMH = 40;
+export { TRUCK_SPEED_KMH };
 
 interface RawLocationJson {
   id: string;
@@ -54,10 +55,12 @@ export function haversineKm(
   return 2 * R * Math.asin(Math.sqrt(x));
 }
 
+/** Returns a canonical undirected edge ID (`A-B` with `A < B`). */
 export function edgeKey(a: LocationId, b: LocationId): string {
   return a < b ? `${a}-${b}` : `${b}-${a}`;
 }
 
+/** Creates the seeded road segments array from cached `roads.generated.json`. */
 export function createSeedSegments(): RoadSegment[] {
   return (roadsData.segments as RawRoadJson[]).map((s) => ({
     id: s.id,
@@ -109,6 +112,7 @@ export const REORDER_LEVELS: HubStock = {
   shelter: 8,
 };
 
+/** Creates the seeded fleet of vehicles stationed across regional logistics hubs. */
 export function createSeedVehicles(): Vehicle[] {
   const homes: readonly [string, LocationId][] = [
     ['V1', 'H'],
@@ -139,6 +143,34 @@ export function createSeedVehicles(): Vehicle[] {
     ['V26', 'KA_DWD'],
     ['V27', 'KA_MNG'],
     ['V28', 'KA_MNG'],
+    ['V29', 'TN_CHN'],
+    ['V30', 'TN_CHN'],
+    ['V31', 'KL_KOC'],
+    ['V32', 'KL_KOC'],
+    ['V33', 'MH_MUM'],
+    ['V34', 'MH_MUM'],
+    ['V35', 'MH_NGP'],
+    ['V36', 'MH_NGP'],
+    ['V37', 'GJ_AMD'],
+    ['V38', 'GJ_AMD'],
+    ['V39', 'MP_BPL'],
+    ['V40', 'MP_BPL'],
+    ['V41', 'CG_RPR'],
+    ['V42', 'CG_RPR'],
+    ['V43', 'OD_BBS'],
+    ['V44', 'OD_BBS'],
+    ['V45', 'WB_KOL'],
+    ['V46', 'WB_KOL'],
+    ['V47', 'BR_PAT'],
+    ['V48', 'BR_PAT'],
+    ['V49', 'RJ_JPR'],
+    ['V50', 'RJ_JPR'],
+    ['V51', 'UP_LKO'],
+    ['V52', 'UP_LKO'],
+    ['V53', 'DL_DEL'],
+    ['V54', 'DL_DEL'],
+    ['V55', 'AS_GHY'],
+    ['V56', 'AS_GHY'],
     ['V29', 'TN_CHN'],
     ['V30', 'TN_CHN'],
     ['V31', 'KL_KOC'],

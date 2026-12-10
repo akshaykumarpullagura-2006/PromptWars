@@ -8,6 +8,10 @@ export interface ReservationResult {
   lowStock: boolean;
 }
 
+/**
+ * Concurrency-safe in-memory inventory manager using per-hub-category async mutexes.
+ * In production Supabase, the Postgres `reserve_inventory_stock` RPC uses `SELECT ... FOR UPDATE`.
+ */
 export class InventoryService {
   private locks = new Map<string, Promise<void>>();
 

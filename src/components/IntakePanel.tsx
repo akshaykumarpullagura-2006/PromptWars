@@ -239,6 +239,8 @@ export function IntakePanel() {
                   <div className="text-xs text-[#425963] mt-0.5">
                     {NEEDS_META[o.needType].label} for {o.peopleCount} people · {o.language}
                     {o.vulnerableGroups.length > 0 && ` · ${o.vulnerableGroups.join(', ')}`}
+                    {o.assignedHubId &&
+                      ` · Hub: ${SEED_LOCATIONS[o.assignedHubId]?.name ?? o.assignedHubId}`}
                   </div>
 
                   <div className="text-xs bg-[#F3F7F8] rounded px-2 py-1 my-1.5 text-[#10232C] break-words">

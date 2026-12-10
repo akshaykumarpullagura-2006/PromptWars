@@ -1,16 +1,19 @@
-import { Globe, ShieldAlert, UserCheck } from 'lucide-react';
+import { Globe, HelpCircle, ShieldAlert, UserCheck } from 'lucide-react';
 import { I18N, formatSimTime } from '../lib/i18n';
 import type { LanguageCode } from '../lib/domain/types';
 import { useReliefStore } from '../store/useReliefStore';
 
 interface HeaderProps {
   onOpenAuth: () => void;
+  onOpenHowItWorks: () => void;
 }
 
-export function Header({ onOpenAuth }: HeaderProps) {
+export function Header({ onOpenAuth, onOpenHowItWorks }: HeaderProps) {
   const language = useReliefStore((s) => s.language);
   const setLanguage = useReliefStore((s) => s.setLanguage);
   const wxStatus = useReliefStore((s) => s.wxStatus);
+  const weatherLastUpdated = useReliefStore((s) => s.weatherLastUpdated);
+  const weatherStaleCount = useReliefStore((s) => s.weatherStaleCount);
   const drillOn = useReliefStore((s) => s.drillOn);
   const simHours = useReliefStore((s) => s.simHours);
   const role = useReliefStore((s) => s.role);
@@ -18,13 +21,22 @@ export function Header({ onOpenAuth }: HeaderProps) {
 
   const t = I18N[language];
 
-  const wxLabel = drillOn
+  const baseWxLabel = drillOn
     ? t.cycloneDrillOn
     : wxStatus === 'live'
       ? t.liveWeather
       : wxStatus === 'loading'
         ? t.loadingWeather
         : t.weatherOffline;
+
+  const wxMeta = [
+    weatherLastUpdated ? `updated ${weatherLastUpdated}` : null,
+    weatherStaleCount > 0 ? `${weatherStaleCount} stale` : null,
+  ]
+    .filter(Boolean)
+    .join(', ');
+
+  const wxLabel = wxMeta ? `${baseWxLabel} (${wxMeta})` : baseWxLabel;
 
   return (
     <header className="bg-[#10232C] text-white px-4 py-3 flex flex-wrap items-center gap-3 justify-between border-b border-[#1B3642]">
@@ -80,8 +92,17 @@ export function Header({ onOpenAuth }: HeaderProps) {
 
         <button
           type="button"
+          onClick={onOpenHowItWorks}
+          className="bg-[#1B3642] hover:bg-[#254959] px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-white"
+        >
+          <HelpCircle className="w-3.5 h-3.5 text-[#B9CCD4]" aria-hidden="true" />
+          <span>How it works</span>
+        </button>
+
+        <button
+          type="button"
           onClick={onOpenAuth}
-          className="bg-[#1B3642] hover:bg-[#254959] px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 font-medium transition-colors"
+          className="bg-[#1B3642] hover:bg-[#254959] px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-white"
         >
           <UserCheck className="w-3.5 h-3.5 text-[#4BD6A5]" aria-hidden="true" />
           <span>{userEmail ? `${role}` : `Role: ${role}`}</span>

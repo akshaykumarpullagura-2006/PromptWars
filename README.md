@@ -1,8 +1,16 @@
 # ReliefSwarm
 
-Production-grade multi-agent disaster relief and supply-chain coordination platform for India (initial region: Telangana & Andhra Pradesh).
+Production-grade multi-agent disaster relief and supply-chain coordination platform for India (full district coverage across Telangana, Andhra Pradesh & Karnataka, plus all mainland State/UT capitals and national hubs).
 
-Five specialized agents coordinate incoming multilingual relief requests (English, Telugu, Hindi, romanised Telugu), live weather risk scoring, atomic warehouse inventory, risk-weighted routing, and autonomous vehicle dispatch—with full human-in-the-loop override and audit logging.
+### Problem Statement Alignment
+
+| Problem Statement Phrase | Feature | Implementing File(s) |
+|---|---|---|
+| **Monitor weather conditions** | Batched Open-Meteo polling every 15m, 0–100 risk, stale flags, auto road closure at risk ≥ 85 | [weather-agent/index.ts](supabase/functions/weather-agent/index.ts), [weatherSlice.ts](src/store/slices/weatherSlice.ts), [scoring.ts](src/lib/domain/scoring.ts) |
+| **Vehicle locations** | Live GPS/interpolated truck markers, status (`idle`/`enroute`/`holding`/`broken`), fleet table | [NetworkMap.tsx](src/components/NetworkMap.tsx), [OperationsPanel.tsx](src/components/OperationsPanel.tsx), [simulationSlice.ts](src/store/slices/simulationSlice.ts) |
+| **Identify available supplies** | Per-hub stock tracking, low-stock alerts, atomic `SELECT ... FOR UPDATE` reservation | [inventory-agent/index.ts](supabase/functions/inventory-agent/index.ts), [inventory.ts](src/lib/domain/inventory.ts), [202612100001_initial_schema.sql](supabase/migrations/202612100001_initial_schema.sql) |
+| **Determine safe delivery routes** | Risk-weighted Dijkstra / ORS, avoided-legs tracking, mid-trip flood re-planning, airdrop escalation | [route-agent/index.ts](supabase/functions/route-agent/index.ts), [routing.ts](src/lib/domain/routing.ts) |
+| **Autonomously coordinate via specialised AI agents** | 5 DB-decoupled agents (`Intake`, `Weather`, `Inventory`, `Route`, `Dispatcher`), `agent_events` timeline & "Why this plan?" | [intake-agent/index.ts](supabase/functions/intake-agent/index.ts), [dispatcher-agent/index.ts](supabase/functions/dispatcher-agent/index.ts), [HowItWorksModal.tsx](src/components/HowItWorksModal.tsx) |
 
 ---
 
