@@ -7,27 +7,13 @@ interface ChaosToolbarProps {
   onToggleTextView: () => void;
 }
 
-export function ChaosToolbar({ textView, onToggleTextView }: ChaosToolbarProps) {
-  const language = useReliefStore((s) => s.language);
-  const role = useReliefStore((s) => s.role);
-  const drillOn = useReliefStore((s) => s.drillOn);
-  const demoRunning = useReliefStore((s) => s.demoRunning);
-  const setDrill = useReliefStore((s) => s.setDrill);
-  const runDemo = useReliefStore((s) => s.runDemo);
-  const chaosFloodRoad = useReliefStore((s) => s.chaosFloodRoad);
-  const chaosBreakTruck = useReliefStore((s) => s.chaosBreakTruck);
-  const chaosEmptyHub = useReliefStore((s) => s.chaosEmptyHub);
-  const restockAll = useReliefStore((s) => s.restockAll);
-  const resetNetwork = useReliefStore((s) => s.resetNetwork);
-
-  const t = I18N[language];
-
-  const viewToggleBtn = (
+function ViewToggleButton({ textView, onToggleTextView }: ChaosToolbarProps) {
+  return (
     <button
       type="button"
       onClick={onToggleTextView}
       aria-pressed={textView}
-      className="ml-auto inline-flex items-center gap-1.5 border border-[#10232C] bg-white hover:bg-[#F1F6F8] text-xs font-semibold px-2.5 py-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-[#1F6FB2]"
+      className="ml-auto inline-flex items-center gap-1.5 border border-[#10232C] bg-white hover:bg-[#F1F6F8] text-xs font-semibold px-2.5 py-1.5 rounded-lg"
     >
       {textView ? (
         <MapIcon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -37,21 +23,50 @@ export function ChaosToolbar({ textView, onToggleTextView }: ChaosToolbarProps) 
       <span>{textView ? 'Map view' : 'Text view'}</span>
     </button>
   );
+}
 
-  if (role !== 'admin') {
-    return (
-      <div className="bg-white border-b border-[#D5DFE3] px-3 py-2 text-xs text-[#425963] flex items-center justify-between gap-2">
-        <span>
-          Live coordination map (Coordinator/Admin controls active when signed in as Admin)
-        </span>
-        {viewToggleBtn}
-      </div>
-    );
-  }
+function ChaosActionButtons({ t }: { t: (typeof I18N)['en'] }) {
+  const chaosFloodRoad = useReliefStore((s) => s.chaosFloodRoad);
+  const chaosBreakTruck = useReliefStore((s) => s.chaosBreakTruck);
+  const chaosEmptyHub = useReliefStore((s) => s.chaosEmptyHub);
+  const restockAll = useReliefStore((s) => s.restockAll);
+  const resetNetwork = useReliefStore((s) => s.resetNetwork);
+
+  const actionBtns = [
+    { label: t.floodRoad, onClick: chaosFloodRoad },
+    { label: t.breakTruck, onClick: chaosBreakTruck },
+    { label: t.emptyWarehouse, onClick: chaosEmptyHub },
+    { label: t.restock, onClick: restockAll },
+    { label: t.reset, onClick: resetNetwork },
+  ];
+
+  return (
+    <>
+      {actionBtns.map((btn) => (
+        <button
+          key={btn.label}
+          type="button"
+          onClick={btn.onClick}
+          className="border border-[#10232C] bg-white hover:bg-[#F1F6F8] text-xs font-semibold px-2.5 py-1.5 rounded-lg"
+        >
+          {btn.label}
+        </button>
+      ))}
+    </>
+  );
+}
+
+function AdminChaosControls({ textView, onToggleTextView }: ChaosToolbarProps) {
+  const language = useReliefStore((s) => s.language);
+  const drillOn = useReliefStore((s) => s.drillOn);
+  const demoRunning = useReliefStore((s) => s.demoRunning);
+  const setDrill = useReliefStore((s) => s.setDrill);
+  const runDemo = useReliefStore((s) => s.runDemo);
+  const t = I18N[language];
 
   return (
     <div className="bg-white border-b border-[#D5DFE3]">
-      <div className="bg-[#FFF4E5] border-b border-[#F3D19E] px-3 py-1 flex items-center gap-2 text-[11px] font-bold text-[#8A4B08]">
+      <div className="bg-[#FFF4E5] border-b border-[#F3D19E] px-3 py-1 flex items-center gap-2 text-[11px] font-bold text-[#7D4705]">
         <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span>{t.simulatedBanner}</span>
       </div>
@@ -60,13 +75,10 @@ export function ChaosToolbar({ textView, onToggleTextView }: ChaosToolbarProps) 
           type="button"
           onClick={runDemo}
           disabled={demoRunning}
-          className="bg-[#D64933] hover:bg-[#B93A27] disabled:opacity-50 text-white font-semibold text-xs px-3 py-1.5 rounded-lg transition-colors"
+          className="bg-[#B93A27] hover:bg-[#9E2A1B] disabled:opacity-50 text-white font-semibold text-xs px-3 py-1.5 rounded-lg transition-colors"
         >
           {t.runDemo}
         </button>
-
-        <span className="w-px h-5 bg-[#D5DFE3] hidden sm:inline-block" aria-hidden="true" />
-
         <label className="flex items-center gap-1.5 text-xs font-semibold cursor-pointer select-none">
           <input
             type="checkbox"
@@ -76,44 +88,22 @@ export function ChaosToolbar({ textView, onToggleTextView }: ChaosToolbarProps) 
           />
           <span>{t.cycloneDrill}</span>
         </label>
-
-        <button
-          type="button"
-          onClick={chaosFloodRoad}
-          className="border border-[#10232C] bg-white hover:bg-[#F1F6F8] text-xs font-semibold px-2.5 py-1.5 rounded-lg"
-        >
-          {t.floodRoad}
-        </button>
-        <button
-          type="button"
-          onClick={chaosBreakTruck}
-          className="border border-[#10232C] bg-white hover:bg-[#F1F6F8] text-xs font-semibold px-2.5 py-1.5 rounded-lg"
-        >
-          {t.breakTruck}
-        </button>
-        <button
-          type="button"
-          onClick={chaosEmptyHub}
-          className="border border-[#10232C] bg-white hover:bg-[#F1F6F8] text-xs font-semibold px-2.5 py-1.5 rounded-lg"
-        >
-          {t.emptyWarehouse}
-        </button>
-        <button
-          type="button"
-          onClick={restockAll}
-          className="border border-[#10232C] bg-white hover:bg-[#F1F6F8] text-xs font-semibold px-2.5 py-1.5 rounded-lg"
-        >
-          {t.restock}
-        </button>
-        <button
-          type="button"
-          onClick={resetNetwork}
-          className="border border-[#10232C] bg-white hover:bg-[#F1F6F8] text-xs font-semibold px-2.5 py-1.5 rounded-lg"
-        >
-          {t.reset}
-        </button>
-        {viewToggleBtn}
+        <ChaosActionButtons t={t} />
+        <ViewToggleButton textView={textView} onToggleTextView={onToggleTextView} />
       </div>
     </div>
   );
+}
+
+export function ChaosToolbar({ textView, onToggleTextView }: ChaosToolbarProps) {
+  const role = useReliefStore((s) => s.role);
+  if (role !== 'admin') {
+    return (
+      <div className="bg-white border-b border-[#D5DFE3] px-3 py-2 text-xs text-[#425963] flex items-center justify-between gap-2">
+        <span>Live coordination map (Admin controls enabled in Admin role)</span>
+        <ViewToggleButton textView={textView} onToggleTextView={onToggleTextView} />
+      </div>
+    );
+  }
+  return <AdminChaosControls textView={textView} onToggleTextView={onToggleTextView} />;
 }

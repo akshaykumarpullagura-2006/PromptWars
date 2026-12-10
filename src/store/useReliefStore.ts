@@ -21,6 +21,70 @@ import type { ReliefState } from './types';
 
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
 
+function subscribeRealtime(): () => void {
+  if (!isSupabaseConfigured || !supabase) return () => {};
+  const channel = supabase
+    .channel('reliefswarm-live')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => {})
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'road_segments' }, () => {})
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'vehicles' }, () => {})
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_events' }, () => {})
+    .subscribe();
+
+  return () => {
+    void supabase?.removeChannel(channel);
+  };
+}
+
+const BOOT_EVENT: AgentEvent = {
+  id: 'ev-boot',
+  agentName: 'system',
+  orderId: null,
+  vehicleId: null,
+  eventType: 'system_ready',
+  reasoning: `Five agents online: Intake, Weather, Inventory, Route, and Dispatcher (${Object.keys(SEED_LOCATIONS).length} locations, ${HUB_IDS.length} hubs).`,
+  createdAtHours: DEFAULT_SIM_START_HOUR,
+};
+
+function showToastImpl(msg: string, set: (partial: Partial<ReliefState>) => void): void {
+  if (toastTimer) clearTimeout(toastTimer);
+  set({ toastMessage: msg });
+  toastTimer = setTimeout(() => set({ toastMessage: null }), TOAST_DURATION_MS);
+}
+
+interface AuditInput {
+  action: string;
+  targetTable: string;
+  targetId: string;
+  details: string;
+}
+
+function recordAuditImpl(
+  input: AuditInput,
+  set: (fn: (s: ReliefState) => Partial<ReliefState>) => void,
+  get: () => ReliefState,
+): void {
+  const entry: AuditEntry = {
+    id: makeId('aud'),
+    actorRole: get().role,
+    action: input.action,
+    targetTable: input.targetTable,
+    targetId: input.targetId,
+    details: input.details,
+    createdAt: new Date().toISOString(),
+  };
+  set((s) => ({ auditLog: [entry, ...s.auditLog].slice(0, MAX_AUDIT_LOG) }));
+  if (isSupabaseConfigured && supabase) {
+    void supabase.from('audit_log').insert({
+      actor_role: entry.actorRole,
+      action: entry.action,
+      target_table: entry.targetTable,
+      target_id: entry.targetId,
+      details: { message: input.details },
+    });
+  }
+}
+
 export const useReliefStore = create<ReliefState>((set, get, api) => ({
   language: 'en',
   userEmail: null,
@@ -29,17 +93,7 @@ export const useReliefStore = create<ReliefState>((set, get, api) => ({
   segments: createSeedSegments(),
   inventory: cloneInventory(),
   vehicles: createSeedVehicles(),
-  events: [
-    {
-      id: 'ev-boot',
-      agentName: 'system',
-      orderId: null,
-      vehicleId: null,
-      eventType: 'system_ready',
-      reasoning: `Five agents online: Intake, Weather, Inventory, Route, and Dispatcher (${Object.keys(SEED_LOCATIONS).length} locations, ${HUB_IDS.length} hubs).`,
-      createdAtHours: DEFAULT_SIM_START_HOUR,
-    },
-  ],
+  events: [BOOT_EVENT],
   auditLog: [],
   toastMessage: null,
   focusedLocationId: null,
@@ -48,12 +102,7 @@ export const useReliefStore = create<ReliefState>((set, get, api) => ({
   setRole: (role, email = null) => set({ role, userEmail: email }),
   clearToast: () => set({ toastMessage: null }),
   focusLocation: (focusedLocationId) => set({ focusedLocationId }),
-
-  showToast: (msg) => {
-    if (toastTimer) clearTimeout(toastTimer);
-    set({ toastMessage: msg });
-    toastTimer = setTimeout(() => set({ toastMessage: null }), TOAST_DURATION_MS);
-  },
+  showToast: (msg) => showToastImpl(msg, set),
 
   pushEvent: (agentName, eventType, reasoning, extra) => {
     const ev: AgentEvent = {
@@ -69,43 +118,10 @@ export const useReliefStore = create<ReliefState>((set, get, api) => ({
     set((s) => ({ events: [ev, ...s.events].slice(0, MAX_EVENTS_LOG) }));
   },
 
-  recordAudit: (action, targetTable, targetId, details) => {
-    const entry: AuditEntry = {
-      id: makeId('aud'),
-      actorRole: get().role,
-      action,
-      targetTable,
-      targetId,
-      details,
-      createdAt: new Date().toISOString(),
-    };
-    set((s) => ({ auditLog: [entry, ...s.auditLog].slice(0, MAX_AUDIT_LOG) }));
-    if (isSupabaseConfigured && supabase) {
-      void supabase.from('audit_log').insert({
-        actor_role: entry.actorRole,
-        action: entry.action,
-        target_table: entry.targetTable,
-        target_id: entry.targetId,
-        details: { message: details },
-      });
-    }
-  },
+  recordAudit: (action, targetTable, targetId, details) =>
+    recordAuditImpl({ action, targetTable, targetId, details }, set, get),
 
-  initRealtime: () => {
-    if (!isSupabaseConfigured || !supabase) return () => {};
-    const channel = supabase
-      .channel('reliefswarm-live')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => {})
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'road_segments' }, () => {})
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'vehicles' }, () => {})
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_events' }, () => {})
-      .subscribe();
-
-    return () => {
-      void supabase?.removeChannel(channel);
-    };
-  },
-
+  initRealtime: subscribeRealtime,
   ...createWeatherSlice(set, get, api),
   ...createOrdersSlice(set, get, api),
   ...createSimulationSlice(set, get, api),

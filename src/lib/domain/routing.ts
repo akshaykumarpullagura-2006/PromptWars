@@ -44,6 +44,93 @@ export function computePathKm(
   return { km, hasEstimatedDistance };
 }
 
+function pickNextNode(
+  nodes: readonly LocationId[],
+  dist: Record<string, number>,
+  visited: Set<LocationId>,
+): LocationId | null {
+  let u: LocationId | null = null;
+  let best = Infinity;
+  for (const k of nodes) {
+    const d = dist[k] ?? Infinity;
+    if (!visited.has(k) && d < best) {
+      best = d;
+      u = k;
+    }
+  }
+  return u;
+}
+
+function reconstructPath(
+  from: LocationId,
+  to: LocationId,
+  prev: Record<string, LocationId>,
+): LocationId[] {
+  const path: LocationId[] = [to];
+  let curr: LocationId = to;
+  while (curr !== from) {
+    const p = prev[curr];
+    if (!p) break;
+    path.unshift(p);
+    curr = p;
+  }
+  return path;
+}
+
+function findAvoidedSegments(
+  from: LocationId,
+  to: LocationId,
+  chosenPath: readonly LocationId[],
+  segments: readonly RoadSegment[],
+): string[] {
+  const raw = findShortestSafeRoute(from, to, segments, true);
+  if (!raw || raw.path.join(',') === chosenPath.join(',')) return [];
+
+  const avoided: string[] = [];
+  for (let i = 0; i < raw.path.length - 1; i++) {
+    const a = raw.path[i];
+    const b = raw.path[i + 1];
+    if (!a || !b) continue;
+    const seg = findSegment(segments, a, b);
+    if (seg && (isSegmentBlocked(seg) || seg.status === 'risky')) {
+      avoided.push(seg.id);
+    }
+  }
+  return avoided;
+}
+
+interface DijkstraCtx {
+  adj: Record<string, LocationId[]>;
+  segments: readonly RoadSegment[];
+  ignoreBlocks: boolean;
+  dist: Record<string, number>;
+  prev: Record<string, LocationId>;
+}
+
+function relaxNeighbors(u: LocationId, ctx: DijkstraCtx): void {
+  const baseDist = ctx.dist[u] ?? Infinity;
+  for (const v of ctx.adj[u] ?? []) {
+    const seg = findSegment(ctx.segments, u, v);
+    if (!seg || (!ctx.ignoreBlocks && isSegmentBlocked(seg))) continue;
+    const weight = ctx.ignoreBlocks ? seg.km : seg.km * (1 + (seg.risk / 100) * 3);
+    const nextDist = baseDist + weight;
+    if (nextDist < (ctx.dist[v] ?? Infinity)) {
+      ctx.dist[v] = nextDist;
+      ctx.prev[v] = u;
+    }
+  }
+}
+
+function runDijkstraLoop(to: LocationId, nodes: string[], ctx: DijkstraCtx): void {
+  const visited = new Set<LocationId>();
+  while (true) {
+    const u = pickNextNode(nodes, ctx.dist, visited);
+    if (u === null || u === to) break;
+    visited.add(u);
+    relaxNeighbors(u, ctx);
+  }
+}
+
 /** Computes the lowest risk-weighted Dijkstra path between two locations, excluding closed segments. */
 export function findShortestSafeRoute(
   from: LocationId,
@@ -55,74 +142,22 @@ export function findShortestSafeRoute(
   const nodes = Object.keys(adj);
   if (!adj[from] || !adj[to]) return null;
 
-  const dist: Record<string, number> = {};
+  const dist: Record<string, number> = Object.fromEntries(nodes.map((k) => [k, Infinity]));
   const prev: Record<string, LocationId> = {};
-  const visited = new Set<LocationId>();
-
-  for (const k of nodes) dist[k] = Infinity;
   dist[from] = 0;
 
-  while (true) {
-    let u: LocationId | null = null;
-    let best = Infinity;
-    for (const k of nodes) {
-      const d = dist[k] ?? Infinity;
-      if (!visited.has(k) && d < best) {
-        best = d;
-        u = k;
-      }
-    }
-    if (u === null || u === to) break;
-    visited.add(u);
+  runDijkstraLoop(to, nodes, { adj, segments, ignoreBlocks, dist, prev });
+  const finalCost = dist[to];
+  if (finalCost === undefined || finalCost === Infinity) return null;
 
-    for (const v of adj[u] ?? []) {
-      const seg = findSegment(segments, u, v);
-      if (!seg) continue;
-      if (!ignoreBlocks && isSegmentBlocked(seg)) continue;
-      const weight = ignoreBlocks ? seg.km : seg.km * (1 + (seg.risk / 100) * 3);
-      const nextDist = (dist[u] ?? Infinity) + weight;
-      if (nextDist < (dist[v] ?? Infinity)) {
-        dist[v] = nextDist;
-        prev[v] = u;
-      }
-    }
-  }
-
-  if ((dist[to] ?? Infinity) === Infinity) return null;
-
-  const path: LocationId[] = [to];
-  let curr: LocationId = to;
-  while (curr !== from) {
-    const p = prev[curr];
-    if (!p) break;
-    path.unshift(p);
-    curr = p;
-  }
-
+  const path = reconstructPath(from, to, prev);
   const { km, hasEstimatedDistance } = computePathKm(path, segments);
-  const avoidedSegments: string[] = [];
-
-  if (!ignoreBlocks) {
-    const raw = findShortestSafeRoute(from, to, segments, true);
-    if (raw && raw.path.join(',') !== path.join(',')) {
-      for (let i = 0; i < raw.path.length - 1; i++) {
-        const a = raw.path[i];
-        const b = raw.path[i + 1];
-        if (!a || !b) continue;
-        const seg = findSegment(segments, a, b);
-        if (seg && (isSegmentBlocked(seg) || seg.status === 'risky')) {
-          avoidedSegments.push(seg.id);
-        }
-      }
-    }
-  }
-
   return {
     path,
-    cost: dist[to] ?? Infinity,
+    cost: finalCost,
     km,
     etaHours: Number((km / TRUCK_SPEED_KMH).toFixed(2)),
-    avoidedSegments,
+    avoidedSegments: ignoreBlocks ? [] : findAvoidedSegments(from, to, path, segments),
     hasEstimatedDistance,
   };
 }

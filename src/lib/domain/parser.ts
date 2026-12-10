@@ -139,28 +139,21 @@ function levenshtein(a: string, b: string): number {
   return dp[n] ?? 99;
 }
 
-/**
- * Dynamically builds lookup aliases from SEED_LOCATIONS (no second hardcoded list).
- * Supports exact substring matching + bounded Levenshtein fuzzy matching for misspellings.
- */
-function matchLocationFromTable(text: string): { id: LocationId | null; text: string | null } {
+function findExactAliasMatch(text: string): { id: LocationId | null; text: string | null } {
   let locationId: LocationId | null = null;
   let locationText: string | null = null;
   let bestPos = Number.POSITIVE_INFINITY;
 
-  // 1. Exact alias substring match (longest/earliest wins)
   for (const loc of Object.values(SEED_LOCATIONS)) {
-    const allAliases = Array.from(
-      new Set([
-        loc.name.toLowerCase(),
-        loc.district.toLowerCase(),
-        loc.name_te,
-        loc.name_hi,
-        ...loc.aliases,
-      ]),
-    );
-    for (const alias of allAliases) {
-      if (!alias || alias.length < 3) continue;
+    const aliases = new Set([
+      loc.name.toLowerCase(),
+      loc.district.toLowerCase(),
+      loc.name_te,
+      loc.name_hi,
+      ...loc.aliases,
+    ]);
+    for (const alias of aliases) {
+      if (alias.length < 3) continue;
       const idx = text.indexOf(alias.toLowerCase());
       if (idx >= 0 && idx < bestPos) {
         bestPos = idx;
@@ -169,33 +162,106 @@ function matchLocationFromTable(text: string): { id: LocationId | null; text: st
       }
     }
   }
+  return { id: locationId, text: locationText };
+}
 
-  if (locationId) return { id: locationId, text: locationText };
+function bestWordDistance(words: readonly string[], alias: string): number {
+  let min = Infinity;
+  for (const word of words) {
+    const d = levenshtein(word, alias);
+    if (d < min) min = d;
+  }
+  return min;
+}
 
-  // 2. Fuzzy match (edit distance <= 1 for 5-7 char tokens, <= 2 for >= 8 char tokens)
+function findFuzzyWordMatch(words: string[]): { id: LocationId | null; text: string | null } {
+  let bestId: LocationId | null = null;
+  let bestText: string | null = null;
+  let bestDist = 3;
+
+  for (const loc of Object.values(SEED_LOCATIONS)) {
+    const aliases = [loc.name.toLowerCase(), ...loc.aliases].filter((a) => a.length >= 5);
+    for (const alias of aliases) {
+      const maxAllowed = alias.length >= 8 ? 2 : 1;
+      const d = bestWordDistance(words, alias.toLowerCase());
+      if (d <= maxAllowed && d < bestDist) {
+        bestDist = d;
+        bestId = loc.id;
+        bestText = loc.name;
+      }
+    }
+  }
+  return { id: bestId, text: bestText };
+}
+
+function matchLocationFromTable(text: string): { id: LocationId | null; text: string | null } {
+  const exact = findExactAliasMatch(text);
+  if (exact.id) return exact;
+
   const words = text
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .split(/\s+/)
     .filter((w) => w.length >= 5);
+  return findFuzzyWordMatch(words);
+}
 
-  let bestDist = 3;
-  for (const word of words) {
-    for (const loc of Object.values(SEED_LOCATIONS)) {
-      const allAliases = [loc.name.toLowerCase(), ...loc.aliases];
-      for (const alias of allAliases) {
-        if (alias.length < 5) continue;
-        const maxAllowed = alias.length >= 8 ? 2 : 1;
-        const d = levenshtein(word, alias.toLowerCase());
-        if (d <= maxAllowed && d < bestDist) {
-          bestDist = d;
-          locationId = loc.id;
-          locationText = loc.name;
-        }
-      }
+interface NumToken {
+  n: number;
+  i: number;
+  len: number;
+}
+
+function extractNumbers(text: string): NumToken[] {
+  const nums: NumToken[] = [];
+  const numRegex = /\d+/g;
+  let match: RegExpExecArray | null;
+  while ((match = numRegex.exec(text)) !== null) {
+    nums.push({ n: parseInt(match[0], 10), i: match.index, len: match[0].length });
+  }
+  return nums;
+}
+
+function minDistanceToPeopleToken(text: string, num: NumToken): number {
+  let best = Number.POSITIVE_INFINITY;
+  for (const token of PEOPLE_TOKENS) {
+    let j = text.indexOf(token);
+    while (j >= 0) {
+      const dist = Math.min(Math.abs(j - (num.i + num.len)), Math.abs(num.i - (j + token.length)));
+      if (dist < best) best = dist;
+      j = text.indexOf(token, j + 1);
     }
   }
+  return best;
+}
 
-  return { id: locationId, text: locationText };
+function extractPeopleCount(text: string): { peopleCount: number; assumedPeople: boolean } {
+  const nums = extractNumbers(text);
+  if (nums.length === 0) return { peopleCount: DEFAULT_ASSUMED_PEOPLE, assumedPeople: true };
+
+  let bestNum = nums[0];
+  let bestDist = Number.POSITIVE_INFINITY;
+  for (const num of nums) {
+    const dist = minDistanceToPeopleToken(text, num);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestNum = num;
+    }
+  }
+  const rawVal = bestNum ? bestNum.n : DEFAULT_ASSUMED_PEOPLE;
+  return { peopleCount: Math.max(1, Math.min(MAX_PEOPLE_COUNT, rawVal)), assumedPeople: false };
+}
+
+function computeConfidence(
+  raw: string,
+  locationId: string | null,
+  assumedNeed: boolean,
+  assumedPeople: boolean,
+): number {
+  if (!raw || raw.length < 4) return 0.1;
+  if (!locationId) return 0.35;
+  if (assumedNeed && assumedPeople) return 0.55;
+  if (assumedNeed || assumedPeople) return 0.72;
+  return 0.85;
 }
 
 export interface ParsedRequestResult {
@@ -213,70 +279,28 @@ export function parseRequestFallback(rawInput: string): ParsedRequestResult {
   const raw = rawInput.trim();
   const text = normalizeIndicDigits(raw).toLowerCase();
   const language = detectLanguage(raw);
-
-  const matched = matchLocationFromTable(text);
-  const locationId = matched.id;
-  const locationText = matched.text;
-
-  const nums: { n: number; i: number; len: number }[] = [];
-  const numRegex = /\d+/g;
-  let match: RegExpExecArray | null;
-  while ((match = numRegex.exec(text)) !== null) {
-    nums.push({ n: parseInt(match[0], 10), i: match.index, len: match[0].length });
-  }
-
-  let peopleCount = DEFAULT_ASSUMED_PEOPLE;
-  let assumedPeople = true;
-  if (nums.length > 0) {
-    assumedPeople = false;
-    let bestNum = nums[0];
-    let bestDist = Number.POSITIVE_INFINITY;
-    for (const num of nums) {
-      for (const token of PEOPLE_TOKENS) {
-        let j = text.indexOf(token);
-        while (j >= 0) {
-          const dist = Math.min(
-            Math.abs(j - (num.i + num.len)),
-            Math.abs(num.i - (j + token.length)),
-          );
-          if (dist < bestDist) {
-            bestDist = dist;
-            bestNum = num;
-          }
-          j = text.indexOf(token, j + 1);
-        }
-      }
-    }
-    peopleCount = Math.max(
-      1,
-      Math.min(MAX_PEOPLE_COUNT, bestNum ? bestNum.n : DEFAULT_ASSUMED_PEOPLE),
-    );
-  }
+  const { id: locationId, text: locationText } = matchLocationFromTable(text);
+  const { peopleCount, assumedPeople } = extractPeopleCount(text);
 
   const matchedNeeds = (Object.keys(NEEDS_META) as NeedType[])
     .filter((k) => hasAnyKeyword(text, NEEDS_META[k].keywords))
     .sort((a, b) => NEEDS_META[b].weight - NEEDS_META[a].weight)
     .slice(0, 2);
 
-  let assumedNeed = false;
-  const needs: NeedType[] = matchedNeeds.length > 0 ? matchedNeeds : ['water'];
-  if (matchedNeeds.length === 0) {
-    assumedNeed = true;
-  }
-
+  const assumedNeed = matchedNeeds.length === 0;
+  const needs: NeedType[] = assumedNeed ? ['water'] : matchedNeeds;
   const vulnerableGroups = VULNERABLE_GROUPS.filter((v) => hasAnyKeyword(text, v.keywords)).map(
     (v) => v.key,
   );
 
   const topNeed = needs[0] ?? 'water';
-  const baseUrgency = topNeed === 'rescue' ? 5 : topNeed === 'medicine' ? 4 : 3;
-  const urgency = Math.min(5, Math.max(1, baseUrgency + (vulnerableGroups.length > 0 ? 1 : 0)));
+  let baseUrgency = 3;
+  if (topNeed === 'rescue') baseUrgency = 5;
+  else if (topNeed === 'medicine') baseUrgency = 4;
 
-  let confidence = 0.85;
-  if (!raw || raw.length < 4) confidence = 0.1;
-  else if (!locationId) confidence = 0.35;
-  else if (assumedNeed && assumedPeople) confidence = 0.55;
-  else if (assumedNeed || assumedPeople) confidence = 0.72;
+  const vulnInc = vulnerableGroups.length > 0 ? 1 : 0;
+  const urgency = Math.min(5, Math.max(1, baseUrgency + vulnInc));
+  const confidence = computeConfidence(raw, locationId, assumedNeed, assumedPeople);
 
   let clarifyingQuestion: string | null = null;
   if (!locationId) {
