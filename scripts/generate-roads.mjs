@@ -78,6 +78,12 @@ const NH_CORRIDORS = [
   ['TG_NLG', 'AP_NRS'],
   ['TG_NGK', 'AP_NRS'],
   ['TG_NLG', 'AP_GNT'],
+  // Telangana-North AP Agency & Eastern Ghats corridors
+  ['B', 'AP_PDR'],
+  ['B', 'AP_KKD'],
+  ['R', 'AP_PDR'],
+  ['TG_MLG', 'B'],
+  ['TG_BHP', 'TG_ASF'],
   // Telangana internal corridors
   ['TG_KRM', 'TG_SDP'],
   ['TG_SDP', 'H'],
