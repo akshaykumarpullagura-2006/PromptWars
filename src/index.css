@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+  --display: 'Bricolage Grotesque', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --body: 'Figtree', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--body);
+  background-color: #edf2f4;
+  color: #10232c;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--display);
+}
+
+.nd-marker {
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 1.5px #10232c;
+}
+
+.nd-pending {
+  animation: pulse-ring 1.4s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow:
+      0 0 0 1.5px #10232c,
+      0 0 0 0 rgba(214, 73, 51, 0.7);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 1.5px #10232c,
+      0 0 0 16px rgba(214, 73, 51, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nd-pending {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.leaflet-tooltip.node-tooltip {
+  background: #ffffff;
+  border: 1px solid #d5dfe3;
+  color: #10232c;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 11px;
+  padding: 2px 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
