@@ -70,6 +70,14 @@ const NH_CORRIDORS = [
   ['AP_ATP', 'AP_KDP'],
   ['AP_ONG', 'AP_NRS'],
   ['AP_GNT', 'AP_NRS'],
+  // Central AP & Rayalaseema-Coastal cross-corridors (Markapur / Nallamala gap)
+  ['AP_NRS', 'AP_NDL'],
+  ['AP_ONG', 'AP_NDL'],
+  ['AP_ONG', 'AP_KDP'],
+  ['AP_NLR', 'AP_NDL'],
+  ['TG_NLG', 'AP_NRS'],
+  ['TG_NGK', 'AP_NRS'],
+  ['TG_NLG', 'AP_GNT'],
   // Telangana internal corridors
   ['TG_KRM', 'TG_SDP'],
   ['TG_SDP', 'H'],

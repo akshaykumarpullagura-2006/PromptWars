@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T06:51:02.124Z",
+  "generatedAt": "2026-12-10T07:01:57.100Z",
   "orsUsedCount": 0,
-  "totalSegments": 129,
+  "totalSegments": 136,
   "segments": [
     {
       "id": "AP_AKP-AP_KKD",
@@ -165,6 +165,13 @@
       "distanceSource": "estimated"
     },
     {
+      "id": "AP_GNT-TG_NLG",
+      "fromId": "AP_GNT",
+      "toId": "TG_NLG",
+      "km": 195,
+      "distanceSource": "estimated"
+    },
+    {
       "id": "AP_GNT-V",
       "fromId": "AP_GNT",
       "toId": "V",
@@ -183,6 +190,13 @@
       "fromId": "AP_KDP",
       "toId": "AP_NLR",
       "km": 161,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_KDP-AP_ONG",
+      "fromId": "AP_KDP",
+      "toId": "AP_ONG",
+      "km": 224,
       "distanceSource": "estimated"
     },
     {
@@ -249,6 +263,27 @@
       "distanceSource": "estimated"
     },
     {
+      "id": "AP_NDL-AP_NLR",
+      "fromId": "AP_NDL",
+      "toId": "AP_NLR",
+      "km": 253,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_NDL-AP_NRS",
+      "fromId": "AP_NDL",
+      "toId": "AP_NRS",
+      "km": 241,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_NDL-AP_ONG",
+      "fromId": "AP_NDL",
+      "toId": "AP_ONG",
+      "km": 215,
+      "distanceSource": "estimated"
+    },
+    {
       "id": "AP_NDL-TG_NGK",
       "fromId": "AP_NDL",
       "toId": "TG_NGK",
@@ -281,6 +316,20 @@
       "fromId": "AP_NRS",
       "toId": "AP_ONG",
       "km": 104,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_NRS-TG_NGK",
+      "fromId": "AP_NRS",
+      "toId": "TG_NGK",
+      "km": 188,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_NRS-TG_NLG",
+      "fromId": "AP_NRS",
+      "toId": "TG_NLG",
+      "km": 157,
       "distanceSource": "estimated"
     },
     {
