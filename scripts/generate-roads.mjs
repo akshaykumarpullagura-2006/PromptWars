@@ -128,6 +128,90 @@ const NH_CORRIDORS = [
   ['AP_ATP', 'KA_BLY'],
   ['AP_PTP', 'KA_CBP'],
   ['AP_CTR', 'KA_KLR'],
+  // South India links (TN, PY, KL)
+  ['AP_TPT', 'TN_CHN'],
+  ['AP_CTR', 'TN_CHN'],
+  ['KA_BLR', 'TN_CHN'],
+  ['KA_BLR', 'TN_CBE'],
+  ['KA_CJR', 'TN_CBE'],
+  ['TN_CHN', 'PY_PDY'],
+  ['PY_PDY', 'TN_TRY'],
+  ['TN_TRY', 'TN_MDU'],
+  ['TN_CBE', 'TN_TRY'],
+  ['TN_CBE', 'KL_KOC'],
+  ['TN_MDU', 'KL_TVM'],
+  ['KL_TVM', 'KL_KOC'],
+  ['KL_KOC', 'KL_KZK'],
+  ['KL_KZK', 'KA_MYS'],
+  ['KL_KZK', 'KA_MNG'],
+  // West India links (GA, MH, DN, GJ)
+  ['KA_KWR', 'GA_PNJ'],
+  ['KA_BGM', 'GA_PNJ'],
+  ['KA_BGM', 'MH_PUN'],
+  ['KA_VJP', 'MH_PUN'],
+  ['KA_KLB', 'MH_PUN'],
+  ['MH_PUN', 'MH_MUM'],
+  ['MH_MUM', 'MH_NSK'],
+  ['MH_MUM', 'DN_DMN'],
+  ['DN_DMN', 'GJ_SRT'],
+  ['GJ_SRT', 'GJ_AMD'],
+  ['GJ_AMD', 'GJ_GNR'],
+  ['GJ_AMD', 'GJ_RJK'],
+  ['GJ_GNR', 'RJ_JDP'],
+  ['GJ_GNR', 'RJ_JPR'],
+  // Central & East India links (CG, OD, WB, JH, BR, MP)
+  ['TG_ADL', 'MH_NGP'],
+  ['TG_ASF', 'MH_NGP'],
+  ['MH_NGP', 'MH_NSK'],
+  ['MH_NGP', 'MP_BPL'],
+  ['MH_NGP', 'MP_JBP'],
+  ['MH_NGP', 'CG_RPR'],
+  ['TG_BHP', 'CG_JDP'],
+  ['AP_PDR', 'CG_JDP'],
+  ['AP_VZM', 'CG_JDP'],
+  ['CG_JDP', 'CG_RPR'],
+  ['CG_RPR', 'OD_SBP'],
+  ['OD_SBP', 'OD_BBS'],
+  ['AP_SKL', 'OD_BBS'],
+  ['OD_BBS', 'WB_KOL'],
+  ['OD_SBP', 'JH_RNC'],
+  ['CG_RPR', 'MP_JBP'],
+  ['WB_KOL', 'JH_RNC'],
+  ['WB_KOL', 'WB_SLG'],
+  ['JH_RNC', 'BR_PAT'],
+  ['BR_PAT', 'WB_SLG'],
+  ['WB_SLG', 'SK_GTK'],
+  // North India links (MP, RJ, UP, DL, CH, PB, UK, HP, JK, LA)
+  ['MP_BPL', 'MP_IDR'],
+  ['MP_IDR', 'GJ_AMD'],
+  ['MP_BPL', 'MP_JBP'],
+  ['MP_BPL', 'UP_AGR'],
+  ['MP_JBP', 'UP_VNS'],
+  ['UP_VNS', 'BR_PAT'],
+  ['UP_VNS', 'UP_LKO'],
+  ['UP_LKO', 'UP_AGR'],
+  ['UP_AGR', 'RJ_JPR'],
+  ['UP_AGR', 'DL_DEL'],
+  ['RJ_JPR', 'DL_DEL'],
+  ['RJ_JPR', 'RJ_JDP'],
+  ['DL_DEL', 'CH_CHD'],
+  ['DL_DEL', 'UK_DDN'],
+  ['CH_CHD', 'UK_DDN'],
+  ['CH_CHD', 'HP_SML'],
+  ['CH_CHD', 'PB_LDH'],
+  ['PB_LDH', 'JK_JMU'],
+  ['JK_JMU', 'JK_SXR'],
+  ['JK_SXR', 'LA_LEH'],
+  ['HP_SML', 'LA_LEH'],
+  // Northeast India links
+  ['WB_SLG', 'AS_GHY'],
+  ['AS_GHY', 'ML_SHL'],
+  ['AS_GHY', 'AR_ITN'],
+  ['AS_GHY', 'NL_KHM'],
+  ['NL_KHM', 'MN_IMP'],
+  ['MN_IMP', 'MZ_AZL'],
+  ['ML_SHL', 'TR_AGT'],
+  ['TR_AGT', 'MZ_AZL'],
   // Telangana internal corridors
   ['TG_KRM', 'TG_SDP'],
   ['TG_SDP', 'H'],
@@ -208,12 +292,15 @@ async function main() {
   for (const [u, v] of ORIGINAL_EDGES) addEdge(u, v);
   for (const [u, v] of NH_CORRIDORS) addEdge(u, v);
 
-  // k=3 nearest neighbours per node (max 200 km estimated)
+  // k=3 nearest neighbours per node (max 450 km national, 200 km south)
   for (const a of locations) {
+    const isSouth =
+      a.state === 'Telangana' || a.state === 'Andhra Pradesh' || a.state === 'Karnataka';
+    const maxKm = isSouth ? 200 : 450;
     const neighbors = locations
       .filter((b) => b.id !== a.id)
       .map((b) => ({ id: b.id, km: Math.round(haversineKm(a, b) * 1.28) }))
-      .filter((n) => n.km <= 200)
+      .filter((n) => n.km <= maxKm)
       .sort((x, y) => x.km - y.km)
       .slice(0, 3);
     for (const n of neighbors) addEdge(a.id, n.id);

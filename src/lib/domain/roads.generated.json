@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T07:13:41.933Z",
+  "generatedAt": "2026-12-10T07:19:03.650Z",
   "orsUsedCount": 0,
-  "totalSegments": 206,
+  "totalSegments": 317,
   "segments": [
     {
       "id": "AP_AKP-AP_KKD",
@@ -155,6 +155,13 @@
       "fromId": "AP_CTR",
       "toId": "KA_KLR",
       "km": 115,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_CTR-TN_CHN",
+      "fromId": "AP_CTR",
+      "toId": "TN_CHN",
+      "km": 165,
       "distanceSource": "estimated"
     },
     {
@@ -340,6 +347,13 @@
       "distanceSource": "estimated"
     },
     {
+      "id": "AP_NLR-TN_CHN",
+      "fromId": "AP_NLR",
+      "toId": "TN_CHN",
+      "km": 199,
+      "distanceSource": "estimated"
+    },
+    {
       "id": "AP_NRS-AP_ONG",
       "fromId": "AP_NRS",
       "toId": "AP_ONG",
@@ -396,6 +410,13 @@
       "distanceSource": "estimated"
     },
     {
+      "id": "AP_PDR-CG_JDP",
+      "fromId": "AP_PDR",
+      "toId": "CG_JDP",
+      "km": 167,
+      "distanceSource": "estimated"
+    },
+    {
       "id": "AP_PDR-R",
       "fromId": "AP_PDR",
       "toId": "R",
@@ -438,6 +459,20 @@
       "distanceSource": "estimated"
     },
     {
+      "id": "AP_PVP-CG_JDP",
+      "fromId": "AP_PVP",
+      "toId": "CG_JDP",
+      "km": 194,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_PVP-OD_BBS",
+      "fromId": "AP_PVP",
+      "toId": "OD_BBS",
+      "km": 386,
+      "distanceSource": "estimated"
+    },
+    {
       "id": "AP_RYC-AP_TPT",
       "fromId": "AP_RYC",
       "toId": "AP_TPT",
@@ -459,10 +494,87 @@
       "distanceSource": "estimated"
     },
     {
+      "id": "AP_SKL-OD_BBS",
+      "fromId": "AP_SKL",
+      "toId": "OD_BBS",
+      "km": 383,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_TPT-TN_CHN",
+      "fromId": "AP_TPT",
+      "toId": "TN_CHN",
+      "km": 142,
+      "distanceSource": "estimated"
+    },
+    {
       "id": "AP_VSP-AP_VZM",
       "fromId": "AP_VSP",
       "toId": "AP_VZM",
       "km": 62,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_VZM-CG_JDP",
+      "fromId": "AP_VZM",
+      "toId": "CG_JDP",
+      "km": 233,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AR_ITN-AS_GHY",
+      "fromId": "AR_ITN",
+      "toId": "AS_GHY",
+      "km": 271,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AR_ITN-ML_SHL",
+      "fromId": "AR_ITN",
+      "toId": "ML_SHL",
+      "km": 310,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AR_ITN-NL_KHM",
+      "fromId": "AR_ITN",
+      "toId": "NL_KHM",
+      "km": 213,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AS_GHY-ML_SHL",
+      "fromId": "AS_GHY",
+      "toId": "ML_SHL",
+      "km": 88,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AS_GHY-NL_KHM",
+      "fromId": "AS_GHY",
+      "toId": "NL_KHM",
+      "km": 309,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AS_GHY-SK_GTK",
+      "fromId": "AS_GHY",
+      "toId": "SK_GTK",
+      "km": 431,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AS_GHY-TR_AGT",
+      "fromId": "AS_GHY",
+      "toId": "TR_AGT",
+      "km": 340,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AS_GHY-WB_SLG",
+      "fromId": "AS_GHY",
+      "toId": "WB_SLG",
+      "km": 430,
       "distanceSource": "estimated"
     },
     {
@@ -494,6 +606,139 @@
       "distanceSource": "estimated"
     },
     {
+      "id": "BR_PAT-JH_RNC",
+      "fromId": "BR_PAT",
+      "toId": "JH_RNC",
+      "km": 320,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "BR_PAT-UP_VNS",
+      "fromId": "BR_PAT",
+      "toId": "UP_VNS",
+      "km": 275,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "BR_PAT-WB_SLG",
+      "fromId": "BR_PAT",
+      "toId": "WB_SLG",
+      "km": 451,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "CG_JDP-CG_RPR",
+      "fromId": "CG_JDP",
+      "toId": "CG_RPR",
+      "km": 311,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "CG_JDP-TG_BHP",
+      "fromId": "CG_JDP",
+      "toId": "TG_BHP",
+      "km": 305,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "CG_RPR-MH_NGP",
+      "fromId": "CG_RPR",
+      "toId": "MH_NGP",
+      "km": 339,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "CG_RPR-MP_JBP",
+      "fromId": "CG_RPR",
+      "toId": "MP_JBP",
+      "km": 355,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "CG_RPR-OD_SBP",
+      "fromId": "CG_RPR",
+      "toId": "OD_SBP",
+      "km": 312,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "CH_CHD-DL_DEL",
+      "fromId": "CH_CHD",
+      "toId": "DL_DEL",
+      "km": 306,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "CH_CHD-HP_SML",
+      "fromId": "CH_CHD",
+      "toId": "HP_SML",
+      "km": 71,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "CH_CHD-PB_LDH",
+      "fromId": "CH_CHD",
+      "toId": "PB_LDH",
+      "km": 116,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "CH_CHD-UK_DDN",
+      "fromId": "CH_CHD",
+      "toId": "UK_DDN",
+      "km": 165,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "DL_DEL-RJ_JPR",
+      "fromId": "DL_DEL",
+      "toId": "RJ_JPR",
+      "km": 298,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "DL_DEL-UK_DDN",
+      "fromId": "DL_DEL",
+      "toId": "UK_DDN",
+      "km": 265,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "DL_DEL-UP_AGR",
+      "fromId": "DL_DEL",
+      "toId": "UP_AGR",
+      "km": 228,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "DN_DMN-GJ_SRT",
+      "fromId": "DN_DMN",
+      "toId": "GJ_SRT",
+      "km": 113,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "DN_DMN-MH_MUM",
+      "fromId": "DN_DMN",
+      "toId": "MH_MUM",
+      "km": 194,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "DN_DMN-MH_NSK",
+      "fromId": "DN_DMN",
+      "toId": "MH_NSK",
+      "km": 140,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "DN_DMN-MH_PUN",
+      "fromId": "DN_DMN",
+      "toId": "MH_PUN",
+      "km": 303,
+      "distanceSource": "estimated"
+    },
+    {
       "id": "E-R",
       "fromId": "E",
       "toId": "R",
@@ -505,6 +750,104 @@
       "fromId": "E",
       "toId": "V",
       "km": 72,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GA_PNJ-KA_BGM",
+      "fromId": "GA_PNJ",
+      "toId": "KA_BGM",
+      "km": 173,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GA_PNJ-KA_DWD",
+      "fromId": "GA_PNJ",
+      "toId": "KA_DWD",
+      "km": 180,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GA_PNJ-KA_KWR",
+      "fromId": "GA_PNJ",
+      "toId": "KA_KWR",
+      "km": 106,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GJ_AMD-GJ_GNR",
+      "fromId": "GJ_AMD",
+      "toId": "GJ_GNR",
+      "km": 30,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GJ_AMD-GJ_RJK",
+      "fromId": "GJ_AMD",
+      "toId": "GJ_RJK",
+      "km": 255,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GJ_AMD-GJ_SRT",
+      "fromId": "GJ_AMD",
+      "toId": "GJ_SRT",
+      "km": 260,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GJ_AMD-MP_IDR",
+      "fromId": "GJ_AMD",
+      "toId": "MP_IDR",
+      "km": 433,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GJ_GNR-GJ_RJK",
+      "fromId": "GJ_GNR",
+      "toId": "GJ_RJK",
+      "km": 275,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GJ_GNR-GJ_SRT",
+      "fromId": "GJ_GNR",
+      "toId": "GJ_SRT",
+      "km": 288,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GJ_GNR-MP_IDR",
+      "fromId": "GJ_GNR",
+      "toId": "MP_IDR",
+      "km": 428,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GJ_GNR-RJ_JDP",
+      "fromId": "GJ_GNR",
+      "toId": "RJ_JDP",
+      "km": 440,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GJ_GNR-RJ_JPR",
+      "fromId": "GJ_GNR",
+      "toId": "RJ_JPR",
+      "km": 666,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GJ_RJK-GJ_SRT",
+      "fromId": "GJ_RJK",
+      "toId": "GJ_SRT",
+      "km": 310,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "GJ_SRT-MH_NSK",
+      "fromId": "GJ_SRT",
+      "toId": "MH_NSK",
+      "km": 213,
       "distanceSource": "estimated"
     },
     {
@@ -568,6 +911,83 @@
       "fromId": "H",
       "toId": "W",
       "km": 176,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "HP_SML-JK_JMU",
+      "fromId": "HP_SML",
+      "toId": "JK_JMU",
+      "km": 362,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "HP_SML-LA_LEH",
+      "fromId": "HP_SML",
+      "toId": "LA_LEH",
+      "km": 438,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "HP_SML-PB_LDH",
+      "fromId": "HP_SML",
+      "toId": "PB_LDH",
+      "km": 163,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "HP_SML-UK_DDN",
+      "fromId": "HP_SML",
+      "toId": "UK_DDN",
+      "km": 154,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "JH_RNC-OD_SBP",
+      "fromId": "JH_RNC",
+      "toId": "OD_SBP",
+      "km": 323,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "JH_RNC-UP_VNS",
+      "fromId": "JH_RNC",
+      "toId": "UP_VNS",
+      "km": 411,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "JH_RNC-WB_KOL",
+      "fromId": "JH_RNC",
+      "toId": "WB_KOL",
+      "km": 414,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "JK_JMU-JK_SXR",
+      "fromId": "JK_JMU",
+      "toId": "JK_SXR",
+      "km": 193,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "JK_JMU-LA_LEH",
+      "fromId": "JK_JMU",
+      "toId": "LA_LEH",
+      "km": 384,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "JK_JMU-PB_LDH",
+      "fromId": "JK_JMU",
+      "toId": "PB_LDH",
+      "km": 284,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "JK_SXR-LA_LEH",
+      "fromId": "JK_SXR",
+      "toId": "LA_LEH",
+      "km": 326,
       "distanceSource": "estimated"
     },
     {
@@ -662,6 +1082,13 @@
       "distanceSource": "estimated"
     },
     {
+      "id": "KA_BGM-MH_PUN",
+      "fromId": "KA_BGM",
+      "toId": "MH_PUN",
+      "km": 364,
+      "distanceSource": "estimated"
+    },
+    {
       "id": "KA_BLR-KA_BRR",
       "fromId": "KA_BLR",
       "toId": "KA_BRR",
@@ -701,6 +1128,20 @@
       "fromId": "KA_BLR",
       "toId": "KA_TMK",
       "km": 117,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BLR-TN_CBE",
+      "fromId": "KA_BLR",
+      "toId": "TN_CBE",
+      "km": 294,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BLR-TN_CHN",
+      "fromId": "KA_BLR",
+      "toId": "TN_CHN",
+      "km": 373,
       "distanceSource": "estimated"
     },
     {
@@ -778,6 +1219,13 @@
       "fromId": "KA_CJR",
       "toId": "KA_RMN",
       "km": 113,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CJR-TN_CBE",
+      "fromId": "KA_CJR",
+      "toId": "TN_CBE",
+      "km": 137,
       "distanceSource": "estimated"
     },
     {
@@ -935,6 +1383,13 @@
       "distanceSource": "estimated"
     },
     {
+      "id": "KA_KDG-KL_KZK",
+      "fromId": "KA_KDG",
+      "toId": "KL_KZK",
+      "km": 168,
+      "distanceSource": "estimated"
+    },
+    {
       "id": "KA_KLB-KA_VJP",
       "fromId": "KA_KLB",
       "toId": "KA_VJP",
@@ -946,6 +1401,13 @@
       "fromId": "KA_KLB",
       "toId": "KA_YDG",
       "km": 97,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_KLB-MH_PUN",
+      "fromId": "KA_KLB",
+      "toId": "MH_PUN",
+      "km": 435,
       "distanceSource": "estimated"
     },
     {
@@ -998,10 +1460,24 @@
       "distanceSource": "estimated"
     },
     {
+      "id": "KA_MNG-KL_KZK",
+      "fromId": "KA_MNG",
+      "toId": "KL_KZK",
+      "km": 265,
+      "distanceSource": "estimated"
+    },
+    {
       "id": "KA_MYS-KA_RMN",
       "fromId": "KA_MYS",
       "toId": "KA_RMN",
       "km": 110,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_MYS-KL_KZK",
+      "fromId": "KA_MYS",
+      "toId": "KL_KZK",
+      "km": 194,
       "distanceSource": "estimated"
     },
     {
@@ -1033,10 +1509,255 @@
       "distanceSource": "estimated"
     },
     {
+      "id": "KA_VJP-MH_PUN",
+      "fromId": "KA_VJP",
+      "toId": "MH_PUN",
+      "km": 368,
+      "distanceSource": "estimated"
+    },
+    {
       "id": "KA_YDG-TG_NRP",
       "fromId": "KA_YDG",
       "toId": "TG_NRP",
       "km": 96,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KL_KOC-KL_KZK",
+      "fromId": "KL_KOC",
+      "toId": "KL_KZK",
+      "km": 193,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KL_KOC-KL_TVM",
+      "fromId": "KL_KOC",
+      "toId": "KL_TVM",
+      "km": 233,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KL_KOC-TN_CBE",
+      "fromId": "KL_KOC",
+      "toId": "TN_CBE",
+      "km": 178,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KL_KZK-TN_CBE",
+      "fromId": "KL_KZK",
+      "toId": "TN_CBE",
+      "km": 169,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KL_TVM-TN_CBE",
+      "fromId": "KL_TVM",
+      "toId": "TN_CBE",
+      "km": 358,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KL_TVM-TN_MDU",
+      "fromId": "KL_TVM",
+      "toId": "TN_MDU",
+      "km": 262,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MH_MUM-MH_NSK",
+      "fromId": "MH_MUM",
+      "toId": "MH_NSK",
+      "km": 184,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MH_MUM-MH_PUN",
+      "fromId": "MH_MUM",
+      "toId": "MH_PUN",
+      "km": 153,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MH_NGP-MH_NSK",
+      "fromId": "MH_NGP",
+      "toId": "MH_NSK",
+      "km": 723,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MH_NGP-MP_BPL",
+      "fromId": "MH_NGP",
+      "toId": "MP_BPL",
+      "km": 373,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MH_NGP-MP_JBP",
+      "fromId": "MH_NGP",
+      "toId": "MP_JBP",
+      "km": 309,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MH_NGP-TG_ADL",
+      "fromId": "MH_NGP",
+      "toId": "TG_ADL",
+      "km": 222,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MH_NGP-TG_ASF",
+      "fromId": "MH_NGP",
+      "toId": "TG_ASF",
+      "km": 256,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MH_NGP-TG_NRM",
+      "fromId": "MH_NGP",
+      "toId": "TG_NRM",
+      "km": 307,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MH_NSK-MH_PUN",
+      "fromId": "MH_NSK",
+      "toId": "MH_PUN",
+      "km": 212,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "ML_SHL-MN_IMP",
+      "fromId": "ML_SHL",
+      "toId": "MN_IMP",
+      "km": 287,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "ML_SHL-MZ_AZL",
+      "fromId": "ML_SHL",
+      "toId": "MZ_AZL",
+      "km": 284,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "ML_SHL-NL_KHM",
+      "fromId": "ML_SHL",
+      "toId": "NL_KHM",
+      "km": 285,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "ML_SHL-TR_AGT",
+      "fromId": "ML_SHL",
+      "toId": "TR_AGT",
+      "km": 260,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MN_IMP-MZ_AZL",
+      "fromId": "MN_IMP",
+      "toId": "MZ_AZL",
+      "km": 220,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MN_IMP-NL_KHM",
+      "fromId": "MN_IMP",
+      "toId": "NL_KHM",
+      "km": 125,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MP_BPL-MP_IDR",
+      "fromId": "MP_BPL",
+      "toId": "MP_IDR",
+      "km": 215,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MP_BPL-MP_JBP",
+      "fromId": "MP_BPL",
+      "toId": "MP_JBP",
+      "km": 331,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MP_BPL-UP_AGR",
+      "fromId": "MP_BPL",
+      "toId": "UP_AGR",
+      "km": 563,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MP_JBP-UP_VNS",
+      "fromId": "MP_JBP",
+      "toId": "UP_VNS",
+      "km": 504,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "MZ_AZL-TR_AGT",
+      "fromId": "MZ_AZL",
+      "toId": "TR_AGT",
+      "km": 188,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "OD_BBS-OD_SBP",
+      "fromId": "OD_BBS",
+      "toId": "OD_SBP",
+      "km": 302,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "OD_BBS-WB_KOL",
+      "fromId": "OD_BBS",
+      "toId": "WB_KOL",
+      "km": 469,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "PB_LDH-UK_DDN",
+      "fromId": "PB_LDH",
+      "toId": "UK_DDN",
+      "km": 281,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "PY_PDY-TN_CHN",
+      "fromId": "PY_PDY",
+      "toId": "TN_CHN",
+      "km": 315,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "PY_PDY-TN_MDU",
+      "fromId": "PY_PDY",
+      "toId": "TN_MDU",
+      "km": 276,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "PY_PDY-TN_TRY",
+      "fromId": "PY_PDY",
+      "toId": "TN_TRY",
+      "km": 157,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "RJ_JDP-RJ_JPR",
+      "fromId": "RJ_JDP",
+      "toId": "RJ_JPR",
+      "km": 365,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "RJ_JPR-UP_AGR",
+      "fromId": "RJ_JPR",
+      "toId": "UP_AGR",
+      "km": 280,
       "distanceSource": "estimated"
     },
     {
@@ -1058,6 +1779,13 @@
       "fromId": "S",
       "toId": "V",
       "km": 163,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "SK_GTK-WB_SLG",
+      "fromId": "SK_GTK",
+      "toId": "WB_SLG",
+      "km": 90,
       "distanceSource": "estimated"
     },
     {
@@ -1443,6 +2171,55 @@
       "fromId": "TG_SGR",
       "toId": "TG_VKB",
       "km": 86,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "TN_CBE-TN_MDU",
+      "fromId": "TN_CBE",
+      "toId": "TN_MDU",
+      "km": 222,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "TN_CBE-TN_TRY",
+      "fromId": "TN_CBE",
+      "toId": "TN_TRY",
+      "km": 243,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "TN_MDU-TN_TRY",
+      "fromId": "TN_MDU",
+      "toId": "TN_TRY",
+      "km": 149,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "TR_AGT-WB_KOL",
+      "fromId": "TR_AGT",
+      "toId": "WB_KOL",
+      "km": 422,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "UP_AGR-UP_LKO",
+      "fromId": "UP_AGR",
+      "toId": "UP_LKO",
+      "km": 374,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "UP_LKO-UP_VNS",
+      "fromId": "UP_LKO",
+      "toId": "UP_VNS",
+      "km": 341,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "WB_KOL-WB_SLG",
+      "fromId": "WB_KOL",
+      "toId": "WB_SLG",
+      "km": 590,
       "distanceSource": "estimated"
     }
   ]

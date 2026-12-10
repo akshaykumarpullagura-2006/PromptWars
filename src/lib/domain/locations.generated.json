@@ -1,7 +1,7 @@
 {
-  "source": "OpenStreetMap Nominatim (countrycodes=in, namedetails=1) + Official Telangana (33), Andhra Pradesh (26), Karnataka (31) district lists",
-  "retrievedAt": "2026-12-10T07:13:04.193Z",
-  "totalCount": 91,
+  "source": "OpenStreetMap Nominatim (countrycodes=in, namedetails=1) + Official Telangana (33), Andhra Pradesh (26), Karnataka (31) districts + All-India State/UT capitals & national hubs",
+  "retrievedAt": "2026-12-10T07:18:23.073Z",
+  "totalCount": 141,
   "unverified": [],
   "locations": [
     {
@@ -1461,6 +1461,818 @@
         "hospet",
         "హోస్పేట్",
         "होसपेट"
+      ]
+    },
+    {
+      "id": "TN_CHN",
+      "name": "Chennai",
+      "name_te": "చెన్నై",
+      "name_hi": "चेन्नई",
+      "district": "Chennai",
+      "state": "Tamil Nadu",
+      "lat": 13.0801,
+      "lng": 80.2808,
+      "isHub": true,
+      "aliases": [
+        "chennai",
+        "madras",
+        "చెన్నై",
+        "चेन्नई"
+      ]
+    },
+    {
+      "id": "TN_CBE",
+      "name": "Coimbatore",
+      "name_te": "కోయంబత్తూరు",
+      "name_hi": "कोयंबतूर",
+      "district": "Coimbatore",
+      "state": "Tamil Nadu",
+      "lat": 11.0018,
+      "lng": 76.9628,
+      "isHub": false,
+      "aliases": [
+        "coimbatore",
+        "కోయంబత్తూరు",
+        "कोयंबतूर"
+      ]
+    },
+    {
+      "id": "TN_MDU",
+      "name": "Madurai",
+      "name_te": "మదురై",
+      "name_hi": "मदुरई",
+      "district": "Madurai",
+      "state": "Tamil Nadu",
+      "lat": 9.9261,
+      "lng": 78.1141,
+      "isHub": false,
+      "aliases": [
+        "madurai",
+        "మదురై",
+        "मदुरई"
+      ]
+    },
+    {
+      "id": "TN_TRY",
+      "name": "Tiruchirappalli",
+      "name_te": "తిరుచిరాపల్లి",
+      "name_hi": "तिरुचिरापल्ली",
+      "district": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "lat": 10.8071,
+      "lng": 78.6881,
+      "isHub": false,
+      "aliases": [
+        "tiruchirappalli",
+        "trichy",
+        "తిరుచిరాపల్లి",
+        "तिरुचिरापल्ली"
+      ]
+    },
+    {
+      "id": "PY_PDY",
+      "name": "Puducherry",
+      "name_te": "Puducherry",
+      "name_hi": "पुदुच्चेरी",
+      "district": "Puducherry",
+      "state": "Puducherry",
+      "lat": 10.9156,
+      "lng": 79.8069,
+      "isHub": false,
+      "aliases": [
+        "puducherry",
+        "pondicherry",
+        "पुदुच्चेरी"
+      ]
+    },
+    {
+      "id": "KL_TVM",
+      "name": "Thiruvananthapuram",
+      "name_te": "తిరువనంతపురం",
+      "name_hi": "तिरुवनन्तपुरम",
+      "district": "Thiruvananthapuram",
+      "state": "Kerala",
+      "lat": 8.4882,
+      "lng": 76.9476,
+      "isHub": false,
+      "aliases": [
+        "thiruvananthapuram",
+        "trivandrum",
+        "తిరువనంతపురం",
+        "तिरुवनन्तपुरम"
+      ]
+    },
+    {
+      "id": "KL_KOC",
+      "name": "Kochi",
+      "name_te": "కొచ్చి",
+      "name_hi": "कोच्चि",
+      "district": "Ernakulam",
+      "state": "Kerala",
+      "lat": 9.9679,
+      "lng": 76.2444,
+      "isHub": true,
+      "aliases": [
+        "kochi",
+        "ernakulam",
+        "cochin",
+        "కొచ్చి",
+        "कोच्चि"
+      ]
+    },
+    {
+      "id": "KL_KZK",
+      "name": "Kozhikode",
+      "name_te": "కోజిక్కోడ్",
+      "name_hi": "कोड़िकोड",
+      "district": "Kozhikode",
+      "state": "Kerala",
+      "lat": 11.2451,
+      "lng": 75.7755,
+      "isHub": false,
+      "aliases": [
+        "kozhikode",
+        "calicut",
+        "కోజిక్కోడ్",
+        "कोड़िकोड"
+      ]
+    },
+    {
+      "id": "MH_MUM",
+      "name": "Mumbai",
+      "name_te": "ముంబై",
+      "name_hi": "मुंबई",
+      "district": "Mumbai",
+      "state": "Maharashtra",
+      "lat": 19.055,
+      "lng": 72.8692,
+      "isHub": true,
+      "aliases": [
+        "mumbai",
+        "bombay",
+        "ముంబై",
+        "मुंबई"
+      ]
+    },
+    {
+      "id": "MH_PUN",
+      "name": "Pune",
+      "name_te": "పూణే",
+      "name_hi": "पुणे",
+      "district": "Pune",
+      "state": "Maharashtra",
+      "lat": 18.5214,
+      "lng": 73.8545,
+      "isHub": false,
+      "aliases": [
+        "pune",
+        "పూణే",
+        "पुणे"
+      ]
+    },
+    {
+      "id": "MH_NGP",
+      "name": "Nagpur",
+      "name_te": "నాగపూర్",
+      "name_hi": "नागपुर",
+      "district": "Nagpur",
+      "state": "Maharashtra",
+      "lat": 21.1498,
+      "lng": 79.0821,
+      "isHub": true,
+      "aliases": [
+        "nagpur",
+        "నాగపూర్",
+        "नागपुर"
+      ]
+    },
+    {
+      "id": "MH_NSK",
+      "name": "Nashik",
+      "name_te": "Nashik",
+      "name_hi": "नासिक",
+      "district": "Nashik",
+      "state": "Maharashtra",
+      "lat": 20.0112,
+      "lng": 73.7902,
+      "isHub": false,
+      "aliases": [
+        "nashik",
+        "नासिक"
+      ]
+    },
+    {
+      "id": "GA_PNJ",
+      "name": "Panaji",
+      "name_te": "Panaji",
+      "name_hi": "पणजी",
+      "district": "North Goa",
+      "state": "Goa",
+      "lat": 15.499,
+      "lng": 73.8282,
+      "isHub": false,
+      "aliases": [
+        "panaji",
+        "north goa",
+        "panjim",
+        "goa",
+        "पणजी"
+      ]
+    },
+    {
+      "id": "DN_DMN",
+      "name": "Daman",
+      "name_te": "Daman",
+      "name_hi": "दमन",
+      "district": "Daman",
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "lat": 20.417,
+      "lng": 72.8332,
+      "isHub": false,
+      "aliases": [
+        "daman",
+        "silvassa",
+        "दमन"
+      ]
+    },
+    {
+      "id": "GJ_GNR",
+      "name": "Gandhinagar",
+      "name_te": "గాంధీనగర్",
+      "name_hi": "गाँधीनगर",
+      "district": "Gandhinagar",
+      "state": "Gujarat",
+      "lat": 23.2233,
+      "lng": 72.6492,
+      "isHub": false,
+      "aliases": [
+        "gandhinagar",
+        "గాంధీనగర్",
+        "गाँधीनगर"
+      ]
+    },
+    {
+      "id": "GJ_AMD",
+      "name": "Ahmedabad",
+      "name_te": "అహ్మదాబాద్",
+      "name_hi": "अहमदाबाद",
+      "district": "Ahmedabad",
+      "state": "Gujarat",
+      "lat": 23.0215,
+      "lng": 72.5801,
+      "isHub": true,
+      "aliases": [
+        "ahmedabad",
+        "అహ్మదాబాద్",
+        "अहमदाबाद"
+      ]
+    },
+    {
+      "id": "GJ_SRT",
+      "name": "Surat",
+      "name_te": "సూరత్",
+      "name_hi": "सूरत",
+      "district": "Surat",
+      "state": "Gujarat",
+      "lat": 21.2095,
+      "lng": 72.8317,
+      "isHub": false,
+      "aliases": [
+        "surat",
+        "సూరత్",
+        "सूरत"
+      ]
+    },
+    {
+      "id": "GJ_RJK",
+      "name": "Rajkot",
+      "name_te": "రాజ్‌కోట్",
+      "name_hi": "राजकोट",
+      "district": "Rajkot",
+      "state": "Gujarat",
+      "lat": 22.3053,
+      "lng": 70.8028,
+      "isHub": false,
+      "aliases": [
+        "rajkot",
+        "రాజ్‌కోట్",
+        "राजकोट"
+      ]
+    },
+    {
+      "id": "MP_BPL",
+      "name": "Bhopal",
+      "name_te": "భోపాల్",
+      "name_hi": "भोपाल",
+      "district": "Bhopal",
+      "state": "Madhya Pradesh",
+      "lat": 23.2585,
+      "lng": 77.402,
+      "isHub": true,
+      "aliases": [
+        "bhopal",
+        "భోపాల్",
+        "भोपाल"
+      ]
+    },
+    {
+      "id": "MP_IDR",
+      "name": "Indore",
+      "name_te": "Indore",
+      "name_hi": "इन्दौर",
+      "district": "Indore",
+      "state": "Madhya Pradesh",
+      "lat": 22.7204,
+      "lng": 75.8682,
+      "isHub": false,
+      "aliases": [
+        "indore",
+        "इन्दौर"
+      ]
+    },
+    {
+      "id": "MP_JBP",
+      "name": "Jabalpur",
+      "name_te": "జబలపుర",
+      "name_hi": "जबलपुर",
+      "district": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "lat": 23.1702,
+      "lng": 79.9325,
+      "isHub": false,
+      "aliases": [
+        "jabalpur",
+        "జబలపుర",
+        "जबलपुर"
+      ]
+    },
+    {
+      "id": "CG_RPR",
+      "name": "Raipur",
+      "name_te": "రాయపుర",
+      "name_hi": "रायपुर",
+      "district": "Raipur",
+      "state": "Chhattisgarh",
+      "lat": 21.2381,
+      "lng": 81.6337,
+      "isHub": true,
+      "aliases": [
+        "raipur",
+        "రాయపుర",
+        "रायपुर"
+      ]
+    },
+    {
+      "id": "CG_JDP",
+      "name": "Jagdalpur",
+      "name_te": "జగదల్‌పుర్",
+      "name_hi": "जगदलपुर",
+      "district": "Bastar",
+      "state": "Chhattisgarh",
+      "lat": 19.0871,
+      "lng": 82.0236,
+      "isHub": false,
+      "aliases": [
+        "jagdalpur",
+        "bastar",
+        "జగదల్‌పుర్",
+        "जगदलपुर"
+      ]
+    },
+    {
+      "id": "OD_BBS",
+      "name": "Bhubaneswar",
+      "name_te": "భుబనేశ్వర్",
+      "name_hi": "भुवनेश्वर",
+      "district": "Khordha",
+      "state": "Odisha",
+      "lat": 20.2603,
+      "lng": 85.8395,
+      "isHub": true,
+      "aliases": [
+        "bhubaneswar",
+        "khordha",
+        "భుబనేశ్వర్",
+        "भुवनेश्वर"
+      ]
+    },
+    {
+      "id": "OD_SBP",
+      "name": "Sambalpur",
+      "name_te": "సంబల్పూర్",
+      "name_hi": "सम्बलपुर",
+      "district": "Sambalpur",
+      "state": "Odisha",
+      "lat": 21.4705,
+      "lng": 83.9762,
+      "isHub": false,
+      "aliases": [
+        "sambalpur",
+        "సంబల్పూర్",
+        "सम्बलपुर"
+      ]
+    },
+    {
+      "id": "WB_KOL",
+      "name": "Kolkata",
+      "name_te": "కోల్‌కత",
+      "name_hi": "कोलकाता",
+      "district": "Kolkata",
+      "state": "West Bengal",
+      "lat": 22.5726,
+      "lng": 88.3639,
+      "isHub": true,
+      "aliases": [
+        "kolkata",
+        "calcutta",
+        "కోల్‌కత",
+        "कोलकाता"
+      ]
+    },
+    {
+      "id": "WB_SLG",
+      "name": "Siliguri",
+      "name_te": "సిలిగురి",
+      "name_hi": "सिलीगुड़ी",
+      "district": "Darjeeling",
+      "state": "West Bengal",
+      "lat": 26.7164,
+      "lng": 88.431,
+      "isHub": false,
+      "aliases": [
+        "siliguri",
+        "darjeeling",
+        "సిలిగురి",
+        "सिलीगुड़ी"
+      ]
+    },
+    {
+      "id": "JH_RNC",
+      "name": "Ranchi",
+      "name_te": "రాంచీ",
+      "name_hi": "राँची",
+      "district": "Ranchi",
+      "state": "Jharkhand",
+      "lat": 23.3701,
+      "lng": 85.325,
+      "isHub": false,
+      "aliases": [
+        "ranchi",
+        "రాంచీ",
+        "राँची"
+      ]
+    },
+    {
+      "id": "BR_PAT",
+      "name": "Patna",
+      "name_te": "పాట్నా",
+      "name_hi": "पटना",
+      "district": "Patna",
+      "state": "Bihar",
+      "lat": 25.6093,
+      "lng": 85.1235,
+      "isHub": true,
+      "aliases": [
+        "patna",
+        "పాట్నా",
+        "पटना"
+      ]
+    },
+    {
+      "id": "SK_GTK",
+      "name": "Gangtok",
+      "name_te": "గాంగ్టక్",
+      "name_hi": "गान्तोक",
+      "district": "Gangtok",
+      "state": "Sikkim",
+      "lat": 27.329,
+      "lng": 88.6123,
+      "isHub": false,
+      "aliases": [
+        "gangtok",
+        "గాంగ్టక్",
+        "गान्तोक"
+      ]
+    },
+    {
+      "id": "RJ_JPR",
+      "name": "Jaipur",
+      "name_te": "Jaipur",
+      "name_hi": "जयपुर",
+      "district": "Jaipur",
+      "state": "Rajasthan",
+      "lat": 26.9155,
+      "lng": 75.819,
+      "isHub": true,
+      "aliases": [
+        "jaipur",
+        "जयपुर"
+      ]
+    },
+    {
+      "id": "RJ_JDP",
+      "name": "Jodhpur",
+      "name_te": "జోధ్‌పూర్",
+      "name_hi": "जोधपुर",
+      "district": "Jodhpur",
+      "state": "Rajasthan",
+      "lat": 26.2968,
+      "lng": 73.0351,
+      "isHub": false,
+      "aliases": [
+        "jodhpur",
+        "జోధ్‌పూర్",
+        "जोधपुर"
+      ]
+    },
+    {
+      "id": "UP_LKO",
+      "name": "Lucknow",
+      "name_te": "లక్నో",
+      "name_hi": "लखनऊ",
+      "district": "Lucknow",
+      "state": "Uttar Pradesh",
+      "lat": 26.8381,
+      "lng": 80.9346,
+      "isHub": true,
+      "aliases": [
+        "lucknow",
+        "లక్నో",
+        "लखनऊ"
+      ]
+    },
+    {
+      "id": "UP_VNS",
+      "name": "Varanasi",
+      "name_te": "వారణాసి",
+      "name_hi": "वाराणसी",
+      "district": "Varanasi",
+      "state": "Uttar Pradesh",
+      "lat": 25.3356,
+      "lng": 83.0076,
+      "isHub": false,
+      "aliases": [
+        "varanasi",
+        "banaras",
+        "వారణాసి",
+        "वाराणसी"
+      ]
+    },
+    {
+      "id": "UP_AGR",
+      "name": "Agra",
+      "name_te": "ఆగ్రా",
+      "name_hi": "आगरा",
+      "district": "Agra",
+      "state": "Uttar Pradesh",
+      "lat": 27.1753,
+      "lng": 78.0098,
+      "isHub": false,
+      "aliases": [
+        "agra",
+        "ఆగ్రా",
+        "आगरा"
+      ]
+    },
+    {
+      "id": "DL_DEL",
+      "name": "New Delhi",
+      "name_te": "క్రొత్త ఢిల్లీ",
+      "name_hi": "नई दिल्ली",
+      "district": "New Delhi",
+      "state": "Delhi",
+      "lat": 28.6139,
+      "lng": 77.209,
+      "isHub": true,
+      "aliases": [
+        "new delhi",
+        "delhi",
+        "క్రొత్త ఢిల్లీ",
+        "नई दिल्ली"
+      ]
+    },
+    {
+      "id": "CH_CHD",
+      "name": "Chandigarh",
+      "name_te": "చండీగఢ్",
+      "name_hi": "चण्डीगढ़",
+      "district": "Chandigarh",
+      "state": "Chandigarh",
+      "lat": 30.7334,
+      "lng": 76.7797,
+      "isHub": false,
+      "aliases": [
+        "chandigarh",
+        "చండీగఢ్",
+        "चण्डीगढ़"
+      ]
+    },
+    {
+      "id": "PB_LDH",
+      "name": "Ludhiana",
+      "name_te": "లూధియానా",
+      "name_hi": "लुधियाना",
+      "district": "Ludhiana",
+      "state": "Punjab",
+      "lat": 30.909,
+      "lng": 75.8516,
+      "isHub": false,
+      "aliases": [
+        "ludhiana",
+        "లూధియానా",
+        "लुधियाना"
+      ]
+    },
+    {
+      "id": "UK_DDN",
+      "name": "Dehradun",
+      "name_te": "డెహ్రాడూన్",
+      "name_hi": "देहरादून",
+      "district": "Dehradun",
+      "state": "Uttarakhand",
+      "lat": 30.3256,
+      "lng": 78.0437,
+      "isHub": false,
+      "aliases": [
+        "dehradun",
+        "డెహ్రాడూన్",
+        "देहरादून"
+      ]
+    },
+    {
+      "id": "HP_SML",
+      "name": "Shimla",
+      "name_te": "సిమ్లా",
+      "name_hi": "शिमला",
+      "district": "Shimla",
+      "state": "Himachal Pradesh",
+      "lat": 31.104,
+      "lng": 77.1708,
+      "isHub": false,
+      "aliases": [
+        "shimla",
+        "సిమ్లా",
+        "शिमला"
+      ]
+    },
+    {
+      "id": "JK_JMU",
+      "name": "Jammu",
+      "name_te": "జమ్మూ",
+      "name_hi": "जम्मू",
+      "district": "Jammu",
+      "state": "Jammu and Kashmir",
+      "lat": 32.7186,
+      "lng": 74.8581,
+      "isHub": false,
+      "aliases": [
+        "jammu",
+        "జమ్మూ",
+        "जम्मू"
+      ]
+    },
+    {
+      "id": "JK_SXR",
+      "name": "Srinagar",
+      "name_te": "శ్రీనగర్",
+      "name_hi": "श्रीनगर",
+      "district": "Srinagar",
+      "state": "Jammu and Kashmir",
+      "lat": 34.0747,
+      "lng": 74.8204,
+      "isHub": false,
+      "aliases": [
+        "srinagar",
+        "శ్రీనగర్",
+        "श्रीनगर"
+      ]
+    },
+    {
+      "id": "LA_LEH",
+      "name": "Leh",
+      "name_te": "లేహ్",
+      "name_hi": "लेह",
+      "district": "Leh",
+      "state": "Ladakh",
+      "lat": 34.1642,
+      "lng": 77.5848,
+      "isHub": false,
+      "aliases": [
+        "leh",
+        "లేహ్",
+        "लेह"
+      ]
+    },
+    {
+      "id": "AS_GHY",
+      "name": "Guwahati",
+      "name_te": "గువహాటి",
+      "name_hi": "गुवाहाटी",
+      "district": "Kamrup Metropolitan",
+      "state": "Assam",
+      "lat": 26.1806,
+      "lng": 91.7539,
+      "isHub": true,
+      "aliases": [
+        "guwahati",
+        "kamrup metropolitan",
+        "dispur",
+        "గువహాటి",
+        "गुवाहाटी"
+      ]
+    },
+    {
+      "id": "ML_SHL",
+      "name": "Shillong",
+      "name_te": "Shillong",
+      "name_hi": "शिलांग",
+      "district": "East Khasi Hills",
+      "state": "Meghalaya",
+      "lat": 25.576,
+      "lng": 91.8828,
+      "isHub": false,
+      "aliases": [
+        "shillong",
+        "east khasi hills",
+        "शिलांग"
+      ]
+    },
+    {
+      "id": "AR_ITN",
+      "name": "Itanagar",
+      "name_te": "Itanagar",
+      "name_hi": "ईटानगर",
+      "district": "Papum Pare",
+      "state": "Arunachal Pradesh",
+      "lat": 27.098,
+      "lng": 93.6237,
+      "isHub": false,
+      "aliases": [
+        "itanagar",
+        "papum pare",
+        "ईटानगर"
+      ]
+    },
+    {
+      "id": "NL_KHM",
+      "name": "Kohima",
+      "name_te": "Kohima",
+      "name_hi": "कोहिमा",
+      "district": "Kohima",
+      "state": "Nagaland",
+      "lat": 25.6619,
+      "lng": 94.1019,
+      "isHub": false,
+      "aliases": [
+        "kohima",
+        "कोहिमा"
+      ]
+    },
+    {
+      "id": "MN_IMP",
+      "name": "Imphal",
+      "name_te": "Imphal",
+      "name_hi": "इम्फाल",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "lat": 24.7991,
+      "lng": 93.9364,
+      "isHub": false,
+      "aliases": [
+        "imphal",
+        "imphal west",
+        "इम्फाल"
+      ]
+    },
+    {
+      "id": "MZ_AZL",
+      "name": "Aizawl",
+      "name_te": "Aizawl",
+      "name_hi": "आइज़ोल",
+      "district": "Aizawl",
+      "state": "Mizoram",
+      "lat": 23.7278,
+      "lng": 92.718,
+      "isHub": false,
+      "aliases": [
+        "aizawl",
+        "आइज़ोल"
+      ]
+    },
+    {
+      "id": "TR_AGT",
+      "name": "Agartala",
+      "name_te": "Agartala",
+      "name_hi": "अगरतला",
+      "district": "West Tripura",
+      "state": "Tripura",
+      "lat": 23.8312,
+      "lng": 91.2824,
+      "isHub": false,
+      "aliases": [
+        "agartala",
+        "west tripura",
+        "अगरतला"
       ]
     }
   ]

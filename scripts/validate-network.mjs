@@ -7,7 +7,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const BBOX = { minLat: 11.5, maxLat: 20.0, minLng: 74.0, maxLng: 85.0 };
+const BBOX = { minLat: 8.0, maxLat: 35.5, minLng: 68.0, maxLng: 97.5 };
 
 async function main() {
   const locData = JSON.parse(
@@ -39,7 +39,7 @@ async function main() {
       );
     }
   }
-  if (hubCount > 15) errors.push(`Too many hubs: ${hubCount} (max 15)`);
+  if (hubCount > 30) errors.push(`Too many hubs: ${hubCount} (max 30)`);
 
   // 2. Edge validity & duplicates
   const seenEdges = new Set();

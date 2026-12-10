@@ -100,7 +100,7 @@ async function main() {
   );
   lines.push('');
 
-  lines.push(`-- Seed inventory for all 13 hubs`);
+  lines.push(`-- Seed inventory for all 27 hubs`);
   const hubs = [
     'H',
     'W',
@@ -115,6 +115,20 @@ async function main() {
     'KA_KLB',
     'KA_DWD',
     'KA_MNG',
+    'TN_CHN',
+    'KL_KOC',
+    'MH_MUM',
+    'MH_NGP',
+    'GJ_AMD',
+    'MP_BPL',
+    'CG_RPR',
+    'OD_BBS',
+    'WB_KOL',
+    'BR_PAT',
+    'RJ_JPR',
+    'UP_LKO',
+    'DL_DEL',
+    'AS_GHY',
   ];
   const cats = [
     ['water', 220, 35],
@@ -164,6 +178,34 @@ async function main() {
     ['V26', 'KA_DWD'],
     ['V27', 'KA_MNG'],
     ['V28', 'KA_MNG'],
+    ['V29', 'TN_CHN'],
+    ['V30', 'TN_CHN'],
+    ['V31', 'KL_KOC'],
+    ['V32', 'KL_KOC'],
+    ['V33', 'MH_MUM'],
+    ['V34', 'MH_MUM'],
+    ['V35', 'MH_NGP'],
+    ['V36', 'MH_NGP'],
+    ['V37', 'GJ_AMD'],
+    ['V38', 'GJ_AMD'],
+    ['V39', 'MP_BPL'],
+    ['V40', 'MP_BPL'],
+    ['V41', 'CG_RPR'],
+    ['V42', 'CG_RPR'],
+    ['V43', 'OD_BBS'],
+    ['V44', 'OD_BBS'],
+    ['V45', 'WB_KOL'],
+    ['V46', 'WB_KOL'],
+    ['V47', 'BR_PAT'],
+    ['V48', 'BR_PAT'],
+    ['V49', 'RJ_JPR'],
+    ['V50', 'RJ_JPR'],
+    ['V51', 'UP_LKO'],
+    ['V52', 'UP_LKO'],
+    ['V53', 'DL_DEL'],
+    ['V54', 'DL_DEL'],
+    ['V55', 'AS_GHY'],
+    ['V56', 'AS_GHY'],
   ];
   lines.push(
     `INSERT INTO public.vehicles (id, home_hub_id, current_location_id, status, geom, lat, lng, capacity)`,
