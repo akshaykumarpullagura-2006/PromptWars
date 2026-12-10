@@ -11,14 +11,14 @@ function getTileUrl(): string {
   if (MAPTILER_KEY && MAPTILER_KEY.trim().length > 0) {
     return `https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${MAPTILER_KEY.trim()}`;
   }
-  return 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+  return 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 }
 
 function getTileAttribution(): string {
   if (MAPTILER_KEY && MAPTILER_KEY.trim().length > 0) {
     return '&copy; MapTiler &copy; OpenStreetMap contributors';
   }
-  return '&copy; OpenStreetMap contributors &copy; CARTO';
+  return '&copy; OpenStreetMap contributors';
 }
 
 export function NetworkMap() {
