@@ -217,9 +217,14 @@ export function IntakePanel() {
                     <b className="font-display text-sm">
                       #{o.orderNumber} {SEED_LOCATIONS[o.locationId].name}
                     </b>
-                    <span className="text-[11px] font-semibold bg-[#EEF2F4] px-2 py-0.5 rounded">
-                      P {(o.priorityScore + o.priorityBoost).toFixed(1)}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-medium bg-[#F3F7F8] border border-[#D5DFE3] text-[#425963] px-1.5 py-0.5 rounded">
+                        {o.usedFallback ? 'Fallback parser' : 'Gemini'}
+                      </span>
+                      <span className="text-[11px] font-semibold bg-[#EEF2F4] px-2 py-0.5 rounded">
+                        P {(o.priorityScore + o.priorityBoost).toFixed(1)}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="text-xs text-[#425963] mt-0.5">
@@ -326,4 +331,3 @@ export function IntakePanel() {
     </section>
   );
 }
-
