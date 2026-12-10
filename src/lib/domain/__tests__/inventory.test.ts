@@ -45,4 +45,3 @@ describe('InventoryService concurrency safety', () => {
     expect(res.lowStock).toBe(true);
   });
 });
-

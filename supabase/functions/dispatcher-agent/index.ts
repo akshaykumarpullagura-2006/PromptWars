@@ -93,6 +93,7 @@ Deno.serve(async (req) => {
       .from('orders')
       .select('*')
       .eq('status', 'pending')
+      .eq('needs_location_approval', false)
       .order('priority_score', { ascending: false });
 
     const { data: idleVehicles } = await supabase

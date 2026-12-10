@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MapPin, AlertCircle } from 'lucide-react';
-import { SAMPLE_REQUESTS, SEED_LOCATIONS } from '../lib/domain/network';
+import { HUB_IDS, SAMPLE_REQUESTS, SEED_LOCATIONS } from '../lib/domain/network';
 import { NEEDS_META } from '../lib/domain/parser';
 import { remainingEtaHours } from '../lib/domain/dispatcher';
 import type { LocationId, ReliefOrder } from '../lib/domain/types';
@@ -22,6 +22,7 @@ export function IntakePanel() {
   const toggleWhy = useReliefStore((s) => s.toggleWhy);
   const bumpOrder = useReliefStore((s) => s.bumpOrder);
   const approveAirdrop = useReliefStore((s) => s.approveAirdrop);
+  const approveApproximateLocation = useReliefStore((s) => s.approveApproximateLocation);
   const overrideDispatch = useReliefStore((s) => s.overrideDispatch);
 
   const [message, setMessage] = useState('');
@@ -215,7 +216,7 @@ export function IntakePanel() {
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <b className="font-display text-sm">
-                      #{o.orderNumber} {SEED_LOCATIONS[o.locationId].name}
+                      #{o.orderNumber} {SEED_LOCATIONS[o.locationId]?.name ?? o.locationId}
                     </b>
                     <div className="flex items-center gap-1.5">
                       <span className="text-[10px] font-medium bg-[#F3F7F8] border border-[#D5DFE3] text-[#425963] px-1.5 py-0.5 rounded">
@@ -226,6 +227,14 @@ export function IntakePanel() {
                       </span>
                     </div>
                   </div>
+
+                  {o.locationPrecision === 'approximate' && (
+                    <div className="mt-1 text-[11px] text-[#9A6A12] bg-[#FFF4E5] px-2 py-0.5 rounded">
+                      Approximate (~{o.snappedDistanceKm ?? '?'} km to{' '}
+                      {SEED_LOCATIONS[o.locationId]?.name ?? o.locationId})
+                      {o.needsLocationApproval ? ' — Needs coordinator approval' : ''}
+                    </div>
+                  )}
 
                   <div className="text-xs text-[#425963] mt-0.5">
                     {NEEDS_META[o.needType].label} for {o.peopleCount} people · {o.language}
@@ -249,7 +258,17 @@ export function IntakePanel() {
                       {isOpen ? t.hideReasoning : t.whyThisPlan}
                     </button>
 
-                    {isCoordOrAdmin && o.status === 'pending' && (
+                    {isCoordOrAdmin && o.needsLocationApproval && (
+                      <button
+                        type="button"
+                        onClick={() => approveApproximateLocation(o.id)}
+                        className="bg-[#E8A33D] hover:bg-[#D18D2A] text-[#10232C] rounded px-2.5 py-1 text-[11px] font-semibold"
+                      >
+                        Confirm location
+                      </button>
+                    )}
+
+                    {isCoordOrAdmin && o.status === 'pending' && !o.needsLocationApproval && (
                       <>
                         <button
                           type="button"
@@ -299,9 +318,11 @@ export function IntakePanel() {
                         onChange={(e) => setOverrideHub(e.target.value as LocationId)}
                         className="border border-[#D5DFE3] rounded px-1.5 py-1 bg-white"
                       >
-                        <option value="H">Hyderabad</option>
-                        <option value="W">Warangal</option>
-                        <option value="V">Vijayawada</option>
+                        {HUB_IDS.map((hId) => (
+                          <option key={hId} value={hId}>
+                            {SEED_LOCATIONS[hId]?.name ?? hId}
+                          </option>
+                        ))}
                       </select>
                       <button
                         type="button"

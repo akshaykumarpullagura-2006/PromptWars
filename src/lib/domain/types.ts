@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export type LocationId = 'H' | 'W' | 'V' | 'S' | 'K' | 'B' | 'E' | 'R';
+export type LocationId = string;
 export type NeedType = 'water' | 'food' | 'medicine' | 'rescue' | 'shelter';
 export type RoadStatus = 'open' | 'risky' | 'closed';
 export type VehicleStatus = 'idle' | 'enroute' | 'holding' | 'broken';
@@ -14,7 +14,7 @@ export const NEED_TYPES: readonly NeedType[] = ['water', 'food', 'medicine', 're
 export const IntakeOutputSchema = z.object({
   language: z.string().min(1),
   location_text: z.string().nullable(),
-  location_id: z.enum(['H', 'W', 'V', 'S', 'K', 'B', 'E', 'R']).nullable(),
+  location_id: z.string().min(1).nullable(),
   need_type: z.enum(['water', 'food', 'medicine', 'rescue', 'shelter']),
   secondary_need_type: z
     .enum(['water', 'food', 'medicine', 'rescue', 'shelter'])
@@ -34,11 +34,14 @@ export interface LocationNode {
   name: string;
   name_te: string;
   name_hi: string;
+  district: string;
+  state: string;
   lat: number;
   lng: number;
   isHub: boolean;
   aliases: string[];
   risk: number;
+  weatherStale?: boolean;
 }
 
 export interface RoadSegment {
@@ -49,6 +52,7 @@ export interface RoadSegment {
   status: RoadStatus;
   manualOverride: boolean;
   risk: number;
+  distanceSource: 'openrouteservice' | 'estimated';
   isSimulated?: boolean;
 }
 
@@ -95,6 +99,9 @@ export interface ReliefOrder {
   language: string;
   rawText: string;
   usedFallback: boolean;
+  locationPrecision: 'exact' | 'approximate';
+  snappedDistanceKm?: number;
+  needsLocationApproval?: boolean;
   status: OrderStatus;
   deliveryMethod: 'truck' | 'airdrop';
   assignedVehicleId: string | null;
@@ -133,5 +140,5 @@ export interface RouteResult {
   km: number;
   etaHours: number;
   avoidedSegments: string[];
+  hasEstimatedDistance: boolean;
 }
-

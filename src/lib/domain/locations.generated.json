@@ -1,0 +1,995 @@
+{
+  "source": "OpenStreetMap Nominatim (countrycodes=in, namedetails=1) + Official Telangana (33 districts) & Andhra Pradesh (26 districts) lists",
+  "retrievedAt": "2026-12-10T06:50:13.659Z",
+  "totalCount": 60,
+  "unverified": [],
+  "locations": [
+    {
+      "id": "H",
+      "name": "Hyderabad",
+      "name_te": "హైదరాబాదు",
+      "name_hi": "हैदराबाद",
+      "district": "Hyderabad",
+      "state": "Telangana",
+      "lat": 17.3606,
+      "lng": 78.4741,
+      "isHub": true,
+      "aliases": [
+        "hyderabad",
+        "హైదరాబాదు",
+        "हैदराबाद"
+      ]
+    },
+    {
+      "id": "W",
+      "name": "Warangal",
+      "name_te": "వరంగల్",
+      "name_hi": "वारंगल",
+      "district": "Warangal",
+      "state": "Telangana",
+      "lat": 17.9821,
+      "lng": 79.5971,
+      "isHub": true,
+      "aliases": [
+        "warangal",
+        "వరంగల్",
+        "वारंगल"
+      ]
+    },
+    {
+      "id": "V",
+      "name": "Vijayawada",
+      "name_te": "విజయవాడ",
+      "name_hi": "विजयवाड़ा",
+      "district": "NTR",
+      "state": "Andhra Pradesh",
+      "lat": 16.5192,
+      "lng": 80.6238,
+      "isHub": true,
+      "aliases": [
+        "vijayawada",
+        "ntr",
+        "bezawada",
+        "విజయవాడ",
+        "विजयवाड़ा"
+      ]
+    },
+    {
+      "id": "S",
+      "name": "Suryapet",
+      "name_te": "సూర్యాపేట",
+      "name_hi": "सूर्यापेट",
+      "district": "Suryapet",
+      "state": "Telangana",
+      "lat": 17.1405,
+      "lng": 79.6225,
+      "isHub": false,
+      "aliases": [
+        "suryapet",
+        "సూర్యాపేట",
+        "सूर्यापेट"
+      ]
+    },
+    {
+      "id": "K",
+      "name": "Khammam",
+      "name_te": "ఖమ్మం",
+      "name_hi": "खम्मम",
+      "district": "Khammam",
+      "state": "Telangana",
+      "lat": 17.2465,
+      "lng": 80.15,
+      "isHub": false,
+      "aliases": [
+        "khammam",
+        "ఖమ్మం",
+        "खम्मम"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Bhadrachalam",
+      "name_te": "భద్రాచలం",
+      "name_hi": "Bhadrachalam",
+      "district": "Bhadradri Kothagudem (Town)",
+      "state": "Telangana",
+      "lat": 17.6688,
+      "lng": 80.894,
+      "isHub": false,
+      "aliases": [
+        "bhadrachalam",
+        "bhadradri kothagudem (town)",
+        "bhadradri",
+        "భద్రాచలం"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Eluru",
+      "name_te": "ఏలూరు",
+      "name_hi": "एलुरु",
+      "district": "Eluru",
+      "state": "Andhra Pradesh",
+      "lat": 16.7104,
+      "lng": 81.1154,
+      "isHub": false,
+      "aliases": [
+        "eluru",
+        "ఏలూరు",
+        "एलुरु"
+      ]
+    },
+    {
+      "id": "R",
+      "name": "Rajahmundry",
+      "name_te": "రాజమండ్రి",
+      "name_hi": "राजमहेंद्रवरम",
+      "district": "East Godavari",
+      "state": "Andhra Pradesh",
+      "lat": 17.005,
+      "lng": 81.7805,
+      "isHub": false,
+      "aliases": [
+        "rajahmundry",
+        "east godavari",
+        "rajamahendravaram",
+        "rajamundry",
+        "రాజమండ్రి",
+        "राजमहेंद्रवरम"
+      ]
+    },
+    {
+      "id": "TG_ADL",
+      "name": "Adilabad",
+      "name_te": "ఆదిలాబాద్",
+      "name_hi": "आदिलाबाद",
+      "district": "Adilabad",
+      "state": "Telangana",
+      "lat": 19.6759,
+      "lng": 78.534,
+      "isHub": false,
+      "aliases": [
+        "adilabad",
+        "ఆదిలాబాద్",
+        "आदिलाबाद"
+      ]
+    },
+    {
+      "id": "TG_KTG",
+      "name": "Kothagudem",
+      "name_te": "భద్రాచలం రోడ్",
+      "name_hi": "Kothagudem",
+      "district": "Bhadradri Kothagudem",
+      "state": "Telangana",
+      "lat": 17.5513,
+      "lng": 80.6145,
+      "isHub": false,
+      "aliases": [
+        "kothagudem",
+        "bhadradri kothagudem",
+        "భద్రాచలం రోడ్"
+      ]
+    },
+    {
+      "id": "TG_HNK",
+      "name": "Hanumakonda",
+      "name_te": "హన్మకొండ",
+      "name_hi": "हनुमाकोंडा",
+      "district": "Hanumakonda",
+      "state": "Telangana",
+      "lat": 18.0069,
+      "lng": 79.5579,
+      "isHub": false,
+      "aliases": [
+        "hanumakonda",
+        "hanamkonda",
+        "warangal urban",
+        "హన్మకొండ",
+        "हनुमाकोंडा"
+      ]
+    },
+    {
+      "id": "TG_JGT",
+      "name": "Jagtial",
+      "name_te": "జగిత్యాల",
+      "name_hi": "Jagtial",
+      "district": "Jagtial",
+      "state": "Telangana",
+      "lat": 18.8214,
+      "lng": 78.9151,
+      "isHub": false,
+      "aliases": [
+        "jagtial",
+        "జగిత్యాల"
+      ]
+    },
+    {
+      "id": "TG_JNG",
+      "name": "Jangaon",
+      "name_te": "జనగాం",
+      "name_hi": "Jangaon",
+      "district": "Jangaon",
+      "state": "Telangana",
+      "lat": 17.7466,
+      "lng": 79.2407,
+      "isHub": false,
+      "aliases": [
+        "jangaon",
+        "జనగాం"
+      ]
+    },
+    {
+      "id": "TG_BHP",
+      "name": "Bhupalpally",
+      "name_te": "భూపాలపల్లి",
+      "name_hi": "Bhupalpally",
+      "district": "Jayashankar Bhupalpally",
+      "state": "Telangana",
+      "lat": 18.4381,
+      "lng": 79.8685,
+      "isHub": false,
+      "aliases": [
+        "bhupalpally",
+        "jayashankar bhupalpally",
+        "bhupalapally",
+        "భూపాలపల్లి"
+      ]
+    },
+    {
+      "id": "TG_GDW",
+      "name": "Gadwal",
+      "name_te": "గద్వాల",
+      "name_hi": "Gadwal",
+      "district": "Jogulamba Gadwal",
+      "state": "Telangana",
+      "lat": 16.2347,
+      "lng": 77.7946,
+      "isHub": false,
+      "aliases": [
+        "gadwal",
+        "jogulamba gadwal",
+        "గద్వాల"
+      ]
+    },
+    {
+      "id": "TG_KMR",
+      "name": "Kamareddy",
+      "name_te": "కామారెడ్డి",
+      "name_hi": "Kamareddy",
+      "district": "Kamareddy",
+      "state": "Telangana",
+      "lat": 18.3222,
+      "lng": 78.3387,
+      "isHub": false,
+      "aliases": [
+        "kamareddy",
+        "కామారెడ్డి"
+      ]
+    },
+    {
+      "id": "TG_KRM",
+      "name": "Karimnagar",
+      "name_te": "కరీంనగర్",
+      "name_hi": "करीमनगर",
+      "district": "Karimnagar",
+      "state": "Telangana",
+      "lat": 18.4348,
+      "lng": 79.1328,
+      "isHub": true,
+      "aliases": [
+        "karimnagar",
+        "కరీంనగర్",
+        "करीमनगर"
+      ]
+    },
+    {
+      "id": "TG_ASF",
+      "name": "Asifabad",
+      "name_te": "ఆసిఫాబాద్",
+      "name_hi": "आसिफाबाद",
+      "district": "Kumuram Bheem Asifabad",
+      "state": "Telangana",
+      "lat": 19.3593,
+      "lng": 79.296,
+      "isHub": false,
+      "aliases": [
+        "asifabad",
+        "kumuram bheem asifabad",
+        "kumuram bheem",
+        "komaram bheem",
+        "ఆసిఫాబాద్",
+        "आसिफाबाद"
+      ]
+    },
+    {
+      "id": "TG_MHB",
+      "name": "Mahabubabad",
+      "name_te": "మహబూబాబాద్",
+      "name_hi": "महबुबाबाद",
+      "district": "Mahabubabad",
+      "state": "Telangana",
+      "lat": 17.5957,
+      "lng": 79.9999,
+      "isHub": false,
+      "aliases": [
+        "mahabubabad",
+        "మహబూబాబాద్",
+        "महबुबाबाद"
+      ]
+    },
+    {
+      "id": "TG_MBN",
+      "name": "Mahabubnagar",
+      "name_te": "మహబూబ్ నగర్",
+      "name_hi": "Mahabubnagar",
+      "district": "Mahabubnagar",
+      "state": "Telangana",
+      "lat": 16.6966,
+      "lng": 77.9591,
+      "isHub": false,
+      "aliases": [
+        "mahabubnagar",
+        "mahboobnagar",
+        "palamuru",
+        "మహబూబ్ నగర్"
+      ]
+    },
+    {
+      "id": "TG_MNC",
+      "name": "Mancherial",
+      "name_te": "మంచిర్యాల",
+      "name_hi": "Mancherial",
+      "district": "Mancherial",
+      "state": "Telangana",
+      "lat": 18.9813,
+      "lng": 79.5198,
+      "isHub": false,
+      "aliases": [
+        "mancherial",
+        "మంచిర్యాల"
+      ]
+    },
+    {
+      "id": "TG_MDK",
+      "name": "Medak",
+      "name_te": "మెదక్",
+      "name_hi": "Medak",
+      "district": "Medak",
+      "state": "Telangana",
+      "lat": 17.9375,
+      "lng": 78.2117,
+      "isHub": false,
+      "aliases": [
+        "medak",
+        "మెదక్"
+      ]
+    },
+    {
+      "id": "TG_MDC",
+      "name": "Medchal",
+      "name_te": "మేడ్చల్",
+      "name_hi": "Medchal",
+      "district": "Medchal-Malkajgiri",
+      "state": "Telangana",
+      "lat": 17.634,
+      "lng": 78.4843,
+      "isHub": false,
+      "aliases": [
+        "medchal",
+        "medchal-malkajgiri",
+        "medchal malkajgiri",
+        "shamirpet",
+        "malkajgiri",
+        "మేడ్చల్"
+      ]
+    },
+    {
+      "id": "TG_MLG",
+      "name": "Mulugu",
+      "name_te": "ములుగు",
+      "name_hi": "Mulugu",
+      "district": "Mulugu",
+      "state": "Telangana",
+      "lat": 18.3145,
+      "lng": 80.3459,
+      "isHub": false,
+      "aliases": [
+        "mulugu",
+        "ములుగు"
+      ]
+    },
+    {
+      "id": "TG_NGK",
+      "name": "Nagarkurnool",
+      "name_te": "నాగర్ కర్నూల్",
+      "name_hi": "Nagarkurnool",
+      "district": "Nagarkurnool",
+      "state": "Telangana",
+      "lat": 16.4158,
+      "lng": 78.683,
+      "isHub": false,
+      "aliases": [
+        "nagarkurnool",
+        "నాగర్ కర్నూల్"
+      ]
+    },
+    {
+      "id": "TG_NLG",
+      "name": "Nalgonda",
+      "name_te": "నల్లగొండ",
+      "name_hi": "नलगोंडा",
+      "district": "Nalgonda",
+      "state": "Telangana",
+      "lat": 17.0504,
+      "lng": 79.2669,
+      "isHub": false,
+      "aliases": [
+        "nalgonda",
+        "నల్లగొండ",
+        "नलगोंडा"
+      ]
+    },
+    {
+      "id": "TG_NRP",
+      "name": "Narayanpet",
+      "name_te": "నారాయణపేట",
+      "name_hi": "Narayanpet",
+      "district": "Narayanpet",
+      "state": "Telangana",
+      "lat": 16.7006,
+      "lng": 77.6165,
+      "isHub": false,
+      "aliases": [
+        "narayanpet",
+        "నారాయణపేట"
+      ]
+    },
+    {
+      "id": "TG_NRM",
+      "name": "Nirmal",
+      "name_te": "నిర్మల్",
+      "name_hi": "Nirmal",
+      "district": "Nirmal",
+      "state": "Telangana",
+      "lat": 19.0915,
+      "lng": 78.3966,
+      "isHub": false,
+      "aliases": [
+        "nirmal",
+        "నిర్మల్"
+      ]
+    },
+    {
+      "id": "TG_NZB",
+      "name": "Nizamabad",
+      "name_te": "నిజామాబాదు",
+      "name_hi": "निज़ामाबाद",
+      "district": "Nizamabad",
+      "state": "Telangana",
+      "lat": 18.6732,
+      "lng": 78.0978,
+      "isHub": true,
+      "aliases": [
+        "nizamabad",
+        "నిజామాబాదు",
+        "निज़ामाबाद"
+      ]
+    },
+    {
+      "id": "TG_PDP",
+      "name": "Peddapalli",
+      "name_te": "పెద్దపల్లి",
+      "name_hi": "Peddapalli",
+      "district": "Peddapalli",
+      "state": "Telangana",
+      "lat": 18.6207,
+      "lng": 79.495,
+      "isHub": false,
+      "aliases": [
+        "peddapalli",
+        "పెద్దపల్లి"
+      ]
+    },
+    {
+      "id": "TG_SRC",
+      "name": "Sircilla",
+      "name_te": "సిరిసిల్ల",
+      "name_hi": "Sircilla",
+      "district": "Rajanna Sircilla",
+      "state": "Telangana",
+      "lat": 18.3898,
+      "lng": 78.8086,
+      "isHub": false,
+      "aliases": [
+        "sircilla",
+        "rajanna sircilla",
+        "సిరిసిల్ల"
+      ]
+    },
+    {
+      "id": "TG_SHM",
+      "name": "Shamshabad",
+      "name_te": "శంషాబాద్",
+      "name_hi": "Shamshabad",
+      "district": "Ranga Reddy",
+      "state": "Telangana",
+      "lat": 17.2611,
+      "lng": 78.3932,
+      "isHub": false,
+      "aliases": [
+        "shamshabad",
+        "ranga reddy",
+        "rangareddy",
+        "శంషాబాద్"
+      ]
+    },
+    {
+      "id": "TG_SGR",
+      "name": "Sangareddy",
+      "name_te": "సంగారెడ్డి",
+      "name_hi": "Sangareddy",
+      "district": "Sangareddy",
+      "state": "Telangana",
+      "lat": 17.8684,
+      "lng": 77.8227,
+      "isHub": false,
+      "aliases": [
+        "sangareddy",
+        "సంగారెడ్డి"
+      ]
+    },
+    {
+      "id": "TG_SDP",
+      "name": "Siddipet",
+      "name_te": "సిద్ధిపేట",
+      "name_hi": "सिद्दिपेट जिला",
+      "district": "Siddipet",
+      "state": "Telangana",
+      "lat": 18.0056,
+      "lng": 78.8961,
+      "isHub": false,
+      "aliases": [
+        "siddipet",
+        "సిద్ధిపేట",
+        "सिद्दिपेट जिला"
+      ]
+    },
+    {
+      "id": "TG_VKB",
+      "name": "Vikarabad",
+      "name_te": "వికారాబాదు",
+      "name_hi": "Vikarabad",
+      "district": "Vikarabad",
+      "state": "Telangana",
+      "lat": 17.2703,
+      "lng": 77.7453,
+      "isHub": false,
+      "aliases": [
+        "vikarabad",
+        "వికారాబాదు"
+      ]
+    },
+    {
+      "id": "TG_WNP",
+      "name": "Wanaparthy",
+      "name_te": "వనపర్తి",
+      "name_hi": "Wanaparthy",
+      "district": "Wanaparthy",
+      "state": "Telangana",
+      "lat": 16.2853,
+      "lng": 77.9864,
+      "isHub": false,
+      "aliases": [
+        "wanaparthy",
+        "వనపర్తి"
+      ]
+    },
+    {
+      "id": "TG_BHN",
+      "name": "Bhongir",
+      "name_te": "భువనగిరి",
+      "name_hi": "भुवनगिरि",
+      "district": "Yadadri Bhuvanagiri",
+      "state": "Telangana",
+      "lat": 17.5173,
+      "lng": 78.8863,
+      "isHub": false,
+      "aliases": [
+        "bhongir",
+        "yadadri bhuvanagiri",
+        "bhuvanagiri",
+        "yadadri",
+        "భువనగిరి",
+        "भुवनगिरि"
+      ]
+    },
+    {
+      "id": "AP_PDR",
+      "name": "Paderu",
+      "name_te": "పాడేరు",
+      "name_hi": "Paderu",
+      "district": "Alluri Sitharama Raju",
+      "state": "Andhra Pradesh",
+      "lat": 18.0792,
+      "lng": 82.6632,
+      "isHub": false,
+      "aliases": [
+        "paderu",
+        "alluri sitharama raju",
+        "asr",
+        "పాడేరు"
+      ]
+    },
+    {
+      "id": "AP_AKP",
+      "name": "Anakapalli",
+      "name_te": "అనకాపల్లి",
+      "name_hi": "Anakapalli",
+      "district": "Anakapalli",
+      "state": "Andhra Pradesh",
+      "lat": 17.689,
+      "lng": 83.0035,
+      "isHub": false,
+      "aliases": [
+        "anakapalli",
+        "anakapalle"
+      ]
+    },
+    {
+      "id": "AP_ATP",
+      "name": "Anantapur",
+      "name_te": "అనంతపురం",
+      "name_hi": "अनन्तपुर",
+      "district": "Ananthapuramu",
+      "state": "Andhra Pradesh",
+      "lat": 14.6783,
+      "lng": 77.6065,
+      "isHub": false,
+      "aliases": [
+        "anantapur",
+        "ananthapuramu",
+        "anantapuram",
+        "అనంతపురం",
+        "अनन्तपुर"
+      ]
+    },
+    {
+      "id": "AP_RYC",
+      "name": "Rayachoti",
+      "name_te": "రాయచోటి",
+      "name_hi": "Rayachoti",
+      "district": "Annamayya",
+      "state": "Andhra Pradesh",
+      "lat": 14.0579,
+      "lng": 78.7478,
+      "isHub": false,
+      "aliases": [
+        "rayachoti",
+        "annamayya",
+        "rayachoty",
+        "రాయచోటి"
+      ]
+    },
+    {
+      "id": "AP_BPT",
+      "name": "Bapatla",
+      "name_te": "బాపట్ల",
+      "name_hi": "Bapatla",
+      "district": "Bapatla",
+      "state": "Andhra Pradesh",
+      "lat": 15.9083,
+      "lng": 80.4687,
+      "isHub": false,
+      "aliases": [
+        "bapatla",
+        "బాపట్ల"
+      ]
+    },
+    {
+      "id": "AP_CTR",
+      "name": "Chittoor",
+      "name_te": "చిత్తూరు",
+      "name_hi": "चित्तूर",
+      "district": "Chittoor",
+      "state": "Andhra Pradesh",
+      "lat": 13.2161,
+      "lng": 79.0973,
+      "isHub": false,
+      "aliases": [
+        "chittoor",
+        "చిత్తూరు",
+        "चित्तूर"
+      ]
+    },
+    {
+      "id": "AP_AMP",
+      "name": "Amalapuram",
+      "name_te": "అమలాపురం",
+      "name_hi": "Amalapuram",
+      "district": "Dr. B.R. Ambedkar Konaseema",
+      "state": "Andhra Pradesh",
+      "lat": 16.5777,
+      "lng": 82.0033,
+      "isHub": false,
+      "aliases": [
+        "amalapuram",
+        "dr. b.r. ambedkar konaseema",
+        "konaseema",
+        "అమలాపురం"
+      ]
+    },
+    {
+      "id": "AP_GNT",
+      "name": "Guntur",
+      "name_te": "గుంటూరు",
+      "name_hi": "गुंटूर",
+      "district": "Guntur",
+      "state": "Andhra Pradesh",
+      "lat": 16.2915,
+      "lng": 80.4542,
+      "isHub": true,
+      "aliases": [
+        "guntur",
+        "గుంటూరు",
+        "गुंटूर"
+      ]
+    },
+    {
+      "id": "AP_KKD",
+      "name": "Kakinada",
+      "name_te": "కాకినాడ",
+      "name_hi": "काकीनाड़ा",
+      "district": "Kakinada",
+      "state": "Andhra Pradesh",
+      "lat": 16.9437,
+      "lng": 82.2351,
+      "isHub": false,
+      "aliases": [
+        "kakinada",
+        "కాకినాడ",
+        "काकीनाड़ा"
+      ]
+    },
+    {
+      "id": "AP_MTP",
+      "name": "Machilipatnam",
+      "name_te": "మచిలీపట్నం",
+      "name_hi": "मछलीपट्टनम",
+      "district": "Krishna",
+      "state": "Andhra Pradesh",
+      "lat": 16.1817,
+      "lng": 81.1348,
+      "isHub": false,
+      "aliases": [
+        "machilipatnam",
+        "krishna",
+        "bandar",
+        "మచిలీపట్నం",
+        "मछलीपट्टनम"
+      ]
+    },
+    {
+      "id": "AP_KNL",
+      "name": "Kurnool",
+      "name_te": "కర్నూలు",
+      "name_hi": "कर्नूल",
+      "district": "Kurnool",
+      "state": "Andhra Pradesh",
+      "lat": 15.8309,
+      "lng": 78.0425,
+      "isHub": true,
+      "aliases": [
+        "kurnool",
+        "కర్నూలు",
+        "कर्नूल"
+      ]
+    },
+    {
+      "id": "AP_NDL",
+      "name": "Nandyal",
+      "name_te": "నంద్యాల",
+      "name_hi": "नांदयाल",
+      "district": "Nandyal",
+      "state": "Andhra Pradesh",
+      "lat": 15.4736,
+      "lng": 78.4807,
+      "isHub": false,
+      "aliases": [
+        "nandyal",
+        "నంద్యాల",
+        "नांदयाल"
+      ]
+    },
+    {
+      "id": "AP_NRS",
+      "name": "Narasaraopet",
+      "name_te": "నరసరావుపేట",
+      "name_hi": "नरसरावपेट",
+      "district": "Palnadu",
+      "state": "Andhra Pradesh",
+      "lat": 16.2389,
+      "lng": 80.0473,
+      "isHub": false,
+      "aliases": [
+        "narasaraopet",
+        "palnadu",
+        "narasaraopeta",
+        "నరసరావుపేట",
+        "नरसरावपेट"
+      ]
+    },
+    {
+      "id": "AP_PVP",
+      "name": "Parvathipuram",
+      "name_te": "పార్వతీపురం",
+      "name_hi": "Parvathipuram",
+      "district": "Parvathipuram Manyam",
+      "state": "Andhra Pradesh",
+      "lat": 18.7832,
+      "lng": 83.4279,
+      "isHub": false,
+      "aliases": [
+        "parvathipuram",
+        "parvathipuram manyam",
+        "manyam",
+        "పార్వతీపురం"
+      ]
+    },
+    {
+      "id": "AP_ONG",
+      "name": "Ongole",
+      "name_te": "ఒంగోలు",
+      "name_hi": "ओंगोल",
+      "district": "Prakasam",
+      "state": "Andhra Pradesh",
+      "lat": 15.5059,
+      "lng": 80.0499,
+      "isHub": false,
+      "aliases": [
+        "ongole",
+        "prakasam",
+        "ఒంగోలు",
+        "ओंगोल"
+      ]
+    },
+    {
+      "id": "AP_NLR",
+      "name": "Nellore",
+      "name_te": "నెల్లూరు",
+      "name_hi": "नेल्लौर",
+      "district": "SPSR Nellore",
+      "state": "Andhra Pradesh",
+      "lat": 14.4494,
+      "lng": 79.9874,
+      "isHub": false,
+      "aliases": [
+        "nellore",
+        "spsr nellore",
+        "potti sriramulu nellore",
+        "నెల్లూరు",
+        "नेल्लौर"
+      ]
+    },
+    {
+      "id": "AP_PTP",
+      "name": "Puttaparthi",
+      "name_te": "పుట్టపర్తి",
+      "name_hi": "पुट्टपर्ति",
+      "district": "Sri Sathya Sai",
+      "state": "Andhra Pradesh",
+      "lat": 14.1637,
+      "lng": 77.8125,
+      "isHub": false,
+      "aliases": [
+        "puttaparthi",
+        "sri sathya sai",
+        "sathya sai",
+        "పుట్టపర్తి",
+        "पुट्टपर्ति"
+      ]
+    },
+    {
+      "id": "AP_SKL",
+      "name": "Srikakulam",
+      "name_te": "శ్రీకాకుళం",
+      "name_hi": "श्रीकाकुलम",
+      "district": "Srikakulam",
+      "state": "Andhra Pradesh",
+      "lat": 18.2949,
+      "lng": 83.8939,
+      "isHub": false,
+      "aliases": [
+        "srikakulam",
+        "శ్రీకాకుళం",
+        "श्रीकाकुलम"
+      ]
+    },
+    {
+      "id": "AP_TPT",
+      "name": "Tirupati",
+      "name_te": "తిరుపతి",
+      "name_hi": "तिरुपति",
+      "district": "Tirupati",
+      "state": "Andhra Pradesh",
+      "lat": 13.6316,
+      "lng": 79.4232,
+      "isHub": true,
+      "aliases": [
+        "tirupati",
+        "sri balaji",
+        "tirupathi",
+        "తిరుపతి",
+        "तिरुपति"
+      ]
+    },
+    {
+      "id": "AP_VSP",
+      "name": "Visakhapatnam",
+      "name_te": "విశాఖపట్నం",
+      "name_hi": "विशाखापट्नम",
+      "district": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "lat": 17.6936,
+      "lng": 83.2921,
+      "isHub": true,
+      "aliases": [
+        "visakhapatnam",
+        "vizag",
+        "vishakhapatnam",
+        "విశాఖపట్నం",
+        "विशाखापट्नम"
+      ]
+    },
+    {
+      "id": "AP_VZM",
+      "name": "Vizianagaram",
+      "name_te": "విజయనగరం",
+      "name_hi": "विजयनगरम",
+      "district": "Vizianagaram",
+      "state": "Andhra Pradesh",
+      "lat": 18.1141,
+      "lng": 83.4114,
+      "isHub": false,
+      "aliases": [
+        "vizianagaram",
+        "విజయనగరం",
+        "विजयनगरम"
+      ]
+    },
+    {
+      "id": "AP_BMV",
+      "name": "Bhimavaram",
+      "name_te": "భీమవరం",
+      "name_hi": "भीमावरम",
+      "district": "West Godavari",
+      "state": "Andhra Pradesh",
+      "lat": 16.5428,
+      "lng": 81.5273,
+      "isHub": false,
+      "aliases": [
+        "bhimavaram",
+        "west godavari",
+        "భీమవరం",
+        "भीमावरम"
+      ]
+    },
+    {
+      "id": "AP_KDP",
+      "name": "Kadapa",
+      "name_te": "కడప",
+      "name_hi": "कडपा",
+      "district": "YSR Kadapa",
+      "state": "Andhra Pradesh",
+      "lat": 14.4753,
+      "lng": 78.8217,
+      "isHub": false,
+      "aliases": [
+        "kadapa",
+        "ysr kadapa",
+        "cuddapah",
+        "కడప",
+        "कडपा"
+      ]
+    }
+  ]
+}

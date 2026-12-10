@@ -57,4 +57,3 @@ export function riskColor(risk: number, status?: RoadStatus): string {
   if (risk >= 35) return '#E8A33D';
   return '#1B998B';
 }
-

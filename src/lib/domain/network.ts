@@ -1,120 +1,49 @@
+import locationsData from './locations.generated.json';
+import roadsData from './roads.generated.json';
 import type { HubStock, LocationId, LocationNode, RoadSegment, Vehicle } from './types';
 
 export const TRUCK_SPEED_KMH = 40;
 
-export const SEED_LOCATIONS: Record<LocationId, LocationNode> = {
-  H: {
-    id: 'H',
-    name: 'Hyderabad',
-    name_te: 'హైదరాబాద్',
-    name_hi: 'हैदराबाद',
-    lat: 17.385,
-    lng: 78.4867,
-    isHub: true,
-    aliases: ['hyderabad', 'హైదరాబాద్', 'हैदराबाद'],
-    risk: 0,
-  },
-  W: {
-    id: 'W',
-    name: 'Warangal',
-    name_te: 'వరంగల్',
-    name_hi: 'वारंगल',
-    lat: 17.9689,
-    lng: 79.5941,
-    isHub: true,
-    aliases: ['warangal', 'వరంగల్', 'वारंगल'],
-    risk: 0,
-  },
-  V: {
-    id: 'V',
-    name: 'Vijayawada',
-    name_te: 'విజయవాడ',
-    name_hi: 'विजयवाड़ा',
-    lat: 16.5062,
-    lng: 80.648,
-    isHub: true,
-    aliases: ['vijayawada', 'bezawada', 'విజయవాడ', 'विजयवाड़ा'],
-    risk: 0,
-  },
-  S: {
-    id: 'S',
-    name: 'Suryapet',
-    name_te: 'సూర్యాపేట',
-    name_hi: 'सूर्यापेट',
-    lat: 17.1405,
-    lng: 79.6236,
-    isHub: false,
-    aliases: ['suryapet', 'సూర్యాపేట', 'सूर्यापेट'],
-    risk: 0,
-  },
-  K: {
-    id: 'K',
-    name: 'Khammam',
-    name_te: 'ఖమ్మం',
-    name_hi: 'खम्मम',
-    lat: 17.2473,
-    lng: 80.1514,
-    isHub: false,
-    aliases: ['khammam', 'ఖమ్మం', 'खम्मम'],
-    risk: 0,
-  },
-  B: {
-    id: 'B',
-    name: 'Bhadrachalam',
-    name_te: 'భద్రాచలం',
-    name_hi: 'भद्राचलम',
-    lat: 17.6688,
-    lng: 80.8936,
-    isHub: false,
-    aliases: ['bhadrachalam', 'bhadradri', 'భద్రాచలం', 'भद्राचलम'],
-    risk: 0,
-  },
-  E: {
-    id: 'E',
-    name: 'Eluru',
-    name_te: 'ఏలూరు',
-    name_hi: 'एलुरु',
-    lat: 16.7107,
-    lng: 81.0952,
-    isHub: false,
-    aliases: ['eluru', 'ఏలూరు', 'एलुरु'],
-    risk: 0,
-  },
-  R: {
-    id: 'R',
-    name: 'Rajahmundry',
-    name_te: 'రాజమండ్రి',
-    name_hi: 'राजमहेंद्रवरम',
-    lat: 17.0005,
-    lng: 81.804,
-    isHub: false,
-    aliases: [
-      'rajahmundry',
-      'rajamahendravaram',
-      'rajamundry',
-      'రాజమండ్రి',
-      'రాజమహేంద్రవరం',
-      'राजमहेंद्रवरम',
-      'राजमुंदरी',
-    ],
-    risk: 0,
-  },
-};
+interface RawLocationJson {
+  id: string;
+  name: string;
+  name_te: string;
+  name_hi: string;
+  district: string;
+  state: string;
+  lat: number;
+  lng: number;
+  isHub: boolean;
+  aliases: string[];
+}
 
-export const EDGE_PAIRS: readonly [LocationId, LocationId][] = [
-  ['H', 'S'],
-  ['H', 'W'],
-  ['W', 'K'],
-  ['S', 'K'],
-  ['S', 'V'],
-  ['K', 'V'],
-  ['K', 'B'],
-  ['B', 'R'],
-  ['V', 'E'],
-  ['E', 'R'],
-];
+interface RawRoadJson {
+  id: string;
+  fromId: string;
+  toId: string;
+  km: number;
+  distanceSource: string;
+}
 
-export function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+export const SEED_LOCATIONS: Record<LocationId, LocationNode> = Object.fromEntries(
+  (locationsData.locations as RawLocationJson[]).map((l) => [
+    l.id,
+    {
+      ...l,
+      risk: 0,
+      weatherStale: false,
+    },
+  ]),
+);
+
+export const HUB_IDS: readonly LocationId[] = Object.values(SEED_LOCATIONS)
+  .filter((l) => l.isHub)
+  .map((l) => l.id);
+
+export function haversineKm(
+  a: { lat: number; lng: number },
+  b: { lat: number; lng: number },
+): number {
   const R = 6371;
   const toRad = Math.PI / 180;
   const dLat = (b.lat - a.lat) * toRad;
@@ -130,25 +59,28 @@ export function edgeKey(a: LocationId, b: LocationId): string {
 }
 
 export function createSeedSegments(): RoadSegment[] {
-  return EDGE_PAIRS.map(([fromId, toId]) => {
-    const a = SEED_LOCATIONS[fromId];
-    const b = SEED_LOCATIONS[toId];
-    return {
-      id: edgeKey(fromId, toId),
-      fromId,
-      toId,
-      km: Math.max(1, Math.round(haversineKm(a, b) * 1.28)),
-      status: 'open',
-      manualOverride: false,
-      risk: 0,
-    };
-  });
+  return (roadsData.segments as RawRoadJson[]).map((s) => ({
+    id: s.id,
+    fromId: s.fromId,
+    toId: s.toId,
+    km: s.km,
+    status: 'open',
+    manualOverride: false,
+    risk: 0,
+    distanceSource: s.distanceSource === 'openrouteservice' ? 'openrouteservice' : 'estimated',
+  }));
 }
 
-export const STARTING_STOCK: Record<'H' | 'W' | 'V', HubStock> = {
+export const STARTING_STOCK: Record<string, HubStock> = {
   H: { water: 300, food: 300, medicine: 150, rescue: 30, shelter: 40 },
   W: { water: 160, food: 160, medicine: 60, rescue: 10, shelter: 20 },
   V: { water: 220, food: 220, medicine: 100, rescue: 20, shelter: 30 },
+  TG_KRM: { water: 180, food: 180, medicine: 80, rescue: 15, shelter: 25 },
+  TG_NZB: { water: 180, food: 180, medicine: 80, rescue: 15, shelter: 25 },
+  AP_GNT: { water: 200, food: 200, medicine: 90, rescue: 18, shelter: 25 },
+  AP_KNL: { water: 200, food: 200, medicine: 90, rescue: 18, shelter: 25 },
+  AP_TPT: { water: 200, food: 200, medicine: 90, rescue: 18, shelter: 25 },
+  AP_VSP: { water: 240, food: 240, medicine: 110, rescue: 25, shelter: 30 },
 };
 
 export const REORDER_LEVELS: HubStock = {
@@ -163,25 +95,43 @@ export function createSeedVehicles(): Vehicle[] {
   const homes: readonly [string, LocationId][] = [
     ['V1', 'H'],
     ['V2', 'H'],
+    ['V6', 'H'],
     ['V3', 'W'],
+    ['V7', 'W'],
     ['V4', 'V'],
     ['V5', 'V'],
+    ['V8', 'V'],
+    ['V9', 'TG_KRM'],
+    ['V10', 'TG_KRM'],
+    ['V11', 'TG_NZB'],
+    ['V12', 'TG_NZB'],
+    ['V13', 'AP_GNT'],
+    ['V14', 'AP_GNT'],
+    ['V15', 'AP_KNL'],
+    ['V16', 'AP_KNL'],
+    ['V17', 'AP_TPT'],
+    ['V18', 'AP_TPT'],
+    ['V19', 'AP_VSP'],
+    ['V20', 'AP_VSP'],
   ];
-  return homes.map(([id, hub]) => ({
-    id,
-    homeHubId: hub,
-    currentLocationId: hub,
-    status: 'idle',
-    lat: SEED_LOCATIONS[hub].lat,
-    lng: SEED_LOCATIONS[hub].lng,
-    capacity: 100,
-    currentOrderId: null,
-    path: [hub],
-    pathIndex: 0,
-    segmentProgress: 0,
-    stops: [],
-    nextStop: 0,
-  }));
+  return homes.map(([id, hub]) => {
+    const loc = SEED_LOCATIONS[hub] ?? SEED_LOCATIONS.H;
+    return {
+      id,
+      homeHubId: hub,
+      currentLocationId: hub,
+      status: 'idle',
+      lat: loc?.lat ?? 17.3606,
+      lng: loc?.lng ?? 78.4741,
+      capacity: 100,
+      currentOrderId: null,
+      path: [hub],
+      pathIndex: 0,
+      segmentProgress: 0,
+      stops: [],
+      nextStop: 0,
+    };
+  });
 }
 
 export const CYCLONE_DRILL_DELTAS: Partial<
@@ -191,6 +141,12 @@ export const CYCLONE_DRILL_DELTAS: Partial<
   B: { rain: 8, day: 100, wind: 35 },
   R: { rain: 10, day: 90, wind: 35 },
   E: { rain: 6, day: 60, wind: 25 },
+  AP_KKD: { rain: 11, day: 95, wind: 42 },
+  AP_AMP: { rain: 12, day: 105, wind: 45 },
+  AP_VSP: { rain: 9, day: 85, wind: 38 },
+  AP_SKL: { rain: 8, day: 80, wind: 36 },
+  AP_NLR: { rain: 7, day: 70, wind: 32 },
+  TG_KTG: { rain: 7, day: 80, wind: 30 },
 };
 
 export const SAMPLE_REQUESTS = [
@@ -213,4 +169,3 @@ export const SAMPLE_REQUESTS = [
 ] as const;
 
 export const DEMO_EXTRA_REQUEST = 'సూర్యాపేటలో 30 మందికి ఆహారం కావాలి';
-

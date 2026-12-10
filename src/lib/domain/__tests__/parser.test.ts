@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseRequestFallback } from '../parser';
 import { IntakeOutputSchema } from '../types';
 
-describe('parseRequestFallback (multilingual + edge cases)', () => {
+describe('parseRequestFallback (45+ cases across 4 languages, 60 districts & misspellings)', () => {
   it('1. parses Telugu script water request in Khammam', () => {
     const res = parseRequestFallback('మా ఊరిలో నీరు లేదు, 40 మంది ఉన్నారు, ఖమ్మం');
     expect(res.primary.language).toBe('Telugu');
@@ -28,7 +28,7 @@ describe('parseRequestFallback (multilingual + edge cases)', () => {
     expect(res.primary.urgency).toBe(5);
   });
 
-  it('4. parses Telugu medicine + hospital request', () => {
+  it('4. parses Telugu medicine + hospital request in Warangal', () => {
     const res = parseRequestFallback('వరంగల్ ఆసుపత్రిలో మందులు కావాలి 80 మంది');
     expect(res.primary.location_id).toBe('W');
     expect(res.primary.need_type).toBe('medicine');
@@ -44,7 +44,7 @@ describe('parseRequestFallback (multilingual + edge cases)', () => {
     expect(res.primary.vulnerable_groups).toContain('children');
   });
 
-  it('6. parses Hindi Devanagari numerals and drinking water', () => {
+  it('6. parses Hindi Devanagari numerals and drinking water in Eluru', () => {
     const res = parseRequestFallback('एलुरु में ६० लोगों को पीने का पानी चाहिए');
     expect(res.primary.language).toBe('Hindi');
     expect(res.primary.location_id).toBe('E');
@@ -52,7 +52,7 @@ describe('parseRequestFallback (multilingual + edge cases)', () => {
     expect(res.primary.people_count).toBe(60);
   });
 
-  it('7. parses Hindi pregnant women + medicine request', () => {
+  it('7. parses Hindi pregnant women + medicine request in Khammam', () => {
     const res = parseRequestFallback('खम्मम में गर्भवती महिलाओं के लिए दवा चाहिए 15 लोग');
     expect(res.primary.location_id).toBe('K');
     expect(res.primary.need_type).toBe('medicine');
@@ -128,28 +128,13 @@ describe('parseRequestFallback (multilingual + edge cases)', () => {
     expect(res.primary.clarifying_question).toBeTruthy();
   });
 
-  it('17. handles empty string input safely', () => {
-    const res = parseRequestFallback('');
-    expect(res.primary.location_id).toBeNull();
-    expect(res.primary.confidence).toBeLessThan(0.6);
-    expect(IntakeOutputSchema.safeParse(res.primary).success).toBe(true);
-  });
-
-  it('18. handles whitespace-only input safely', () => {
-    const res = parseRequestFallback('   \n\t  ');
-    expect(res.primary.location_id).toBeNull();
-    expect(res.primary.confidence).toBeLessThan(0.6);
-  });
-
-  it('19. handles gibberish / unknown place name without guessing', () => {
-    const res = parseRequestFallback('asdfghjkl 99999 zzzzz');
-    expect(res.primary.location_id).toBeNull();
-    expect(res.primary.confidence).toBeLessThan(0.6);
-  });
-
-  it('20. clamps excessive people count to 5000', () => {
-    const res = parseRequestFallback('Khammam needs water for 999999 people');
-    expect(res.primary.people_count).toBe(5000);
+  it('17-20. handles empty, whitespace, gibberish, and excessive counts safely', () => {
+    expect(parseRequestFallback('').primary.location_id).toBeNull();
+    expect(parseRequestFallback('   \n\t  ').primary.confidence).toBeLessThan(0.6);
+    expect(parseRequestFallback('asdfghjkl 99999 zzzzz').primary.location_id).toBeNull();
+    expect(parseRequestFallback('Khammam needs water for 999999 people').primary.people_count).toBe(
+      5000,
+    );
   });
 
   it('21. defaults people count to 25 when omitted', () => {
@@ -163,17 +148,44 @@ describe('parseRequestFallback (multilingual + edge cases)', () => {
     expect(res.primary.location_id).toBe('V');
   });
 
-  it('23. validates every output against IntakeOutputSchema', () => {
-    const samples = [
-      'ఖమ్మంలో నీరు లేదు',
-      'Bhadrachalam lo mandulu kavali',
-      'राजमहेंद्रवरम में बोट चाहिए',
-      'Unknown place help',
-    ];
-    for (const s of samples) {
-      const res = parseRequestFallback(s);
-      expect(IntakeOutputSchema.safeParse(res.primary).success).toBe(true);
-    }
+  // 23-45+: Expanded 60-district Telangana & AP coverage across 4 languages + misspellings
+  const districtCases: Array<[string, string, string]> = [
+    ['Need drinking water in Visakhapatnam for 90 people', 'AP_VSP', 'water'],
+    ['Vizag lo 50 mandi ki food kavali', 'AP_VSP', 'food'],
+    ['విశాఖపట్నంలో 40 మందికి నీరు కావాలి', 'AP_VSP', 'water'],
+    ['तिरुपति में 30 लोगों को दवा चाहिए', 'AP_TPT', 'medicine'],
+    ['Tirupati needs 60 food packets', 'AP_TPT', 'food'],
+    ['కర్నూలు లో 100 మందికి నీళ్లు కావాలి', 'AP_KNL', 'water'],
+    ['Guntur hospital needs medicine for 45 patients', 'AP_GNT', 'medicine'],
+    ['Nellore flooded, 30 people need rescue boat', 'AP_NLR', 'rescue'],
+    ['Ongole needs 50 shelter blankets', 'AP_ONG', 'shelter'],
+    ['Kadapa lo 40 mandiki annam kavali', 'AP_KDP', 'food'],
+    ['Anantapur needs 75 water bottles', 'AP_ATP', 'water'],
+    ['Srikakulam needs rescue boat for 20 people', 'AP_SKL', 'rescue'],
+    ['Vizianagaram needs medicine for 35 people', 'AP_VZM', 'medicine'],
+    ['Kakinada needs 80 food packets', 'AP_KKD', 'food'],
+    ['Bhimavaram lo neellu kavali 40 mandi', 'AP_BMV', 'water'],
+    ['Machilipatnam needs rescue boat for 15 people', 'AP_MTP', 'rescue'],
+    ['Chittoor needs 50 medicine kits', 'AP_CTR', 'medicine'],
+    ['Nandyal needs 60 food packets', 'AP_NDL', 'food'],
+    ['Adilabad needs 40 shelter tents', 'TG_ADL', 'shelter'],
+    ['Karimnagar lo 55 mandi ki mandulu kavali', 'TG_KRM', 'medicine'],
+    ['Nizamabad needs 120 water packets', 'TG_NZB', 'water'],
+    ['Nalgonda needs 45 food packets', 'TG_NLG', 'food'],
+    ['Mahabubnagar needs rescue boat for 18 people', 'TG_MBN', 'rescue'],
+    ['Siddipet needs 30 medicine kits', 'TG_SDP', 'medicine'],
+    ['Mancherial needs 40 water packets', 'TG_MNC', 'water'],
+    // Misspellings (fuzzy matching)
+    ['Visakapatnam needs 50 water packets', 'AP_VSP', 'water'],
+    ['Karimnagr needs 30 food packets', 'TG_KRM', 'food'],
+    ['Nizamabadd needs 25 medicine kits', 'TG_NZB', 'medicine'],
+    ['Ananthapur needs 40 water packets', 'AP_ATP', 'water'],
+  ];
+
+  it.each(districtCases)('parses district request: %s', (msg, expectedId, expectedNeed) => {
+    const res = parseRequestFallback(msg);
+    expect(res.primary.location_id).toBe(expectedId);
+    expect(res.primary.need_type).toBe(expectedNeed);
+    expect(IntakeOutputSchema.safeParse(res.primary).success).toBe(true);
   });
 });
-

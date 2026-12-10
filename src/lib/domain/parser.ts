@@ -30,17 +30,7 @@ export const NEEDS_META: Record<NeedType, NeedMeta> = {
   medicine: {
     label: 'Medicine',
     weight: 3.2,
-    keywords: [
-      'medicine',
-      'medical',
-      'doctor',
-      'insulin',
-      'mandulu',
-      'మందు',
-      'వైద్య',
-      'दवा',
-      'दवाई',
-    ],
+    keywords: ['medicine', 'medical', 'doctor', 'insulin', 'mandulu', 'మందు', 'వైద్య', 'दवा', 'दवाई'],
   },
   water: {
     label: 'Drinking water',
@@ -129,6 +119,82 @@ export function detectLanguage(raw: string): string {
   return 'English';
 }
 
+function levenshtein(a: string, b: string): number {
+  const m = a.length;
+  const n = b.length;
+  if (Math.abs(m - n) > 2) return 99;
+  const dp: number[] = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    let prev = i - 1;
+    dp[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const temp = dp[j] ?? 0;
+      dp[j] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[j] ?? 0, dp[j - 1] ?? 0);
+      prev = temp;
+    }
+  }
+  return dp[n] ?? 99;
+}
+
+/**
+ * Dynamically builds lookup aliases from SEED_LOCATIONS (no second hardcoded list).
+ * Supports exact substring matching + bounded Levenshtein fuzzy matching for misspellings.
+ */
+function matchLocationFromTable(text: string): { id: LocationId | null; text: string | null } {
+  let locationId: LocationId | null = null;
+  let locationText: string | null = null;
+  let bestPos = Number.POSITIVE_INFINITY;
+
+  // 1. Exact alias substring match (longest/earliest wins)
+  for (const loc of Object.values(SEED_LOCATIONS)) {
+    const allAliases = Array.from(
+      new Set([
+        loc.name.toLowerCase(),
+        loc.district.toLowerCase(),
+        loc.name_te,
+        loc.name_hi,
+        ...loc.aliases,
+      ]),
+    );
+    for (const alias of allAliases) {
+      if (!alias || alias.length < 3) continue;
+      const idx = text.indexOf(alias.toLowerCase());
+      if (idx >= 0 && idx < bestPos) {
+        bestPos = idx;
+        locationId = loc.id;
+        locationText = loc.name;
+      }
+    }
+  }
+
+  if (locationId) return { id: locationId, text: locationText };
+
+  // 2. Fuzzy match (edit distance <= 1 for 5-7 char tokens, <= 2 for >= 8 char tokens)
+  const words = text
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 5);
+
+  let bestDist = 3;
+  for (const word of words) {
+    for (const loc of Object.values(SEED_LOCATIONS)) {
+      const allAliases = [loc.name.toLowerCase(), ...loc.aliases];
+      for (const alias of allAliases) {
+        if (alias.length < 5) continue;
+        const maxAllowed = alias.length >= 8 ? 2 : 1;
+        const d = levenshtein(word, alias.toLowerCase());
+        if (d <= maxAllowed && d < bestDist) {
+          bestDist = d;
+          locationId = loc.id;
+          locationText = loc.name;
+        }
+      }
+    }
+  }
+
+  return { id: locationId, text: locationText };
+}
+
 export interface ParsedRequestResult {
   primary: IntakeOutput;
   needs: NeedType[];
@@ -141,21 +207,9 @@ export function parseRequestFallback(rawInput: string): ParsedRequestResult {
   const text = normalizeIndicDigits(raw).toLowerCase();
   const language = detectLanguage(raw);
 
-  let locationId: LocationId | null = null;
-  let locationText: string | null = null;
-  let bestPos = Number.POSITIVE_INFINITY;
-
-  (Object.keys(SEED_LOCATIONS) as LocationId[]).forEach((id) => {
-    const loc = SEED_LOCATIONS[id];
-    for (const alias of loc.aliases) {
-      const idx = text.indexOf(alias.toLowerCase());
-      if (idx >= 0 && idx < bestPos) {
-        bestPos = idx;
-        locationId = id;
-        locationText = loc.name;
-      }
-    }
-  });
+  const matched = matchLocationFromTable(text);
+  const locationId = matched.id;
+  const locationText = matched.text;
 
   const nums: { n: number; i: number; len: number }[] = [];
   const numRegex = /\d+/g;
@@ -174,7 +228,10 @@ export function parseRequestFallback(rawInput: string): ParsedRequestResult {
       for (const token of PEOPLE_TOKENS) {
         let j = text.indexOf(token);
         while (j >= 0) {
-          const dist = Math.min(Math.abs(j - (num.i + num.len)), Math.abs(num.i - (j + token.length)));
+          const dist = Math.min(
+            Math.abs(j - (num.i + num.len)),
+            Math.abs(num.i - (j + token.length)),
+          );
           if (dist < bestDist) {
             bestDist = dist;
             bestNum = num;
@@ -214,7 +271,7 @@ export function parseRequestFallback(rawInput: string): ParsedRequestResult {
   let clarifyingQuestion: string | null = null;
   if (!locationId) {
     clarifyingQuestion =
-      'Which town or village needs help? (e.g. Khammam, Bhadrachalam, Eluru, Rajahmundry, Suryapet)';
+      'Which district or town in Telangana / Andhra Pradesh needs help? (e.g. Khammam, Tirupati, Kurnool, Visakhapatnam)';
   } else if (confidence < 0.6) {
     clarifyingQuestion = `Please confirm what supplies are needed in ${locationText ?? 'your area'} and approximately how many people need help.`;
   }
@@ -237,4 +294,3 @@ export function parseRequestFallback(rawInput: string): ParsedRequestResult {
     assumedNeed,
   };
 }
-

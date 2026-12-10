@@ -62,30 +62,33 @@ function ReliefDashboard() {
         <button
           type="button"
           onClick={() => setMobileTab('requests')}
-          className={`py-2.5 border-b-2 ${mobileTab === 'requests'
-            ? 'border-[#10232C] text-[#10232C]'
-            : 'border-transparent text-[#425963]'
-            }`}
+          className={`py-2.5 border-b-2 ${
+            mobileTab === 'requests'
+              ? 'border-[#10232C] text-[#10232C]'
+              : 'border-transparent text-[#425963]'
+          }`}
         >
           {t.tabRequests}
         </button>
         <button
           type="button"
           onClick={() => setMobileTab('map')}
-          className={`py-2.5 border-b-2 ${mobileTab === 'map'
-            ? 'border-[#10232C] text-[#10232C]'
-            : 'border-transparent text-[#425963]'
-            }`}
+          className={`py-2.5 border-b-2 ${
+            mobileTab === 'map'
+              ? 'border-[#10232C] text-[#10232C]'
+              : 'border-transparent text-[#425963]'
+          }`}
         >
           {t.tabMap}
         </button>
         <button
           type="button"
           onClick={() => setMobileTab('agents')}
-          className={`py-2.5 border-b-2 ${mobileTab === 'agents'
-            ? 'border-[#10232C] text-[#10232C]'
-            : 'border-transparent text-[#425963]'
-            }`}
+          className={`py-2.5 border-b-2 ${
+            mobileTab === 'agents'
+              ? 'border-[#10232C] text-[#10232C]'
+              : 'border-transparent text-[#425963]'
+          }`}
         >
           {t.tabAgents}
         </button>
@@ -133,4 +136,3 @@ export function App() {
 }
 
 export default App;
-

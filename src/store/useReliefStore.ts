@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import {
   CYCLONE_DRILL_DELTAS,
   DEMO_EXTRA_REQUEST,
+  HUB_IDS,
   SAMPLE_REQUESTS,
   SEED_LOCATIONS,
   STARTING_STOCK,
@@ -18,7 +19,12 @@ import {
   deriveRoadStatus,
   isSegmentBlocked,
 } from '../lib/domain/scoring';
-import { findSegment, formatPathNames, isPathBlocked, planMultiStopRoute } from '../lib/domain/routing';
+import {
+  findSegment,
+  formatPathNames,
+  isPathBlocked,
+  planMultiStopRoute,
+} from '../lib/domain/routing';
 import { selectBestDispatch, sortPendingOrders } from '../lib/domain/dispatcher';
 import type {
   AgentEvent,
@@ -41,21 +47,13 @@ function cloneLocations(): Record<LocationId, LocationNode> {
 }
 
 function cloneInventory(): InventoryMap {
-  const base = JSON.parse(JSON.stringify(STARTING_STOCK)) as Record<
-    'H' | 'W' | 'V',
-    Record<NeedType, number>
-  >;
   const empty: Record<NeedType, number> = { water: 0, food: 0, medicine: 0, rescue: 0, shelter: 0 };
-  return {
-    H: base.H,
-    W: base.W,
-    V: base.V,
-    S: { ...empty },
-    K: { ...empty },
-    B: { ...empty },
-    E: { ...empty },
-    R: { ...empty },
-  };
+  const inv: InventoryMap = {};
+  for (const id of Object.keys(SEED_LOCATIONS)) {
+    const start = STARTING_STOCK[id];
+    inv[id] = start ? { ...start } : { ...empty };
+  }
+  return inv;
 }
 
 interface RawWeather {
@@ -88,11 +86,13 @@ export interface ReliefState {
   lastUsedFallback: boolean;
   isSubmitting: boolean;
   openWhyIds: Record<string, boolean>;
+  focusedLocationId: LocationId | null;
 
   setLanguage: (lang: LanguageCode) => void;
   setRole: (role: UserRole, email?: string | null) => void;
   clearToast: () => void;
   toggleWhy: (orderId: string) => void;
+  focusLocation: (locationId: LocationId | null) => void;
   loadWeather: () => Promise<void>;
   setDrill: (on: boolean) => void;
   submitRequest: (
@@ -109,6 +109,7 @@ export interface ReliefState {
   runDemo: () => void;
   bumpOrder: (orderId: string) => void;
   approveAirdrop: (orderId: string) => void;
+  approveApproximateLocation: (orderId: string) => void;
   overrideDispatch: (orderId: string, vehicleId: string, hubId: LocationId) => void;
   toggleRoadManual: (segmentId: string) => void;
   initRealtime: () => () => void;
@@ -128,13 +129,16 @@ function recomputeWeatherRisks(
   drillOn: boolean,
 ): { locations: Record<LocationId, LocationNode>; segments: RoadSegment[] } {
   const nextLocs = { ...locations };
-  for (const id of Object.keys(nextLocs) as LocationId[]) {
+  for (const loc of Object.values(SEED_LOCATIONS)) {
+    const id = loc.id;
     const base = rawWeather[id] ?? { rain: 0, wind: 8, day: 1 };
     const delta = drillOn ? CYCLONE_DRILL_DELTAS[id] : undefined;
     const rain = base.rain + (delta?.rain ?? 0);
     const day = base.day + (delta?.day ?? 0);
     const wind = Math.max(base.wind, delta?.wind ?? 0);
-    nextLocs[id] = { ...nextLocs[id], risk: computeLocationRisk(rain, day, wind) };
+    if (nextLocs[id]) {
+      nextLocs[id] = { ...nextLocs[id], risk: computeLocationRisk(rain, day, wind) };
+    }
   }
 
   const nextSegs = segments.map((seg) => {
@@ -221,7 +225,12 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       if (v.status === 'enroute' && v.segmentProgress > 0 && nxt) {
         const curSeg = findSegment(state.segments, cur, nxt);
         if (curSeg && !isSegmentBlocked(curSeg)) {
-          candidates.push({ start: nxt, prefix: [cur], progress: v.segmentProgress, turned: false });
+          candidates.push({
+            start: nxt,
+            prefix: [cur],
+            progress: v.segmentProgress,
+            turned: false,
+          });
         }
         candidates.push({ start: cur, prefix: [], progress: 0, turned: true });
       } else {
@@ -270,7 +279,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
           pushEvent(
             'route',
             'order_escalated',
-            `${v.id} holding at ${SEED_LOCATIONS[cur].name}. No safe road reaches ${SEED_LOCATIONS[ord.locationId].name}. Coordinator approval needed for airdrop.`,
+            `${v.id} holding at ${SEED_LOCATIONS[cur]?.name ?? cur}. No safe road reaches ${SEED_LOCATIONS[ord.locationId]?.name ?? ord.locationId}. Coordinator approval needed for airdrop.`,
             { orderId: ord.id, vehicleId: v.id },
           );
         }
@@ -279,8 +288,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
 
     for (const ord of nextOrders) {
       if (ord.status === 'escalated' && !ord.assignedVehicleId) {
-        const hubs: LocationId[] = ['H', 'W', 'V'];
-        const reachable = hubs.some(
+        const reachable = HUB_IDS.some(
           (h) => planMultiStopRoute(h, [ord.locationId], state.segments) !== null,
         );
         if (reachable) {
@@ -288,7 +296,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
           pushEvent(
             'route',
             'road_reopened_requeue',
-            `A safe road to ${SEED_LOCATIONS[ord.locationId].name} is open again. Order #${ord.orderNumber} re-queued.`,
+            `A safe road to ${SEED_LOCATIONS[ord.locationId]?.name ?? ord.locationId} is open again. Order #${ord.orderNumber} re-queued.`,
             { orderId: ord.id },
           );
         }
@@ -319,7 +327,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
         orderId: null,
         vehicleId: null,
         eventType: 'system_ready',
-        reasoning: 'Five agents online: Intake, Weather, Inventory, Route, and Dispatcher.',
+        reasoning: `Five agents online: Intake, Weather, Inventory, Route, and Dispatcher (${Object.keys(SEED_LOCATIONS).length} districts, ${HUB_IDS.length} hubs).`,
         createdAtHours: 6,
       },
     ],
@@ -337,10 +345,12 @@ export const useReliefStore = create<ReliefState>((set, get) => {
     lastUsedFallback: false,
     isSubmitting: false,
     openWhyIds: {},
+    focusedLocationId: null,
 
     setLanguage: (language) => set({ language }),
     setRole: (role, email = null) => set({ role, userEmail: email }),
     clearToast: () => set({ toastMessage: null }),
+    focusLocation: (focusedLocationId) => set({ focusedLocationId }),
 
     toggleWhy: (orderId) =>
       set((s) => ({
@@ -348,45 +358,60 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       })),
 
     loadWeather: async () => {
-      const ids = Object.keys(SEED_LOCATIONS) as LocationId[];
-      const lats = ids.map((id) => SEED_LOCATIONS[id].lat).join(',');
-      const lngs = ids.map((id) => SEED_LOCATIONS[id].lng).join(',');
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&current=precipitation,wind_speed_10m&daily=precipitation_sum&forecast_days=1&timezone=auto`;
+      const ids = Object.keys(SEED_LOCATIONS);
+      const BATCH_SIZE = 25;
+      const nextRaw: Partial<Record<LocationId, RawWeather>> = { ...get().rawWeather };
+      const staleIds = new Set<string>();
+      let liveCount = 0;
 
-      const nextRaw: Partial<Record<LocationId, RawWeather>> = {};
-      let wxStatus: 'live' | 'offline' = 'live';
+      for (let start = 0; start < ids.length; start += BATCH_SIZE) {
+        const batch = ids.slice(start, start + BATCH_SIZE);
+        const lats = batch.map((id) => SEED_LOCATIONS[id]?.lat ?? 17).join(',');
+        const lngs = batch.map((id) => SEED_LOCATIONS[id]?.lng ?? 79).join(',');
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&current=precipitation,wind_speed_10m&daily=precipitation_sum&forecast_days=1&timezone=auto`;
 
-      try {
-        const controller = new AbortController();
-        const to = setTimeout(() => controller.abort(), 6000);
-        const res = await fetch(url, { signal: controller.signal });
-        clearTimeout(to);
-        if (!res.ok) throw new Error('Open-Meteo HTTP error');
-        const json = (await res.json()) as unknown;
-        const arr = Array.isArray(json) ? json : [json];
-        ids.forEach((id, idx) => {
-          const item = (arr[idx] ?? {}) as {
-            current?: { precipitation?: number; wind_speed_10m?: number };
-            daily?: { precipitation_sum?: number[] };
-          };
-          nextRaw[id] = {
-            rain: item.current?.precipitation ?? 0,
-            wind: item.current?.wind_speed_10m ?? 0,
-            day: item.daily?.precipitation_sum?.[0] ?? 0,
-          };
-        });
-      } catch {
-        wxStatus = 'offline';
-        ids.forEach((id) => {
-          nextRaw[id] = { rain: 0, wind: 8, day: 1 };
-        });
+        try {
+          const controller = new AbortController();
+          const to = setTimeout(() => controller.abort(), 6000);
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(to);
+          if (!res.ok) throw new Error('Open-Meteo HTTP error');
+          const json = (await res.json()) as unknown;
+          const arr = Array.isArray(json) ? json : [json];
+          batch.forEach((id, idx) => {
+            const item = (arr[idx] ?? {}) as {
+              current?: { precipitation?: number; wind_speed_10m?: number };
+              daily?: { precipitation_sum?: number[] };
+            };
+            nextRaw[id] = {
+              rain: item.current?.precipitation ?? 0,
+              wind: item.current?.wind_speed_10m ?? 0,
+              day: item.daily?.precipitation_sum?.[0] ?? 0,
+            };
+            liveCount++;
+          });
+        } catch {
+          batch.forEach((id) => {
+            staleIds.add(id);
+            if (!nextRaw[id]) nextRaw[id] = { rain: 0, wind: 8, day: 1 };
+          });
+        }
       }
 
+      const wxStatus: 'live' | 'offline' = liveCount > 0 ? 'live' : 'offline';
       const state = get();
-      const updated = recomputeWeatherRisks(state.locations, state.segments, nextRaw, state.drillOn);
-      const topLoc = (Object.keys(updated.locations) as LocationId[])
-        .map((id) => updated.locations[id])
-        .sort((a, b) => b.risk - a.risk)[0];
+      const updated = recomputeWeatherRisks(
+        state.locations,
+        state.segments,
+        nextRaw,
+        state.drillOn,
+      );
+      for (const id of Object.keys(updated.locations)) {
+        const loc = updated.locations[id];
+        if (loc) loc.weatherStale = staleIds.has(id);
+      }
+
+      const topLoc = Object.values(updated.locations).sort((a, b) => b.risk - a.risk)[0];
 
       set({
         rawWeather: nextRaw,
@@ -398,7 +423,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       pushEvent(
         'weather',
         'weather_sync',
-        `${wxStatus === 'live' ? 'Live weather loaded for 8 locations from Open-Meteo.' : 'Live weather feed unavailable, using defaults.'} Highest risk: ${topLoc?.name ?? 'N/A'} ${topLoc?.risk ?? 0}%.`,
+        `${wxStatus === 'live' ? `Live weather loaded for ${liveCount}/${ids.length} locations (${staleIds.size} stale).` : 'Live weather feed unavailable, using defaults.'} Highest risk: ${topLoc?.name ?? 'N/A'} ${topLoc?.risk ?? 0}%.`,
       );
     },
 
@@ -566,6 +591,8 @@ export const useReliefStore = create<ReliefState>((set, get) => {
             language: parsed.primary.language,
             rawText: trimmed,
             usedFallback,
+            locationPrecision: 'exact',
+            needsLocationApproval: false,
             status: 'pending',
             deliveryMethod: 'truck',
             assignedVehicleId: null,
@@ -603,13 +630,15 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       if (sorted.length === 0) return;
 
       const nextVehicles = state.vehicles.map((v) => ({ ...v }));
-      const nextInventory: InventoryMap = JSON.parse(JSON.stringify(state.inventory)) as InventoryMap;
+      const nextInventory: InventoryMap = JSON.parse(
+        JSON.stringify(state.inventory),
+      ) as InventoryMap;
       const nextOrders = state.orders.map((o) => ({ ...o, why: [...o.why] }));
       let avoidedAdded = 0;
 
       for (const pending of sorted) {
         const order = nextOrders.find((o) => o.id === pending.id);
-        if (!order || order.status !== 'pending') continue;
+        if (!order || order.status !== 'pending' || order.needsLocationApproval) continue;
 
         const { candidate, reason } = selectBestDispatch(
           order,
@@ -657,7 +686,7 @@ export const useReliefStore = create<ReliefState>((set, get) => {
           `Inventory: ${SEED_LOCATIONS[candidate.hubId].name} reserved ${order.units} units (${beforeQty - order.units} left).`,
         );
         order.why.push(
-          `Route: ${formatPathNames(candidate.route.path)}, ${candidate.route.km} km (~${candidate.route.etaHours.toFixed(1)} h). ${avoidedCount ? `Avoided ${avoidedCount} unsafe/closed leg(s).` : 'No closed roads on path.'}`,
+          `Route: ${formatPathNames(candidate.route.path)}, ${candidate.route.km} km${candidate.route.hasEstimatedDistance ? ' (estimated)' : ''} (~${candidate.route.etaHours.toFixed(1)} h). ${avoidedCount ? `Avoided ${avoidedCount} unsafe/closed leg(s).` : 'No closed roads on path.'}`,
         );
         order.why.push(`Dispatcher: assigned ${v.id} for lowest risk-weighted cost.`);
 
@@ -715,7 +744,9 @@ export const useReliefStore = create<ReliefState>((set, get) => {
                 if (ord) {
                   ord.status = 'delivered';
                   ord.deliveredAtHours = state.simHours + dtHours;
-                  deliveredToasts.push(`#${ord.orderNumber} delivered to ${SEED_LOCATIONS[node].name}`);
+                  deliveredToasts.push(
+                    `#${ord.orderNumber} delivered to ${SEED_LOCATIONS[node].name}`,
+                  );
                   pushEvent(
                     'dispatcher',
                     'order_delivered',
@@ -883,7 +914,9 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       }
 
       const loaded = v.nextStop >= 1;
-      const nextInventory: InventoryMap = JSON.parse(JSON.stringify(state.inventory)) as InventoryMap;
+      const nextInventory: InventoryMap = JSON.parse(
+        JSON.stringify(state.inventory),
+      ) as InventoryMap;
       const nextOrders = state.orders.map((o) => ({ ...o, why: [...o.why] }));
       const nextVehicles = state.vehicles.map((veh) =>
         veh.id === v.id ? { ...veh, status: 'broken' as const, currentOrderId: null } : veh,
@@ -916,7 +949,9 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       const state = get();
       const activeOrd = state.orders.find((o) => o.status === 'assigned' && o.assignedHubId);
       const hubId: LocationId = activeOrd?.assignedHubId ?? 'H';
-      const nextInventory: InventoryMap = JSON.parse(JSON.stringify(state.inventory)) as InventoryMap;
+      const nextInventory: InventoryMap = JSON.parse(
+        JSON.stringify(state.inventory),
+      ) as InventoryMap;
       nextInventory[hubId] = { water: 0, food: 0, medicine: 0, rescue: 0, shelter: 0 };
 
       set({ inventory: nextInventory });
@@ -1012,13 +1047,13 @@ export const useReliefStore = create<ReliefState>((set, get) => {
         orders: s.orders.map((o) =>
           o.id === orderId
             ? {
-              ...o,
-              priorityBoost: o.priorityBoost + 10,
-              why: [
-                ...o.why,
-                'Coordinator moved this order to the front of the queue (+10 priority).',
-              ],
-            }
+                ...o,
+                priorityBoost: o.priorityBoost + 10,
+                why: [
+                  ...o.why,
+                  'Coordinator moved this order to the front of the queue (+10 priority).',
+                ],
+              }
             : o,
         ),
       }));
@@ -1046,12 +1081,12 @@ export const useReliefStore = create<ReliefState>((set, get) => {
         orders: s.orders.map((o) =>
           o.id === orderId
             ? {
-              ...o,
-              status: 'delivered',
-              deliveryMethod: 'airdrop',
-              deliveredAtHours: s.simHours + 1.5,
-              why: [...o.why, 'Coordinator approved emergency airdrop.'],
-            }
+                ...o,
+                status: 'delivered',
+                deliveryMethod: 'airdrop',
+                deliveredAtHours: s.simHours + 1.5,
+                why: [...o.why, 'Coordinator approved emergency airdrop.'],
+              }
             : o,
         ),
         vehicles: s.vehicles.map((v) =>
@@ -1069,7 +1104,44 @@ export const useReliefStore = create<ReliefState>((set, get) => {
       pushEvent(
         'dispatcher',
         'airdrop_approved',
-        `Coordinator approved an airdrop for #${ord.orderNumber}. ${ord.peopleCount} people in ${SEED_LOCATIONS[ord.locationId].name} supplied by air.`,
+        `Coordinator approved an airdrop for #${ord.orderNumber}. ${ord.peopleCount} people in ${SEED_LOCATIONS[ord.locationId]?.name ?? ord.locationId} supplied by air.`,
+        { orderId },
+      );
+      get().dispatchPending();
+    },
+
+    approveApproximateLocation: (orderId) => {
+      const role = get().role;
+      if (role !== 'admin' && role !== 'coordinator') {
+        showToast('Coordinator or Admin role required.');
+        return;
+      }
+      const ord = get().orders.find((o) => o.id === orderId);
+      if (!ord || !ord.needsLocationApproval) return;
+      set((s) => ({
+        orders: s.orders.map((o) =>
+          o.id === orderId
+            ? {
+                ...o,
+                needsLocationApproval: false,
+                why: [
+                  ...o.why,
+                  `Coordinator confirmed approximate location snapped to ${SEED_LOCATIONS[o.locationId]?.name ?? o.locationId}.`,
+                ],
+              }
+            : o,
+        ),
+      }));
+      recordAudit(
+        'approve_location',
+        'orders',
+        orderId,
+        `Confirmed snapped location ${ord.locationId}`,
+      );
+      pushEvent(
+        'intake',
+        'location_approved',
+        `Coordinator confirmed approximate location for #${ord.orderNumber}.`,
         { orderId },
       );
       get().dispatchPending();
@@ -1102,7 +1174,9 @@ export const useReliefStore = create<ReliefState>((set, get) => {
         return;
       }
 
-      const nextInventory: InventoryMap = JSON.parse(JSON.stringify(state.inventory)) as InventoryMap;
+      const nextInventory: InventoryMap = JSON.parse(
+        JSON.stringify(state.inventory),
+      ) as InventoryMap;
       nextInventory[hubId][ord.needType] -= ord.units;
 
       set((s) => ({
@@ -1110,30 +1184,30 @@ export const useReliefStore = create<ReliefState>((set, get) => {
         orders: s.orders.map((o) =>
           o.id === orderId
             ? {
-              ...o,
-              status: 'assigned',
-              assignedVehicleId: vehicleId,
-              assignedHubId: hubId,
-              assignedAtHours: s.simHours,
-              why: [
-                ...o.why,
-                `Coordinator override: dispatched ${vehicleId} via ${SEED_LOCATIONS[hubId].name}.`,
-              ],
-            }
+                ...o,
+                status: 'assigned',
+                assignedVehicleId: vehicleId,
+                assignedHubId: hubId,
+                assignedAtHours: s.simHours,
+                why: [
+                  ...o.why,
+                  `Coordinator override: dispatched ${vehicleId} via ${SEED_LOCATIONS[hubId].name}.`,
+                ],
+              }
             : o,
         ),
         vehicles: s.vehicles.map((v) =>
           v.id === vehicleId
             ? {
-              ...v,
-              status: 'enroute',
-              currentOrderId: orderId,
-              stops: [hubId, ord.locationId],
-              nextStop: v.currentLocationId === hubId ? 1 : 0,
-              path: route.path,
-              pathIndex: 0,
-              segmentProgress: 0,
-            }
+                ...v,
+                status: 'enroute',
+                currentOrderId: orderId,
+                stops: [hubId, ord.locationId],
+                nextStop: v.currentLocationId === hubId ? 1 : 0,
+                path: route.path,
+                pathIndex: 0,
+                segmentProgress: 0,
+              }
             : v,
         ),
       }));
@@ -1180,13 +1254,13 @@ export const useReliefStore = create<ReliefState>((set, get) => {
     },
 
     initRealtime: () => {
-      if (!isSupabaseConfigured || !supabase) return () => { };
+      if (!isSupabaseConfigured || !supabase) return () => {};
       const channel = supabase
         .channel('reliefswarm-live')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => { })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'road_segments' }, () => { })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'vehicles' }, () => { })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_events' }, () => { })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => {})
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'road_segments' }, () => {})
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'vehicles' }, () => {})
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_events' }, () => {})
         .subscribe();
 
       return () => {
@@ -1195,4 +1269,3 @@ export const useReliefStore = create<ReliefState>((set, get) => {
     },
   };
 });
-

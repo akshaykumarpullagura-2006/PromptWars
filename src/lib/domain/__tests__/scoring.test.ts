@@ -44,4 +44,3 @@ describe('scoring & weather risk', () => {
     expect(deriveRoadStatus(20, true, 'closed')).toBe('closed');
   });
 });
-

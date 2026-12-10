@@ -220,4 +220,3 @@ export const I18N: Record<LanguageCode, Translations> = {
     tabAgents: 'एजेंट और स्टॉक',
   },
 };
-

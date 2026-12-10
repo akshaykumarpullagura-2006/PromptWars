@@ -1,14 +1,17 @@
 import { z } from 'https://esm.sh/zod@3.24.2';
 
-export type LocationId = 'H' | 'W' | 'V' | 'S' | 'K' | 'B' | 'E' | 'R';
+export type LocationId = string;
 export type NeedType = 'water' | 'food' | 'medicine' | 'rescue' | 'shelter';
 
 export const IntakeOutputSchema = z.object({
   language: z.string().min(1),
   location_text: z.string().nullable(),
-  location_id: z.enum(['H', 'W', 'V', 'S', 'K', 'B', 'E', 'R']).nullable(),
+  location_id: z.string().min(1).nullable(),
   need_type: z.enum(['water', 'food', 'medicine', 'rescue', 'shelter']),
-  secondary_need_type: z.enum(['water', 'food', 'medicine', 'rescue', 'shelter']).nullable().optional(),
+  secondary_need_type: z
+    .enum(['water', 'food', 'medicine', 'rescue', 'shelter'])
+    .nullable()
+    .optional(),
   people_count: z.number().int().min(1).max(10000),
   vulnerable_groups: z.array(z.string()),
   urgency: z.number().int().min(1).max(5),
@@ -18,27 +21,15 @@ export const IntakeOutputSchema = z.object({
 
 export type IntakeOutput = z.infer<typeof IntakeOutputSchema>;
 
-export const LOCATION_ALIASES: Record<LocationId, { name: string; aliases: string[] }> = {
-  H: { name: 'Hyderabad', aliases: ['hyderabad', 'హైదరాబాద్', 'हैदराबाद'] },
-  W: { name: 'Warangal', aliases: ['warangal', 'వరంగల్', 'वारंगल'] },
-  V: { name: 'Vijayawada', aliases: ['vijayawada', 'bezawada', 'విజయవాడ', 'विजयवाड़ा'] },
-  S: { name: 'Suryapet', aliases: ['suryapet', 'సూర్యాపేట', 'सूर्यापेट'] },
-  K: { name: 'Khammam', aliases: ['khammam', 'ఖమ్మం', 'खम्मम'] },
-  B: { name: 'Bhadrachalam', aliases: ['bhadrachalam', 'bhadradri', 'భద్రాచలం', 'भद्राचलम'] },
-  E: { name: 'Eluru', aliases: ['eluru', 'ఏలూరు', 'एलुरु'] },
-  R: {
-    name: 'Rajahmundry',
-    aliases: [
-      'rajahmundry',
-      'rajamahendravaram',
-      'rajamundry',
-      'రాజమండ్రి',
-      'రాజమహేంద్రవరం',
-      'राजमहेंद्रवरम',
-      'राजमुंदरी',
-    ],
-  },
-};
+export interface DbLocation {
+  id: string;
+  name: string;
+  name_te: string;
+  name_hi: string;
+  lat: number;
+  lng: number;
+  aliases: string[];
+}
 
 export const NEED_WEIGHTS: Record<NeedType, number> = {
   rescue: 4.0,
@@ -65,13 +56,24 @@ const VULN_KEYWORDS: { key: string; kws: string[] }[] = [
 
 const PEOPLE_TOKENS = ['mandi', 'mandiki', 'people', 'persons', 'family', 'families', 'మంది', 'కుటుంబ', 'लोग'];
 
+export function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  const R = 6371;
+  const toRad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * toRad;
+  const dLng = (b.lng - a.lng) * toRad;
+  const x =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(a.lat * toRad) * Math.cos(b.lat * toRad) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+
 export function normalizeIndicDigits(s: string): string {
   return s
     .replace(/[\u0C66-\u0C6F]/g, (c) => String(c.charCodeAt(0) - 0x0c66))
     .replace(/[\u0966-\u096F]/g, (c) => String(c.charCodeAt(0) - 0x0966));
 }
 
-export function parseRequestFallback(rawInput: string): IntakeOutput {
+export function parseRequestFallback(rawInput: string, locations: DbLocation[]): IntakeOutput {
   const raw = rawInput.trim();
   const text = normalizeIndicDigits(raw).toLowerCase();
 
@@ -82,17 +84,19 @@ export function parseRequestFallback(rawInput: string): IntakeOutput {
     language = 'Telugu (romanised)';
   }
 
-  let locationId: LocationId | null = null;
+  let locationId: string | null = null;
   let locationText: string | null = null;
   let bestPos = Number.POSITIVE_INFINITY;
 
-  for (const id of Object.keys(LOCATION_ALIASES) as LocationId[]) {
-    for (const alias of LOCATION_ALIASES[id].aliases) {
+  for (const loc of locations) {
+    const allAliases = [loc.name, loc.name_te, loc.name_hi, ...(loc.aliases ?? [])];
+    for (const alias of allAliases) {
+      if (!alias || alias.length < 3) continue;
       const idx = text.indexOf(alias.toLowerCase());
       if (idx >= 0 && idx < bestPos) {
         bestPos = idx;
-        locationId = id;
-        locationText = LOCATION_ALIASES[id].name;
+        locationId = loc.id;
+        locationText = loc.name;
       }
     }
   }
@@ -151,7 +155,7 @@ export function parseRequestFallback(rawInput: string): IntakeOutput {
   let clarifyingQuestion: string | null = null;
   if (!locationId) {
     clarifyingQuestion =
-      'Which town or village needs help? (e.g. Khammam, Bhadrachalam, Eluru, Rajahmundry, Suryapet)';
+      'Which town or village in Telangana / Andhra Pradesh needs help?';
   } else if (confidence < 0.6) {
     clarifyingQuestion = `Please confirm what supplies are needed in ${locationText} and how many people need help.`;
   }
@@ -275,4 +279,3 @@ export function findShortestSafeRoute(
 
   return { path, cost: dist[to], km, avoided };
 }
-

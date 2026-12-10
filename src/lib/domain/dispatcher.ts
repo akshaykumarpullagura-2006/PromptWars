@@ -1,4 +1,4 @@
-import { SEED_LOCATIONS, TRUCK_SPEED_KMH } from './network';
+import { HUB_IDS, SEED_LOCATIONS, TRUCK_SPEED_KMH } from './network';
 import { planMultiStopRoute } from './routing';
 import { computeDynamicOrderScore } from './scoring';
 import type {
@@ -27,10 +27,7 @@ export function selectBestDispatch(
     return { candidate: null, reason: 'no_vehicle' };
   }
 
-  const hubs = (Object.keys(SEED_LOCATIONS) as LocationId[]).filter(
-    (id) => SEED_LOCATIONS[id].isHub,
-  );
-  const hubsWithStock = hubs.filter((h) => inventory[h][order.needType] >= order.units);
+  const hubsWithStock = HUB_IDS.filter((h) => (inventory[h]?.[order.needType] ?? 0) >= order.units);
   if (hubsWithStock.length === 0) {
     return { candidate: null, reason: 'no_stock' };
   }
@@ -85,3 +82,6 @@ export function remainingEtaHours(vehicle: Vehicle, segments: readonly RoadSegme
   return remainingRouteKm(vehicle, segments) / TRUCK_SPEED_KMH;
 }
 
+export function getLocationDisplayName(id: LocationId): string {
+  return SEED_LOCATIONS[id]?.name ?? id;
+}

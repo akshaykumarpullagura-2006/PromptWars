@@ -4,7 +4,9 @@ import { getServiceClient, sha256Hex } from '../_shared/supabase.ts';
 import {
   IntakeOutputSchema,
   computePriorityBase,
+  haversineKm,
   parseRequestFallback,
+  type DbLocation,
   type IntakeOutput,
 } from '../_shared/domain.ts';
 
@@ -21,15 +23,8 @@ const GEMINI_RESPONSE_SCHEMA = {
   properties: {
     language: { type: 'STRING' },
     location_text: { type: 'STRING', nullable: true },
-    location_id: {
-      type: 'STRING',
-      enum: ['H', 'W', 'V', 'S', 'K', 'B', 'E', 'R'],
-      nullable: true,
-    },
-    need_type: {
-      type: 'STRING',
-      enum: ['water', 'food', 'medicine', 'rescue', 'shelter'],
-    },
+    location_id: { type: 'STRING', nullable: true },
+    need_type: { type: 'STRING', enum: ['water', 'food', 'medicine', 'rescue', 'shelter'] },
     secondary_need_type: {
       type: 'STRING',
       enum: ['water', 'food', 'medicine', 'rescue', 'shelter'],
@@ -54,26 +49,19 @@ const GEMINI_RESPONSE_SCHEMA = {
   ],
 };
 
-async function callGeminiIntake(message: string): Promise<IntakeOutput | null> {
+async function callGeminiIntake(message: string, locations: DbLocation[]): Promise<IntakeOutput | null> {
   const apiKey = Deno.env.get('GEMINI_API_KEY');
   if (!apiKey) return null;
 
   const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-2.5-flash';
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+  const locList = locations.map((l) => `${l.id}: ${l.name}`).join(', ');
 
-  const systemPrompt = `You are the Intake Agent for ReliefSwarm, a disaster relief system in Telangana and Andhra Pradesh, India.
+  const systemPrompt = `You are the Intake Agent for ReliefSwarm in Telangana and Andhra Pradesh, India.
 Extract structured relief request data from English, Telugu, Hindi, or romanised Telugu.
-Valid location_id values ONLY:
-- H: Hyderabad
-- W: Warangal
-- V: Vijayawada
-- S: Suryapet
-- K: Khammam
-- B: Bhadrachalam
-- E: Eluru
-- R: Rajahmundry / Rajamahendravaram
-NEVER guess a location_id if none of these towns is mentioned: set location_id to null, confidence < 0.5, and provide a short clarifying_question.
-If two distinct needs are requested in one message, set need_type to the most urgent and secondary_need_type to the second.`;
+Known location_id values: ${locList}.
+If the user mentions a village or small town NOT in this list, put its name in location_text, set location_id to null, and keep confidence >= 0.6 if the village name is clear.
+If NO place is mentioned at all, set location_text to null, location_id to null, confidence < 0.5, and provide a clarifying_question.`;
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
@@ -94,7 +82,6 @@ If two distinct needs are requested in one message, set need_type to the most ur
       }),
     });
     clearTimeout(timeout);
-
     if (!res.ok) return null;
     const data = await res.json();
     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -102,20 +89,90 @@ If two distinct needs are requested in one message, set need_type to the most ur
 
     const parsed = JSON.parse(rawText);
     const validated = IntakeOutputSchema.safeParse(parsed);
-    return validated.success ? validated.data : null;
+    if (!validated.success) return null;
+    // Ensure location_id is a valid seeded ID if non-null
+    if (validated.data.location_id && !locations.some((l) => l.id === validated.data.location_id)) {
+      validated.data.location_id = null;
+    }
+    return validated.data;
   } catch {
     clearTimeout(timeout);
     return null;
   }
 }
 
+let lastNominatimAt = 0;
+
+async function geocodeVillageFallback(
+  supabase: ReturnType<typeof getServiceClient>,
+  placeText: string,
+  locations: DbLocation[],
+): Promise<{ locationId: string; snappedKm: number; displayName: string } | null> {
+  const key = placeText.trim().toLowerCase();
+  if (!key) return null;
+
+  const { data: cached } = await supabase
+    .from('geocode_cache')
+    .select('snapped_location_id, snapped_distance_km, display_name')
+    .eq('query', key)
+    .maybeSingle();
+
+  if (cached) {
+    return {
+      locationId: cached.snapped_location_id,
+      snappedKm: cached.snapped_distance_km,
+      displayName: cached.display_name,
+    };
+  }
+
+  // Respect Nominatim 1 request/second rate limit
+  const now = Date.now();
+  if (now - lastNominatimAt < 1100) return null;
+  lastNominatimAt = now;
+
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=in&limit=1&q=${encodeURIComponent(`${placeText}, India`)}`;
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'ReliefSwarm-DisasterRelief/1.0 (contact@reliefswarm.org)' },
+    });
+    if (!res.ok) return null;
+    const arr = await res.json();
+    if (!Array.isArray(arr) || arr.length === 0) return null;
+    const lat = Number(arr[0].lat);
+    const lng = Number(arr[0].lon);
+    const displayName = String(arr[0].display_name ?? placeText);
+
+    // Snap to nearest seeded district location
+    let nearest = locations[0];
+    let minKm = Infinity;
+    for (const loc of locations) {
+      const d = haversineKm({ lat, lng }, { lat: loc.lat, lng: loc.lng });
+      if (d < minKm) {
+        minKm = d;
+        nearest = loc;
+      }
+    }
+    if (!nearest) return null;
+    const snappedKm = Math.round(minKm);
+
+    await supabase.from('geocode_cache').upsert({
+      query: key,
+      lat,
+      lng,
+      display_name: displayName,
+      snapped_location_id: nearest.id,
+      snapped_distance_km: snappedKm,
+    });
+
+    return { locationId: nearest.id, snappedKm, displayName };
+  } catch {
+    return null;
+  }
+}
+
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders });
-  }
-  if (req.method !== 'POST') {
-    return jsonResponse({ error: 'Method not allowed' }, 405);
-  }
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  if (req.method !== 'POST') return jsonResponse({ error: 'Method not allowed' }, 405);
 
   try {
     const body = await req.json();
@@ -137,13 +194,33 @@ Deno.serve(async (req) => {
       return jsonResponse({ error: 'Rate limit exceeded. Please wait a minute.' }, 429);
     }
 
+    const { data: locRows } = await supabase
+      .from('locations')
+      .select('id, name, name_te, name_hi, lat, lng, aliases');
+    const locations = (locRows ?? []) as DbLocation[];
+
     const phoneHash = input.data.phone ? await sha256Hex(input.data.phone) : null;
 
-    let parsed = await callGeminiIntake(input.data.message);
+    let parsed = await callGeminiIntake(input.data.message, locations);
     let usedFallback = false;
     if (!parsed) {
-      parsed = parseRequestFallback(input.data.message);
+      parsed = parseRequestFallback(input.data.message, locations);
       usedFallback = true;
+    }
+
+    let locationPrecision: 'exact' | 'approximate' = 'exact';
+    let snappedDistanceKm: number | null = null;
+    let needsLocationApproval = false;
+
+    // Nominatim village/small-town fallback ONLY when seeded match is null but location_text exists
+    if (!parsed.location_id && parsed.location_text) {
+      const snapped = await geocodeVillageFallback(supabase, parsed.location_text, locations);
+      if (snapped) {
+        parsed.location_id = snapped.locationId;
+        locationPrecision = 'approximate';
+        snappedDistanceKm = snapped.snappedKm;
+        needsLocationApproval = true;
+      }
     }
 
     const needsClarification = parsed.confidence < 0.6 || parsed.location_id === null;
@@ -164,9 +241,7 @@ Deno.serve(async (req) => {
       .select('id')
       .single();
 
-    if (reqErr || !reqRow) {
-      return jsonResponse({ error: 'Failed to store relief request' }, 500);
-    }
+    if (reqErr || !reqRow) return jsonResponse({ error: 'Failed to store relief request' }, 500);
 
     if (needsClarification) {
       await supabase.from('agent_events').insert({
@@ -207,6 +282,9 @@ Deno.serve(async (req) => {
           urgency: parsed.urgency,
           priority_score: priorityScore,
           language: parsed.language,
+          location_precision: locationPrecision,
+          snapped_distance_km: snappedDistanceKm,
+          needs_location_approval: needsLocationApproval,
           status: 'pending',
           is_simulated: input.data.is_simulated,
         })
@@ -219,7 +297,7 @@ Deno.serve(async (req) => {
           agent_name: 'intake',
           order_id: orderRow.id,
           event_type: 'order_created',
-          reasoning: `Intake (${usedFallback ? 'rule-based fallback' : 'Gemini'}): parsed ${parsed.language} request as ${need} for ${parsed.people_count} people in ${parsed.location_text ?? parsed.location_id} (priority ${priorityScore}).`,
+          reasoning: `Intake (${usedFallback ? 'rule-based fallback' : 'Gemini'}): parsed ${parsed.language} request as ${need} for ${parsed.people_count} people (${locationPrecision === 'approximate' ? `snapped ~${snappedDistanceKm} km to ${parsed.location_id}, awaiting coordinator approval` : parsed.location_text ?? parsed.location_id}).`,
           is_simulated: input.data.is_simulated,
         });
       }
@@ -229,6 +307,8 @@ Deno.serve(async (req) => {
       request_id: reqRow.id,
       status: 'parsed',
       used_fallback: usedFallback,
+      location_precision: locationPrecision,
+      snapped_distance_km: snappedDistanceKm,
       parsed,
       orders: createdOrders,
     });
@@ -236,4 +316,3 @@ Deno.serve(async (req) => {
     return jsonResponse({ error: err instanceof Error ? err.message : 'Internal error' }, 500);
   }
 });
-

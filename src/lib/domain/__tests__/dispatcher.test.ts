@@ -1,20 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { selectBestDispatch, sortPendingOrders } from '../dispatcher';
-import { STARTING_STOCK, createSeedSegments, createSeedVehicles } from '../network';
+import { SEED_LOCATIONS, STARTING_STOCK, createSeedSegments, createSeedVehicles } from '../network';
 import type { InventoryMap, ReliefOrder } from '../types';
 
 function makeInventory(): InventoryMap {
   const empty = { water: 0, food: 0, medicine: 0, rescue: 0, shelter: 0 };
-  return {
-    H: { ...STARTING_STOCK.H },
-    W: { ...STARTING_STOCK.W },
-    V: { ...STARTING_STOCK.V },
-    S: { ...empty },
-    K: { ...empty },
-    B: { ...empty },
-    E: { ...empty },
-    R: { ...empty },
-  };
+  const inv: InventoryMap = {};
+  for (const id of Object.keys(SEED_LOCATIONS)) {
+    const s = STARTING_STOCK[id];
+    inv[id] = s ? { ...s } : { ...empty };
+  }
+  return inv;
 }
 
 function makeOrder(overrides: Partial<ReliefOrder> = {}): ReliefOrder {
@@ -32,6 +28,7 @@ function makeOrder(overrides: Partial<ReliefOrder> = {}): ReliefOrder {
     language: 'English',
     rawText: 'Eluru needs water',
     usedFallback: true,
+    locationPrecision: 'exact',
     status: 'pending',
     deliveryMethod: 'truck',
     assignedVehicleId: null,
@@ -42,7 +39,7 @@ function makeOrder(overrides: Partial<ReliefOrder> = {}): ReliefOrder {
   };
 }
 
-describe('Dispatcher selection', () => {
+describe('Dispatcher selection across 9 hubs & 20 vehicles', () => {
   it('picks nearest idle vehicle and hub with stock (Vijayawada for Eluru)', () => {
     const vehicles = createSeedVehicles();
     const inv = makeInventory();
@@ -52,7 +49,7 @@ describe('Dispatcher selection', () => {
     const { candidate, reason } = selectBestDispatch(order, vehicles, inv, segs);
     expect(reason).toBe('ok');
     expect(candidate?.hubId).toBe('V');
-    expect(['V4', 'V5']).toContain(candidate?.vehicle.id);
+    expect(['V4', 'V5', 'V8']).toContain(candidate?.vehicle.id);
     expect(candidate?.route.path).toEqual(['V', 'E']);
   });
 
@@ -65,4 +62,3 @@ describe('Dispatcher selection', () => {
     expect(sorted.map((o) => o.id)).toEqual(['o3', 'o2', 'o1']);
   });
 });
-

@@ -134,7 +134,9 @@ Agents communicate **only** through database rows and `agent_events`, never by c
 
 ## Known Limitations
 
-- **Prototype dataset:** This repository ships with 8 seeded locations (Hyderabad, Warangal, Vijayawada, Suryapet, Khammam, Bhadrachalam, Eluru, Rajahmundry), 10 road segments, 3 warehouses, and 5 vehicles.
+- **Seeded district-level network:** This repository ships with **60 seeded locations** (all 33 Telangana district HQs, all 26 Andhra Pradesh district HQs, plus Bhadrachalam town), **129 road segments**, **9 regional hubs**, and **20 vehicles**. Coordinates and Telugu/Hindi names were retrieved from OpenStreetMap Nominatim.
+- **Estimated road distances:** Where OpenRouteService (`ORS_API_KEY`) was unavailable at seed time, segment distances are marked `distance_source = 'estimated'` (computed as `haversine * 1.28`) and shown as `estimated` in the UI.
+- **Approximate village locations:** Requests mentioning small villages not in the 60-node table are geocoded via Nominatim (India-restricted, 1 req/sec, cached in `geocode_cache`), snapped to the nearest district HQ (`location_precision = 'approximate'`), and **held for coordinator confirmation** before dispatch.
 - **Not ready for real emergency operations:** Do **not** use this system for live disaster response without official government/NDMA road-closure feeds, verified warehouse stock integrations, partner fleet agreements, and dedicated on-call operations support.
 - **Simulated Chaos Controls:** The Admin Chaos Simulator (Cyclone drill, Flood a road, Break a truck, Empty a warehouse) is strictly for testing and demonstration (`is_simulated = true`) and should be disabled or isolated in any production tenant.
 

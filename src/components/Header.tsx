@@ -43,8 +43,9 @@ export function Header({ onOpenAuth }: HeaderProps) {
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <div className="bg-[#1B3642] px-2.5 py-1.5 rounded-lg flex items-center gap-2">
           <span
-            className={`w-2.5 h-2.5 rounded-full inline-block ${wxStatus === 'live' && !drillOn ? 'bg-[#4BD6A5]' : 'bg-[#E8A33D]'
-              }`}
+            className={`w-2.5 h-2.5 rounded-full inline-block ${
+              wxStatus === 'live' && !drillOn ? 'bg-[#4BD6A5]' : 'bg-[#E8A33D]'
+            }`}
             aria-hidden="true"
           />
           <span>{wxLabel}</span>
@@ -89,4 +90,3 @@ export function Header({ onOpenAuth }: HeaderProps) {
     </header>
   );
 }
-

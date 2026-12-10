@@ -1,26 +1,17 @@
-import { EDGE_PAIRS, SEED_LOCATIONS, TRUCK_SPEED_KMH, edgeKey } from './network';
+import { SEED_LOCATIONS, TRUCK_SPEED_KMH, edgeKey } from './network';
 import { isSegmentBlocked } from './scoring';
 import type { LocationId, RoadSegment, RouteResult } from './types';
 
-function buildAdjacency(): Record<LocationId, LocationId[]> {
-  const adj: Record<LocationId, LocationId[]> = {
-    H: [],
-    W: [],
-    V: [],
-    S: [],
-    K: [],
-    B: [],
-    E: [],
-    R: [],
-  };
-  for (const [a, b] of EDGE_PAIRS) {
-    adj[a].push(b);
-    adj[b].push(a);
+function buildAdjacency(segments: readonly RoadSegment[]): Record<LocationId, LocationId[]> {
+  const adj: Record<LocationId, LocationId[]> = {};
+  for (const s of segments) {
+    if (!adj[s.fromId]) adj[s.fromId] = [];
+    if (!adj[s.toId]) adj[s.toId] = [];
+    adj[s.fromId]?.push(s.toId);
+    adj[s.toId]?.push(s.fromId);
   }
   return adj;
 }
-
-const ADJACENCY = buildAdjacency();
 
 export function findSegment(
   segments: readonly RoadSegment[],
@@ -34,16 +25,20 @@ export function findSegment(
 export function computePathKm(
   path: readonly LocationId[],
   segments: readonly RoadSegment[],
-): number {
+): { km: number; hasEstimatedDistance: boolean } {
   let km = 0;
+  let hasEstimatedDistance = false;
   for (let i = 0; i < path.length - 1; i++) {
     const from = path[i];
     const to = path[i + 1];
     if (!from || !to) continue;
     const seg = findSegment(segments, from, to);
-    if (seg) km += seg.km;
+    if (seg) {
+      km += seg.km;
+      if (seg.distanceSource === 'estimated') hasEstimatedDistance = true;
+    }
   }
-  return km;
+  return { km, hasEstimatedDistance };
 }
 
 export function findShortestSafeRoute(
@@ -52,45 +47,44 @@ export function findShortestSafeRoute(
   segments: readonly RoadSegment[],
   ignoreBlocks = false,
 ): RouteResult | null {
-  const dist: Record<LocationId, number> = {
-    H: Infinity,
-    W: Infinity,
-    V: Infinity,
-    S: Infinity,
-    K: Infinity,
-    B: Infinity,
-    E: Infinity,
-    R: Infinity,
-  };
-  const prev: Partial<Record<LocationId, LocationId>> = {};
+  const adj = buildAdjacency(segments);
+  const nodes = Object.keys(adj);
+  if (!adj[from] || !adj[to]) return null;
+
+  const dist: Record<string, number> = {};
+  const prev: Record<string, LocationId> = {};
   const visited = new Set<LocationId>();
+
+  for (const k of nodes) dist[k] = Infinity;
   dist[from] = 0;
 
   while (true) {
     let u: LocationId | null = null;
     let best = Infinity;
-    for (const k of Object.keys(dist) as LocationId[]) {
-      if (!visited.has(k) && dist[k] < best) {
-        best = dist[k];
+    for (const k of nodes) {
+      const d = dist[k] ?? Infinity;
+      if (!visited.has(k) && d < best) {
+        best = d;
         u = k;
       }
     }
     if (u === null || u === to) break;
     visited.add(u);
 
-    for (const v of ADJACENCY[u]) {
+    for (const v of adj[u] ?? []) {
       const seg = findSegment(segments, u, v);
       if (!seg) continue;
       if (!ignoreBlocks && isSegmentBlocked(seg)) continue;
       const weight = ignoreBlocks ? seg.km : seg.km * (1 + (seg.risk / 100) * 3);
-      if (dist[u] + weight < dist[v]) {
-        dist[v] = dist[u] + weight;
+      const nextDist = (dist[u] ?? Infinity) + weight;
+      if (nextDist < (dist[v] ?? Infinity)) {
+        dist[v] = nextDist;
         prev[v] = u;
       }
     }
   }
 
-  if (dist[to] === Infinity) return null;
+  if ((dist[to] ?? Infinity) === Infinity) return null;
 
   const path: LocationId[] = [to];
   let curr: LocationId = to;
@@ -101,7 +95,7 @@ export function findShortestSafeRoute(
     curr = p;
   }
 
-  const km = computePathKm(path, segments);
+  const { km, hasEstimatedDistance } = computePathKm(path, segments);
   const avoidedSegments: string[] = [];
 
   if (!ignoreBlocks) {
@@ -121,10 +115,11 @@ export function findShortestSafeRoute(
 
   return {
     path,
-    cost: dist[to],
+    cost: dist[to] ?? Infinity,
     km,
     etaHours: Number((km / TRUCK_SPEED_KMH).toFixed(2)),
     avoidedSegments,
+    hasEstimatedDistance,
   };
 }
 
@@ -137,6 +132,7 @@ export function planMultiStopRoute(
   let current = start;
   let totalKm = 0;
   let totalCost = 0;
+  let hasEstimatedDistance = false;
   const avoided = new Set<string>();
 
   for (const stop of stops) {
@@ -145,6 +141,7 @@ export function planMultiStopRoute(
     fullPath.push(...leg.path.slice(1));
     totalKm += leg.km;
     totalCost += leg.cost;
+    if (leg.hasEstimatedDistance) hasEstimatedDistance = true;
     for (const segId of leg.avoidedSegments) avoided.add(segId);
     current = stop;
   }
@@ -155,6 +152,7 @@ export function planMultiStopRoute(
     km: totalKm,
     etaHours: Number((totalKm / TRUCK_SPEED_KMH).toFixed(2)),
     avoidedSegments: Array.from(avoided),
+    hasEstimatedDistance,
   };
 }
 
@@ -174,6 +172,5 @@ export function isPathBlocked(
 }
 
 export function formatPathNames(path: readonly LocationId[]): string {
-  return path.map((id) => SEED_LOCATIONS[id].name).join(' → ');
+  return path.map((id) => SEED_LOCATIONS[id]?.name ?? id).join(' → ');
 }
-

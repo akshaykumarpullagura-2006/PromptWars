@@ -1,5 +1,5 @@
-import { REORDER_LEVELS, SEED_LOCATIONS } from '../lib/domain/network';
-import type { AgentName, LocationId } from '../lib/domain/types';
+import { HUB_IDS, REORDER_LEVELS, SEED_LOCATIONS } from '../lib/domain/network';
+import type { AgentName } from '../lib/domain/types';
 import { I18N, formatSimTime } from '../lib/i18n';
 import { useReliefStore } from '../store/useReliefStore';
 
@@ -29,11 +29,11 @@ export function OperationsPanel() {
   const avgResponse =
     delivered.length > 0
       ? `${(
-        delivered.reduce(
-          (sum, o) => sum + ((o.deliveredAtHours ?? o.createdAtHours) - o.createdAtHours),
-          0,
-        ) / delivered.length
-      ).toFixed(1)} h`
+          delivered.reduce(
+            (sum, o) => sum + ((o.deliveredAtHours ?? o.createdAtHours) - o.createdAtHours),
+            0,
+          ) / delivered.length
+        ).toFixed(1)} h`
       : 'none yet';
   const activeTrucks = vehicles.filter((v) => v.status === 'enroute').length;
 
@@ -46,7 +46,7 @@ export function OperationsPanel() {
     { val: `${activeTrucks} of ${vehicles.length}`, label: t.trucksMoving },
   ];
 
-  const hubs: LocationId[] = ['H', 'W', 'V'];
+  const hubs = HUB_IDS;
   const statusLabels: Record<string, string> = {
     idle: 'Idle',
     enroute: 'En route',
@@ -104,30 +104,35 @@ export function OperationsPanel() {
           <tbody>
             {hubs.map((h) => {
               const s = inventory[h];
+              if (!s) return null;
               return (
                 <tr key={h} className="border-b border-[#D5DFE3]">
-                  <td className="py-1 font-medium">{SEED_LOCATIONS[h].name}</td>
+                  <td className="py-1 font-medium">{SEED_LOCATIONS[h]?.name ?? h}</td>
                   <td
-                    className={`py-1 text-right tabular-nums ${s.water <= REORDER_LEVELS.water ? 'text-[#D64933] font-bold' : ''
-                      }`}
+                    className={`py-1 text-right tabular-nums ${
+                      s.water <= REORDER_LEVELS.water ? 'text-[#D64933] font-bold' : ''
+                    }`}
                   >
                     {s.water}
                   </td>
                   <td
-                    className={`py-1 text-right tabular-nums ${s.food <= REORDER_LEVELS.food ? 'text-[#D64933] font-bold' : ''
-                      }`}
+                    className={`py-1 text-right tabular-nums ${
+                      s.food <= REORDER_LEVELS.food ? 'text-[#D64933] font-bold' : ''
+                    }`}
                   >
                     {s.food}
                   </td>
                   <td
-                    className={`py-1 text-right tabular-nums ${s.medicine <= REORDER_LEVELS.medicine ? 'text-[#D64933] font-bold' : ''
-                      }`}
+                    className={`py-1 text-right tabular-nums ${
+                      s.medicine <= REORDER_LEVELS.medicine ? 'text-[#D64933] font-bold' : ''
+                    }`}
                   >
                     {s.medicine}
                   </td>
                   <td
-                    className={`py-1 text-right tabular-nums ${s.rescue <= REORDER_LEVELS.rescue ? 'text-[#D64933] font-bold' : ''
-                      }`}
+                    className={`py-1 text-right tabular-nums ${
+                      s.rescue <= REORDER_LEVELS.rescue ? 'text-[#D64933] font-bold' : ''
+                    }`}
                   >
                     {s.rescue}
                   </td>
@@ -147,8 +152,8 @@ export function OperationsPanel() {
               <td className="py-1">{statusLabels[v.status] ?? v.status}</td>
               <td className="py-1 text-[#425963]">
                 {v.status === 'enroute'
-                  ? `to ${SEED_LOCATIONS[v.stops[v.nextStop] ?? v.currentLocationId].name}`
-                  : `at ${SEED_LOCATIONS[v.currentLocationId].name}`}
+                  ? `to ${SEED_LOCATIONS[v.stops[v.nextStop] ?? v.currentLocationId]?.name ?? v.currentLocationId}`
+                  : `at ${SEED_LOCATIONS[v.currentLocationId]?.name ?? v.currentLocationId}`}
               </td>
             </tr>
           ))}
@@ -171,4 +176,3 @@ export function OperationsPanel() {
     </section>
   );
 }
-

@@ -152,10 +152,11 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                   setRole(r.role, userEmail);
                   onClose();
                 }}
-                className={`w-full text-left px-3 py-2 rounded-lg border text-xs transition-colors ${role === r.role
-                  ? 'border-[#1F6FB2] bg-[#EAF3FA] font-semibold'
-                  : 'border-[#D5DFE3] hover:bg-[#F3F7F8]'
-                  }`}
+                className={`w-full text-left px-3 py-2 rounded-lg border text-xs transition-colors ${
+                  role === r.role
+                    ? 'border-[#1F6FB2] bg-[#EAF3FA] font-semibold'
+                    : 'border-[#D5DFE3] hover:bg-[#F3F7F8]'
+                }`}
               >
                 <div className="uppercase tracking-wide text-[11px] font-bold">{r.role}</div>
                 <div className="text-[#425963] font-normal">{r.desc}</div>
@@ -167,4 +168,3 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
     </div>
   );
 }
-

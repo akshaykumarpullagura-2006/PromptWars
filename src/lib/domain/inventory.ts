@@ -40,6 +40,14 @@ export class InventoryService {
     }
     return this.withLock(`${hubId}:${category}`, () => {
       const hubStock = inventory[hubId];
+      if (!hubStock) {
+        return {
+          success: false,
+          remaining: 0,
+          reorderLevel: REORDER_LEVELS[category],
+          lowStock: false,
+        };
+      }
       const available = hubStock[category];
       const reorderLevel = REORDER_LEVELS[category];
       if (available < units) {
@@ -67,9 +75,10 @@ export class InventoryService {
     category: NeedType,
     units: number,
   ): number {
-    if (units <= 0) return inventory[hubId][category];
-    inventory[hubId][category] += units;
-    return inventory[hubId][category];
+    const hubStock = inventory[hubId];
+    if (!hubStock) return 0;
+    if (units <= 0) return hubStock[category];
+    hubStock[category] += units;
+    return hubStock[category];
   }
 }
-
