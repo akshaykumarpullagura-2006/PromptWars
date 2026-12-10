@@ -100,8 +100,22 @@ async function main() {
   );
   lines.push('');
 
-  lines.push(`-- Seed inventory for all 9 hubs`);
-  const hubs = ['H', 'W', 'V', 'TG_KRM', 'TG_NZB', 'AP_GNT', 'AP_KNL', 'AP_TPT', 'AP_VSP'];
+  lines.push(`-- Seed inventory for all 13 hubs`);
+  const hubs = [
+    'H',
+    'W',
+    'V',
+    'TG_KRM',
+    'TG_NZB',
+    'AP_GNT',
+    'AP_KNL',
+    'AP_TPT',
+    'AP_VSP',
+    'KA_BLR',
+    'KA_KLB',
+    'KA_DWD',
+    'KA_MNG',
+  ];
   const cats = [
     ['water', 220, 35],
     ['food', 220, 35],
@@ -142,6 +156,14 @@ async function main() {
     ['V18', 'AP_TPT'],
     ['V19', 'AP_VSP'],
     ['V20', 'AP_VSP'],
+    ['V21', 'KA_BLR'],
+    ['V22', 'KA_BLR'],
+    ['V23', 'KA_KLB'],
+    ['V24', 'KA_KLB'],
+    ['V25', 'KA_DWD'],
+    ['V26', 'KA_DWD'],
+    ['V27', 'KA_MNG'],
+    ['V28', 'KA_MNG'],
   ];
   lines.push(
     `INSERT INTO public.vehicles (id, home_hub_id, current_location_id, status, geom, lat, lng, capacity)`,

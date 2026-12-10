@@ -81,6 +81,10 @@ export const STARTING_STOCK: Record<string, HubStock> = {
   AP_KNL: { water: 200, food: 200, medicine: 90, rescue: 18, shelter: 25 },
   AP_TPT: { water: 200, food: 200, medicine: 90, rescue: 18, shelter: 25 },
   AP_VSP: { water: 240, food: 240, medicine: 110, rescue: 25, shelter: 30 },
+  KA_BLR: { water: 280, food: 280, medicine: 140, rescue: 28, shelter: 35 },
+  KA_KLB: { water: 190, food: 190, medicine: 85, rescue: 16, shelter: 25 },
+  KA_DWD: { water: 200, food: 200, medicine: 90, rescue: 18, shelter: 25 },
+  KA_MNG: { water: 220, food: 220, medicine: 100, rescue: 22, shelter: 30 },
 };
 
 export const REORDER_LEVELS: HubStock = {
@@ -113,6 +117,14 @@ export function createSeedVehicles(): Vehicle[] {
     ['V18', 'AP_TPT'],
     ['V19', 'AP_VSP'],
     ['V20', 'AP_VSP'],
+    ['V21', 'KA_BLR'],
+    ['V22', 'KA_BLR'],
+    ['V23', 'KA_KLB'],
+    ['V24', 'KA_KLB'],
+    ['V25', 'KA_DWD'],
+    ['V26', 'KA_DWD'],
+    ['V27', 'KA_MNG'],
+    ['V28', 'KA_MNG'],
   ];
   return homes.map(([id, hub]) => {
     const loc = SEED_LOCATIONS[hub] ?? SEED_LOCATIONS.H;

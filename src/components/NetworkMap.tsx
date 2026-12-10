@@ -129,7 +129,7 @@ export function NetworkMap() {
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Jump to district (60)..."
+            placeholder="Jump to district (91)..."
             aria-label="Search districts"
             className="w-full bg-white/95 border border-[#D5DFE3] rounded-lg pl-8 pr-2.5 py-1.5 text-xs shadow-sm focus:outline-2 focus:outline-[#1F6FB2]"
           />
@@ -148,7 +148,13 @@ export function NetworkMap() {
                 >
                   <span className="font-medium">{loc.name}</span>
                   <span className="text-[10px] text-[#425963]">
-                    {loc.isHub ? 'Hub' : loc.state === 'Telangana' ? 'TG' : 'AP'}
+                    {loc.isHub
+                      ? 'Hub'
+                      : loc.state === 'Telangana'
+                        ? 'TG'
+                        : loc.state === 'Andhra Pradesh'
+                          ? 'AP'
+                          : 'KA'}
                   </span>
                 </button>
               </li>

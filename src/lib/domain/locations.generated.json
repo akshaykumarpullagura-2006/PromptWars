@@ -1,7 +1,7 @@
 {
-  "source": "OpenStreetMap Nominatim (countrycodes=in, namedetails=1) + Official Telangana (33 districts) & Andhra Pradesh (26 districts) lists",
-  "retrievedAt": "2026-12-10T06:50:13.659Z",
-  "totalCount": 60,
+  "source": "OpenStreetMap Nominatim (countrycodes=in, namedetails=1) + Official Telangana (33), Andhra Pradesh (26), Karnataka (31) district lists",
+  "retrievedAt": "2026-12-10T07:13:04.193Z",
+  "totalCount": 91,
   "unverified": [],
   "locations": [
     {
@@ -989,6 +989,478 @@
         "cuddapah",
         "కడప",
         "कडपा"
+      ]
+    },
+    {
+      "id": "KA_BGK",
+      "name": "Bagalkot",
+      "name_te": "Bagalkot",
+      "name_hi": "Bagalkot",
+      "district": "Bagalkot",
+      "state": "Karnataka",
+      "lat": 16.1793,
+      "lng": 75.6999,
+      "isHub": false,
+      "aliases": [
+        "bagalkot",
+        "bagalkote"
+      ]
+    },
+    {
+      "id": "KA_BLR",
+      "name": "Bengaluru",
+      "name_te": "బెంగళూరు",
+      "name_hi": "बेंगलुरु",
+      "district": "Bengaluru Urban",
+      "state": "Karnataka",
+      "lat": 12.9768,
+      "lng": 77.5901,
+      "isHub": true,
+      "aliases": [
+        "bengaluru",
+        "bengaluru urban",
+        "bangalore",
+        "బెంగళూరు",
+        "बेंगलुरु"
+      ]
+    },
+    {
+      "id": "KA_BRR",
+      "name": "Devanahalli",
+      "name_te": "దేవనహళ్లి",
+      "name_hi": "Devanahalli",
+      "district": "Bengaluru Rural",
+      "state": "Karnataka",
+      "lat": 13.2484,
+      "lng": 77.7134,
+      "isHub": false,
+      "aliases": [
+        "devanahalli",
+        "bengaluru rural",
+        "bangalore rural",
+        "దేవనహళ్లి"
+      ]
+    },
+    {
+      "id": "KA_BLY",
+      "name": "Ballari",
+      "name_te": "Ballari",
+      "name_hi": "Ballari",
+      "district": "Ballari",
+      "state": "Karnataka",
+      "lat": 15.3483,
+      "lng": 76.8055,
+      "isHub": false,
+      "aliases": [
+        "ballari",
+        "bellary"
+      ]
+    },
+    {
+      "id": "KA_BGM",
+      "name": "Belagavi",
+      "name_te": "Belagavi",
+      "name_hi": "Belagavi",
+      "district": "Belagavi",
+      "state": "Karnataka",
+      "lat": 16.1588,
+      "lng": 74.8889,
+      "isHub": false,
+      "aliases": [
+        "belagavi",
+        "belgaum"
+      ]
+    },
+    {
+      "id": "KA_BDR",
+      "name": "Bidar",
+      "name_te": "Bidar",
+      "name_hi": "Bidar",
+      "district": "Bidar",
+      "state": "Karnataka",
+      "lat": 18.0207,
+      "lng": 77.2487,
+      "isHub": false,
+      "aliases": [
+        "bidar"
+      ]
+    },
+    {
+      "id": "KA_CJR",
+      "name": "Chamarajanagar",
+      "name_te": "Chamarajanagar",
+      "name_hi": "Chamarajanagar",
+      "district": "Chamarajanagar",
+      "state": "Karnataka",
+      "lat": 11.9544,
+      "lng": 77.1069,
+      "isHub": false,
+      "aliases": [
+        "chamarajanagar"
+      ]
+    },
+    {
+      "id": "KA_CBP",
+      "name": "Chikkaballapur",
+      "name_te": "Chikkaballapur",
+      "name_hi": "Chikkaballapur",
+      "district": "Chikkaballapur",
+      "state": "Karnataka",
+      "lat": 13.0994,
+      "lng": 77.3887,
+      "isHub": false,
+      "aliases": [
+        "chikkaballapur",
+        "chikkaballapura"
+      ]
+    },
+    {
+      "id": "KA_CKM",
+      "name": "Chikkamagaluru",
+      "name_te": "Chikkamagaluru",
+      "name_hi": "Chikkamagaluru",
+      "district": "Chikkamagaluru",
+      "state": "Karnataka",
+      "lat": 13.4059,
+      "lng": 75.6388,
+      "isHub": false,
+      "aliases": [
+        "chikkamagaluru",
+        "chikmagalur"
+      ]
+    },
+    {
+      "id": "KA_CTD",
+      "name": "Chitradurga",
+      "name_te": "Chitradurga",
+      "name_hi": "Chitradurga",
+      "district": "Chitradurga",
+      "state": "Karnataka",
+      "lat": 14.3049,
+      "lng": 76.5297,
+      "isHub": false,
+      "aliases": [
+        "chitradurga"
+      ]
+    },
+    {
+      "id": "KA_MNG",
+      "name": "Mangaluru",
+      "name_te": "మంగళూరు",
+      "name_hi": "मंगलुरु",
+      "district": "Dakshina Kannada",
+      "state": "Karnataka",
+      "lat": 12.8698,
+      "lng": 74.843,
+      "isHub": true,
+      "aliases": [
+        "mangaluru",
+        "dakshina kannada",
+        "mangalore",
+        "మంగళూరు",
+        "मंगलुरु"
+      ]
+    },
+    {
+      "id": "KA_DVG",
+      "name": "Davanagere",
+      "name_te": "Davanagere",
+      "name_hi": "Davanagere",
+      "district": "Davanagere",
+      "state": "Karnataka",
+      "lat": 14.2559,
+      "lng": 75.8303,
+      "isHub": false,
+      "aliases": [
+        "davanagere",
+        "davangere"
+      ]
+    },
+    {
+      "id": "KA_DWD",
+      "name": "Dharwad",
+      "name_te": "Dharwad",
+      "name_hi": "Dharwad",
+      "district": "Dharwad",
+      "state": "Karnataka",
+      "lat": 15.3707,
+      "lng": 75.1333,
+      "isHub": true,
+      "aliases": [
+        "dharwad",
+        "hubballi",
+        "hubli"
+      ]
+    },
+    {
+      "id": "KA_GDG",
+      "name": "Gadag",
+      "name_te": "Gadag",
+      "name_hi": "Gadag",
+      "district": "Gadag",
+      "state": "Karnataka",
+      "lat": 15.4167,
+      "lng": 75.6816,
+      "isHub": false,
+      "aliases": [
+        "gadag",
+        "gadag betageri"
+      ]
+    },
+    {
+      "id": "KA_HSN",
+      "name": "Hassan",
+      "name_te": "Hassan",
+      "name_hi": "Hassan",
+      "district": "Hassan",
+      "state": "Karnataka",
+      "lat": 13.0302,
+      "lng": 76.1745,
+      "isHub": false,
+      "aliases": [
+        "hassan"
+      ]
+    },
+    {
+      "id": "KA_HVR",
+      "name": "Haveri",
+      "name_te": "Haveri",
+      "name_hi": "Haveri",
+      "district": "Haveri",
+      "state": "Karnataka",
+      "lat": 14.718,
+      "lng": 75.3656,
+      "isHub": false,
+      "aliases": [
+        "haveri"
+      ]
+    },
+    {
+      "id": "KA_KLB",
+      "name": "Kalaburagi",
+      "name_te": "Kalaburagi",
+      "name_hi": "Kalaburagi",
+      "district": "Kalaburagi",
+      "state": "Karnataka",
+      "lat": 17.2409,
+      "lng": 76.7697,
+      "isHub": true,
+      "aliases": [
+        "kalaburagi",
+        "gulbarga"
+      ]
+    },
+    {
+      "id": "KA_KDG",
+      "name": "Madikeri",
+      "name_te": "మడికేరి",
+      "name_hi": "मडिकेरी",
+      "district": "Kodagu",
+      "state": "Karnataka",
+      "lat": 12.4215,
+      "lng": 75.7388,
+      "isHub": false,
+      "aliases": [
+        "madikeri",
+        "kodagu",
+        "coorg",
+        "మడికేరి",
+        "मडिकेरी"
+      ]
+    },
+    {
+      "id": "KA_KLR",
+      "name": "Kolar",
+      "name_te": "Kolar",
+      "name_hi": "Kolar",
+      "district": "Kolar",
+      "state": "Karnataka",
+      "lat": 13.1805,
+      "lng": 78.2669,
+      "isHub": false,
+      "aliases": [
+        "kolar"
+      ]
+    },
+    {
+      "id": "KA_KPL",
+      "name": "Koppal",
+      "name_te": "Koppal",
+      "name_hi": "Koppal",
+      "district": "Koppal",
+      "state": "Karnataka",
+      "lat": 15.5748,
+      "lng": 76.3118,
+      "isHub": false,
+      "aliases": [
+        "koppal"
+      ]
+    },
+    {
+      "id": "KA_MDY",
+      "name": "Mandya",
+      "name_te": "Mandya",
+      "name_hi": "Mandya",
+      "district": "Mandya",
+      "state": "Karnataka",
+      "lat": 12.6369,
+      "lng": 76.7275,
+      "isHub": false,
+      "aliases": [
+        "mandya"
+      ]
+    },
+    {
+      "id": "KA_MYS",
+      "name": "Mysuru",
+      "name_te": "Mysuru",
+      "name_hi": "Mysuru",
+      "district": "Mysuru",
+      "state": "Karnataka",
+      "lat": 12.3041,
+      "lng": 76.653,
+      "isHub": false,
+      "aliases": [
+        "mysuru",
+        "mysore"
+      ]
+    },
+    {
+      "id": "KA_RCR",
+      "name": "Raichur",
+      "name_te": "Raichur",
+      "name_hi": "Raichur",
+      "district": "Raichur",
+      "state": "Karnataka",
+      "lat": 16.0547,
+      "lng": 76.9004,
+      "isHub": false,
+      "aliases": [
+        "raichur"
+      ]
+    },
+    {
+      "id": "KA_RMN",
+      "name": "Ramanagara",
+      "name_te": "Ramanagara",
+      "name_hi": "Ramanagara",
+      "district": "Ramanagara",
+      "state": "Karnataka",
+      "lat": 12.72,
+      "lng": 77.3184,
+      "isHub": false,
+      "aliases": [
+        "ramanagara"
+      ]
+    },
+    {
+      "id": "KA_SMG",
+      "name": "Shivamogga",
+      "name_te": "శివమొగ్గ",
+      "name_hi": "शिवमोगा",
+      "district": "Shivamogga",
+      "state": "Karnataka",
+      "lat": 13.9326,
+      "lng": 75.575,
+      "isHub": false,
+      "aliases": [
+        "shivamogga",
+        "shimoga",
+        "శివమొగ్గ",
+        "शिवमोगा"
+      ]
+    },
+    {
+      "id": "KA_TMK",
+      "name": "Tumakuru",
+      "name_te": "Tumakuru",
+      "name_hi": "Tumakuru",
+      "district": "Tumakuru",
+      "state": "Karnataka",
+      "lat": 13.4193,
+      "lng": 76.881,
+      "isHub": false,
+      "aliases": [
+        "tumakuru",
+        "tumkur"
+      ]
+    },
+    {
+      "id": "KA_UDP",
+      "name": "Udupi",
+      "name_te": "Udupi",
+      "name_hi": "Udupi",
+      "district": "Udupi",
+      "state": "Karnataka",
+      "lat": 13.527,
+      "lng": 74.8732,
+      "isHub": false,
+      "aliases": [
+        "udupi"
+      ]
+    },
+    {
+      "id": "KA_KWR",
+      "name": "Karwar",
+      "name_te": "కార్వార్",
+      "name_hi": "कारवार",
+      "district": "Uttara Kannada",
+      "state": "Karnataka",
+      "lat": 14.8122,
+      "lng": 74.1323,
+      "isHub": false,
+      "aliases": [
+        "karwar",
+        "uttara kannada",
+        "కార్వార్",
+        "कारवार"
+      ]
+    },
+    {
+      "id": "KA_VJP",
+      "name": "Vijayapura",
+      "name_te": "Vijayapura",
+      "name_hi": "Vijayapura",
+      "district": "Vijayapura",
+      "state": "Karnataka",
+      "lat": 16.8144,
+      "lng": 75.8934,
+      "isHub": false,
+      "aliases": [
+        "vijayapura",
+        "bijapur"
+      ]
+    },
+    {
+      "id": "KA_YDG",
+      "name": "Yadgir",
+      "name_te": "Yadgir",
+      "name_hi": "Yadgir",
+      "district": "Yadgir",
+      "state": "Karnataka",
+      "lat": 16.5744,
+      "lng": 76.9254,
+      "isHub": false,
+      "aliases": [
+        "yadgir"
+      ]
+    },
+    {
+      "id": "KA_HSP",
+      "name": "Hosapete",
+      "name_te": "హోస్పేట్",
+      "name_hi": "होसपेट",
+      "district": "Vijayanagara",
+      "state": "Karnataka",
+      "lat": 15.2665,
+      "lng": 76.3872,
+      "isHub": false,
+      "aliases": [
+        "hosapete",
+        "vijayanagara",
+        "hospet",
+        "హోస్పేట్",
+        "होसपेट"
       ]
     }
   ]

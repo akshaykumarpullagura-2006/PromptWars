@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T07:05:46.473Z",
+  "generatedAt": "2026-12-10T07:13:41.933Z",
   "orsUsedCount": 0,
-  "totalSegments": 140,
+  "totalSegments": 206,
   "segments": [
     {
       "id": "AP_AKP-AP_KKD",
@@ -67,17 +67,24 @@
       "distanceSource": "estimated"
     },
     {
-      "id": "AP_ATP-AP_NDL",
-      "fromId": "AP_ATP",
-      "toId": "AP_NDL",
-      "km": 165,
-      "distanceSource": "estimated"
-    },
-    {
       "id": "AP_ATP-AP_PTP",
       "fromId": "AP_ATP",
       "toId": "AP_PTP",
       "km": 79,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_ATP-KA_BLY",
+      "fromId": "AP_ATP",
+      "toId": "KA_BLY",
+      "km": 146,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_ATP-KA_CTD",
+      "fromId": "AP_ATP",
+      "toId": "KA_CTD",
+      "km": 158,
       "distanceSource": "estimated"
     },
     {
@@ -130,13 +137,6 @@
       "distanceSource": "estimated"
     },
     {
-      "id": "AP_CTR-AP_KDP",
-      "fromId": "AP_CTR",
-      "toId": "AP_KDP",
-      "km": 183,
-      "distanceSource": "estimated"
-    },
-    {
       "id": "AP_CTR-AP_RYC",
       "fromId": "AP_CTR",
       "toId": "AP_RYC",
@@ -148,6 +148,13 @@
       "fromId": "AP_CTR",
       "toId": "AP_TPT",
       "km": 74,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_CTR-KA_KLR",
+      "fromId": "AP_CTR",
+      "toId": "KA_KLR",
+      "km": 115,
       "distanceSource": "estimated"
     },
     {
@@ -239,6 +246,20 @@
       "fromId": "AP_KNL",
       "toId": "AP_NDL",
       "km": 79,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_KNL-KA_BLY",
+      "fromId": "AP_KNL",
+      "toId": "KA_BLY",
+      "km": 183,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_KNL-KA_RCR",
+      "fromId": "AP_KNL",
+      "toId": "KA_RCR",
+      "km": 160,
       "distanceSource": "estimated"
     },
     {
@@ -386,6 +407,20 @@
       "fromId": "AP_PTP",
       "toId": "AP_RYC",
       "km": 130,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_PTP-KA_BRR",
+      "fromId": "AP_PTP",
+      "toId": "KA_BRR",
+      "km": 131,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "AP_PTP-KA_CBP",
+      "fromId": "AP_PTP",
+      "toId": "KA_CBP",
+      "km": 162,
       "distanceSource": "estimated"
     },
     {
@@ -568,6 +603,440 @@
       "fromId": "K",
       "toId": "W",
       "km": 129,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BDR-KA_KLB",
+      "fromId": "KA_BDR",
+      "toId": "KA_KLB",
+      "km": 129,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BDR-TG_SGR",
+      "fromId": "KA_BDR",
+      "toId": "TG_SGR",
+      "km": 81,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BDR-TG_VKB",
+      "fromId": "KA_BDR",
+      "toId": "TG_VKB",
+      "km": 126,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BGK-KA_BGM",
+      "fromId": "KA_BGK",
+      "toId": "KA_BGM",
+      "km": 111,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BGK-KA_GDG",
+      "fromId": "KA_BGK",
+      "toId": "KA_GDG",
+      "km": 109,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BGK-KA_VJP",
+      "fromId": "KA_BGK",
+      "toId": "KA_VJP",
+      "km": 94,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BGM-KA_DWD",
+      "fromId": "KA_BGM",
+      "toId": "KA_DWD",
+      "km": 117,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BGM-KA_GDG",
+      "fromId": "KA_BGM",
+      "toId": "KA_GDG",
+      "km": 151,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BLR-KA_BRR",
+      "fromId": "KA_BLR",
+      "toId": "KA_BRR",
+      "km": 42,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BLR-KA_CBP",
+      "fromId": "KA_BLR",
+      "toId": "KA_CBP",
+      "km": 33,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BLR-KA_HSN",
+      "fromId": "KA_BLR",
+      "toId": "KA_HSN",
+      "km": 196,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BLR-KA_KLR",
+      "fromId": "KA_BLR",
+      "toId": "KA_KLR",
+      "km": 98,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BLR-KA_RMN",
+      "fromId": "KA_BLR",
+      "toId": "KA_RMN",
+      "km": 53,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BLR-KA_TMK",
+      "fromId": "KA_BLR",
+      "toId": "KA_TMK",
+      "km": 117,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BLY-KA_CTD",
+      "fromId": "KA_BLY",
+      "toId": "KA_CTD",
+      "km": 153,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BLY-KA_HSP",
+      "fromId": "KA_BLY",
+      "toId": "KA_HSP",
+      "km": 59,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BLY-KA_KPL",
+      "fromId": "KA_BLY",
+      "toId": "KA_KPL",
+      "km": 75,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BLY-KA_RCR",
+      "fromId": "KA_BLY",
+      "toId": "KA_RCR",
+      "km": 101,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BRR-KA_CBP",
+      "fromId": "KA_BRR",
+      "toId": "KA_CBP",
+      "km": 50,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_BRR-KA_KLR",
+      "fromId": "KA_BRR",
+      "toId": "KA_KLR",
+      "km": 77,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CBP-KA_RMN",
+      "fromId": "KA_CBP",
+      "toId": "KA_RMN",
+      "km": 55,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CBP-KA_TMK",
+      "fromId": "KA_CBP",
+      "toId": "KA_TMK",
+      "km": 84,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CJR-KA_MDY",
+      "fromId": "KA_CJR",
+      "toId": "KA_MDY",
+      "km": 111,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CJR-KA_MYS",
+      "fromId": "KA_CJR",
+      "toId": "KA_MYS",
+      "km": 80,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CJR-KA_RMN",
+      "fromId": "KA_CJR",
+      "toId": "KA_RMN",
+      "km": 113,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CKM-KA_HSN",
+      "fromId": "KA_CKM",
+      "toId": "KA_HSN",
+      "km": 91,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CKM-KA_MNG",
+      "fromId": "KA_CKM",
+      "toId": "KA_MNG",
+      "km": 134,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CKM-KA_SMG",
+      "fromId": "KA_CKM",
+      "toId": "KA_SMG",
+      "km": 75,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CKM-KA_UDP",
+      "fromId": "KA_CKM",
+      "toId": "KA_UDP",
+      "km": 107,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CTD-KA_DVG",
+      "fromId": "KA_CTD",
+      "toId": "KA_DVG",
+      "km": 97,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CTD-KA_HSP",
+      "fromId": "KA_CTD",
+      "toId": "KA_HSP",
+      "km": 138,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_CTD-KA_TMK",
+      "fromId": "KA_CTD",
+      "toId": "KA_TMK",
+      "km": 135,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_DVG-KA_HVR",
+      "fromId": "KA_DVG",
+      "toId": "KA_HVR",
+      "km": 92,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_DVG-KA_SMG",
+      "fromId": "KA_DVG",
+      "toId": "KA_SMG",
+      "km": 58,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_DWD-KA_GDG",
+      "fromId": "KA_DWD",
+      "toId": "KA_GDG",
+      "km": 76,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_DWD-KA_HVR",
+      "fromId": "KA_DWD",
+      "toId": "KA_HVR",
+      "km": 98,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_DWD-KA_KWR",
+      "fromId": "KA_DWD",
+      "toId": "KA_KWR",
+      "km": 159,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_GDG-KA_HSP",
+      "fromId": "KA_GDG",
+      "toId": "KA_HSP",
+      "km": 99,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_GDG-KA_HVR",
+      "fromId": "KA_GDG",
+      "toId": "KA_HVR",
+      "km": 109,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_GDG-KA_KPL",
+      "fromId": "KA_GDG",
+      "toId": "KA_KPL",
+      "km": 89,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_HSN-KA_KDG",
+      "fromId": "KA_HSN",
+      "toId": "KA_KDG",
+      "km": 106,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_HSN-KA_MDY",
+      "fromId": "KA_HSN",
+      "toId": "KA_MDY",
+      "km": 95,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_HSN-KA_TMK",
+      "fromId": "KA_HSN",
+      "toId": "KA_TMK",
+      "km": 112,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_HSP-KA_KPL",
+      "fromId": "KA_HSP",
+      "toId": "KA_KPL",
+      "km": 45,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_HVR-KA_KWR",
+      "fromId": "KA_HVR",
+      "toId": "KA_KWR",
+      "km": 170,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_KDG-KA_MNG",
+      "fromId": "KA_KDG",
+      "toId": "KA_MNG",
+      "km": 140,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_KDG-KA_MYS",
+      "fromId": "KA_KDG",
+      "toId": "KA_MYS",
+      "km": 128,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_KLB-KA_VJP",
+      "fromId": "KA_KLB",
+      "toId": "KA_VJP",
+      "km": 134,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_KLB-KA_YDG",
+      "fromId": "KA_KLB",
+      "toId": "KA_YDG",
+      "km": 97,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_KLB-TG_VKB",
+      "fromId": "KA_KLB",
+      "toId": "TG_VKB",
+      "km": 133,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_KPL-KA_RCR",
+      "fromId": "KA_KPL",
+      "toId": "KA_RCR",
+      "km": 106,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_KWR-KA_UDP",
+      "fromId": "KA_KWR",
+      "toId": "KA_UDP",
+      "km": 210,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_MDY-KA_MYS",
+      "fromId": "KA_MDY",
+      "toId": "KA_MYS",
+      "km": 48,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_MDY-KA_RMN",
+      "fromId": "KA_MDY",
+      "toId": "KA_RMN",
+      "km": 83,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_MDY-KA_TMK",
+      "fromId": "KA_MDY",
+      "toId": "KA_TMK",
+      "km": 113,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_MNG-KA_UDP",
+      "fromId": "KA_MNG",
+      "toId": "KA_UDP",
+      "km": 94,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_MYS-KA_RMN",
+      "fromId": "KA_MYS",
+      "toId": "KA_RMN",
+      "km": 110,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_RCR-KA_YDG",
+      "fromId": "KA_RCR",
+      "toId": "KA_YDG",
+      "km": 74,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_RCR-TG_GDW",
+      "fromId": "KA_RCR",
+      "toId": "TG_GDW",
+      "km": 125,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_SMG-KA_UDP",
+      "fromId": "KA_SMG",
+      "toId": "KA_UDP",
+      "km": 113,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_VJP-KA_YDG",
+      "fromId": "KA_VJP",
+      "toId": "KA_YDG",
+      "km": 145,
+      "distanceSource": "estimated"
+    },
+    {
+      "id": "KA_YDG-TG_NRP",
+      "fromId": "KA_YDG",
+      "toId": "TG_NRP",
+      "km": 96,
       "distanceSource": "estimated"
     },
     {
@@ -792,13 +1261,6 @@
       "fromId": "TG_KMR",
       "toId": "TG_NZB",
       "km": 60,
-      "distanceSource": "estimated"
-    },
-    {
-      "id": "TG_KMR-TG_SGR",
-      "fromId": "TG_KMR",
-      "toId": "TG_SGR",
-      "km": 95,
       "distanceSource": "estimated"
     },
     {
